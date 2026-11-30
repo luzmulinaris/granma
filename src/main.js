@@ -31,9 +31,6 @@ function escalar() {
   const margenV03 = (altoRelato - altoMaqueta * escalaV03) / 2;
   raiz.style.setProperty('--escala-v03', String(escalaV03));
   raiz.style.setProperty('--top-v03', `${altoCabecera + margenV03}px`);
-  const escalaVisor = Math.min(vw / anchoMaqueta, vh / altoMaqueta);
-  raiz.style.setProperty('--escala-visor-v03', String(escalaVisor));
-  raiz.style.setProperty('--top-visor-v03', `${(vh - altoMaqueta * escalaVisor) / 2}px`);
   raiz.style.setProperty('--oy', `${Math.max(0, (vh - ALTO * s) / 2).toFixed(1)}px`);
 }
 escalar();
@@ -51,10 +48,38 @@ const secciones = NUCLEOS.map((n) => {
   sec.id = n.id;
   sec.setAttribute('aria-label', n.nombre);
   sec.style.setProperty('--pasos', n.pasos);
-  sec.innerHTML = `<div class="pin"><div class="stage stage-v03">${n.html()}</div></div>`;
+  sec.innerHTML = `<div class="pin" hidden inert><div class="stage stage-v03">${n.html()}</div></div>`;
   historia.append(sec);
   return sec;
 });
+
+const paneles = secciones.map(seccion => seccion.querySelector('.pin'));
+let panelActivo = -1;
+let panelSiguiente = -1;
+
+function actualizarPaneles() {
+  const y = window.scrollY;
+  const siguiente = secciones.findIndex(seccion => seccion.offsetTop > y);
+  const activo = siguiente < 0 ? secciones.length - 1 : siguiente - 1;
+  const distancia = siguiente < 0 ? Infinity : secciones[siguiente].offsetTop - y;
+  const tramo = window.innerHeight * .34;
+  const progreso = reducido ? 0 : Math.max(0, 1 - distancia / tramo);
+  const entrante = progreso > 0 ? siguiente : -1;
+  if (panelActivo !== activo || panelSiguiente !== entrante) {
+    paneles.forEach((panel, i) => {
+      panel.hidden = i !== activo && i !== entrante;
+      panel.inert = i !== activo;
+    });
+    panelActivo = activo;
+    panelSiguiente = entrante;
+  }
+  paneles[activo].style.opacity = String(1 - progreso);
+  if (entrante >= 0) paneles[entrante].style.opacity = String(progreso);
+}
+
+window.addEventListener('scroll', actualizarPaneles, { passive: true });
+window.addEventListener('resize', actualizarPaneles);
+actualizarPaneles();
 
 // ---------------------------------------------------------- scroll suave
 let lenis = null;
@@ -79,6 +104,22 @@ visor.innerHTML = `<div class="stage stage-v03"></div>
 document.body.append(visor);
 const escenaVisor = visor.querySelector('.stage');
 const scrollVisor = visor.querySelector('.visor-reconstruccion__scroll');
+function encuadrarReconstruccion() {
+  if (!visor.open) return;
+  const { clientWidth: ancho, clientHeight: alto } = visor;
+  const anchoMaqueta = 1920;
+  const altoMaqueta = 1080;
+  const escalaCompleta = Math.max(ancho / anchoMaqueta, alto / altoMaqueta);
+  // Respeta las cajas de texto cercanas a los bordes de la maqueta.
+  const escala = Math.min(escalaCompleta, ancho / 1872, alto / 944);
+  visor.style.setProperty('--escala-visor-v03', String(escala));
+  visor.style.setProperty('--top-visor-v03', `${(alto - altoMaqueta * escala) / 2}px`);
+  visor.style.setProperty('--fondo-ancho-visor', `${ancho / escala}px`);
+  visor.style.setProperty('--fondo-alto-visor', `${alto / escala}px`);
+  visor.classList.toggle('visor-reconstruccion--extendido', escala < escalaCompleta);
+}
+new ResizeObserver(encuadrarReconstruccion).observe(visor);
+
 let animacionVisor;
 let cierreVisor;
 let fundidoVisor;
@@ -119,6 +160,7 @@ historia.addEventListener('click', (e) => {
   animaSecuenciaV03(crearKit(animacionVisor, escenaVisor), nombre);
   lenis?.stop();
   visor.showModal();
+  encuadrarReconstruccion();
   scrollVisor.scrollTop = 0;
   actualizarReconstruccion();
 });
@@ -183,6 +225,7 @@ function armar() {
     const tramo = sec.offsetHeight - window.innerHeight;
     window.scrollTo(0, sec.offsetTop + (t / NUCLEOS[i].pasos) * tramo);
     ScrollTrigger.update();
+    actualizarPaneles();
   }
 }
 

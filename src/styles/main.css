@@ -990,9 +990,6 @@ html:not(.listo) .stage {
 .visor-reconstruccion::backdrop {
   background: transparent;
 }
-.visor-reconstruccion .stage {
-  top: calc(var(--oy) - 105px * var(--s));
-}
 html:has(.visor-reconstruccion[open]) {
   overflow: hidden;
 }
@@ -1025,9 +1022,37 @@ html:has(.visor-reconstruccion[open]) {
   background: rgb(0 0 0 / 8%);
 }
 
+#historia {
+  background: #c3c4ca;
+}
+#historia::before,
+#historia::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+}
+#historia::before {
+  background-image: url('/img/v03/textura-papel.webp');
+  opacity: .17;
+}
+#historia::after {
+  background-image: url('/img/v03/textura-bordes.png');
+  opacity: .25;
+}
 .nucleo-v03,
 .nucleo-v03 .pin {
-  background: #c6c6c8;
+  background: transparent;
+}
+.nucleo-v03 .pin {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+.nucleo-v03 .pin[hidden] {
+  display: none;
 }
 .stage.stage-v03 {
   width: 1920px;
@@ -1049,6 +1074,18 @@ html:has(.visor-reconstruccion[open]) {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.visor-reconstruccion--extendido .cuadro-v03::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(1920px, var(--fondo-ancho-visor));
+  height: max(1080px, var(--fondo-alto-visor));
+  transform: translate(-50%, -50%) scale(1.06);
+  background: var(--fondo-secuencia) center / cover;
+  filter: blur(30px);
+  pointer-events: none;
 }
 .v03-lectura {
   position: absolute;
@@ -1130,6 +1167,12 @@ html:has(.visor-reconstruccion[open]) {
   background: var(--rojo);
 }
 
+.radio-v03 {
+  z-index: 1;
+}
+.radio-rotulos-v03 {
+  z-index: 2;
+}
 .radio-v03 > * {
   position: absolute;
   inset: 0;
@@ -1196,4 +1239,14 @@ html:has(.visor-reconstruccion[open]) {
 }
 .plano-exacto-v03 [data-g="plano-fondo"] {
   display: none;
+}
+
+.bajada-portada-v03 {
+  position: absolute;
+  left: 104.75px;
+  top: 635px;
+  width: 880px;
+  margin: 0;
+  color: #080808;
+  font: 500 39.4px/1.12 var(--f-titulo);
 }

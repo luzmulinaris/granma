@@ -1,4 +1,3 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import datos from '../data/v03.json';
 import { ROJO, url } from './ui.js';
 import { plano } from './plano.js';
@@ -20,7 +19,7 @@ const secuencias = {
 const crimenes = ['lara', 'cano', 'galan', 'espectador', 'avianca', 'das'];
 
 function textosV03(pagina, fragmentos = datos.textos[pagina]) {
-  const textos = fragmentos.filter(([, x]) => !(pagina === 14 && x >= 990) && !(pagina === 19 && x >= 984)).map(([texto, x, y, size, fuente, color, angulo]) => {
+  const textos = fragmentos.filter(([, x, y]) => !(pagina === 1 && y > 600) && !(pagina === 14 && x >= 990) && !(pagina === 19 && x >= 984)).map(([texto, x, y, size, fuente, color, angulo]) => {
     const familia = fuente.startsWith('KarminaSans') ? 'sans' : fuente.startsWith('Karmina') ? 'serif' : 'titulo';
     const peso = fuente.includes('SemiBold') ? 600 : fuente.includes('Bold') ? 700 : fuente.includes('Medium') ? 500 : 400;
     const rotulo = size >= 60;
@@ -40,7 +39,7 @@ function textosV03(pagina, fragmentos = datos.textos[pagina]) {
         height="${tarjeta[3] - tarjeta[1]}" fill="#d6d7da" stroke="#d91403"></rect>` : '';
     return grupo ? `<g data-g="${grupo}">${fondo}${textoSvg}</g>` : textoSvg;
   }).join('');
-  return `<svg class="v03-textos" viewBox="0 0 1920 1080" aria-hidden="true">${pagina === 1 ? '<rect data-g="subrayado-portada" x="104.755" y="478.091" width="874.54" height="119.80" fill="#d91403"></rect>' : ''}
+  return `<svg class="v03-textos${pagina === 36 ? ' radio-rotulos-v03' : ''}" viewBox="0 0 1920 1080" aria-hidden="true">${pagina === 1 ? '<rect x="104.755" y="478.091" width="874.54" height="119.80" fill="#d91403"></rect>' : ''}
     ${textos}</svg>`;
 }
 
@@ -55,12 +54,16 @@ function sectoresV03() {
 
 function cuadro(tipo, pagina, contenido = '', escena) {
   const prefijo = tipo === 'relato' ? 'relato' : 'secuencia';
-  return `<div class="cuadro-v03" data-g="pagina-${escena?.id ?? pagina}">
-    <img src="${url(`img/v03/${escena ? 'fondo' : prefijo + '-' + pagina}.webp`)}" alt=""
-      width="1920" height="1080" ${pagina !== 1 && tipo === 'relato' ? 'loading="lazy"' : ''} decoding="async">
+  const imagen = url(`img/v03/${prefijo}-${pagina}.webp`);
+  const fondo = tipo === 'secuencias'
+    ? ` style="--fondo-secuencia:url('${new URL(imagen, document.baseURI).href}')"` : '';
+  return `<div class="cuadro-v03" data-g="pagina-${escena?.id ?? pagina}"${fondo}>
+    ${escena ? '' : `<img src="${imagen}" alt=""
+      width="1920" height="1080" ${pagina !== 1 && tipo === 'relato' ? 'loading="lazy"' : ''} decoding="async">`}
     <p class="v03-lectura">${escapar(escena?.lectura ?? datos[tipo][pagina])}</p>
     ${contenido}
     ${tipo === 'relato' ? textosV03(pagina, escena?.textos) : ''}
+    ${tipo === 'relato' && pagina === 1 ? '<p class="bajada-portada-v03">El narcotraficante más poderoso y temido de la historia</p>' : ''}
   </div>`;
 }
 
@@ -138,6 +141,7 @@ function controlAudio() {
 function armarAudio(k, fin) {
   const [audio] = k.$('audio-senal');
   const escena = audio.closest('.cuadro-v03');
+  const panel = escena.closest('.pin');
   const reproducir = () => audio.play().catch(() => {});
   escena.addEventListener('click', () => {
     if (!visible) return;
@@ -147,25 +151,37 @@ function armarAudio(k, fin) {
 
   let visible = false;
   function sincronizar() {
-    const siguiente = k.tl.scrollTrigger.isActive && k.tl.time() < fin && !document.hidden;
+    const { top, height } = k.root.getBoundingClientRect();
+    const recorrido = height - (panel.offsetHeight || window.innerHeight);
+    const salida = recorrido * fin / k.tl.duration();
+    const siguiente = top <= 0 && -top < salida;
     if (visible === siguiente) return;
     visible = siguiente;
-    if (visible && !audio.ended) reproducir();
-    else if (!visible) audio.pause();
+    if (!visible) {
+      audio.pause();
+      return;
+    }
+    audio.currentTime = 0;
+    if (!document.hidden) reproducir();
   }
-  k.tl.eventCallback('onUpdate', sincronizar);
-  ScrollTrigger.create({
-    trigger: k.root, start: 'top top', end: 'bottom bottom',
-    onToggle: sincronizar,
+  window.addEventListener('scroll', sincronizar, { passive: true });
+  window.addEventListener('resize', sincronizar);
+  requestAnimationFrame(sincronizar);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pause();
+    else sincronizar();
   });
-  document.addEventListener('visibilitychange', sincronizar);
 }
 
 function transiciones(k, paginas, intervalo, duracion) {
   paginas.slice(1).forEach((pagina, i) => {
     const tiempo = typeof intervalo === 'number' ? intervalo * (i + 1) : intervalo[i + 1];
     k.entra(`pagina-${pagina}`, tiempo, {}, { dur: duracion, ease: 'sine.inOut' });
-    k.tl.set(k.$(`pagina-${paginas[i]}`), { autoAlpha: 0 }, tiempo + duracion);
+    if (k.root.classList.contains('nucleo-v03')) {
+      k.sale(`pagina-${paginas[i]}`, tiempo, {}, { dur: duracion, ease: 'sine.inOut' });
+    } else {
+      k.tl.set(k.$(`pagina-${paginas[i]}`), { autoAlpha: 0 }, tiempo + duracion);
+    }
   });
 }
 
@@ -191,10 +207,12 @@ const fundido = 0.48;
 export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
   const paginas = id === 'senal' ? [35, ubicacionExacta, 36]
     : Array.from({ length: ultima - primera + 1 }, (_, i) => primera + i);
+  const pasosBase = Math.max(1, paginas.length * intervalo - 0.4);
+  const pasos = id === 'senal' ? 4.1 + intervalo : id === 'operativo' ? pasosBase + 1.5 : pasosBase;
   return {
     id,
     nombre,
-    pasos: id === 'senal' ? 4.1 + intervalo : Math.max(1, paginas.length * intervalo - 0.4),
+    pasos,
     html() {
       const cuadros = paginas.map(pagina => pagina === ubicacionExacta ? cuadroUbicacionExacta() : cuadro('relato', pagina,
         botonCrimen(pagina) + capasRelato(pagina) + (pagina === 35 ? controlAudio() : ''))).join('');
@@ -206,7 +224,7 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
           style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">
         <svg class="abs capa flecha-portada-v03" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true">
           <g transform="translate(118.1 -110)" data-g="flecha-portada">
-            <g class="flecha-scroll" fill="none" stroke="${ROJO}" stroke-width="8">
+            <g fill="none" stroke="${ROJO}" stroke-width="8">
               <line x1="841.9" y1="1085.9" x2="841.9" y2="1124"/>
               <polyline points="852.6,1116.4 841.9,1128 831.2,1116.4"/>
             </g>
@@ -216,7 +234,6 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
     build(k) {
       transiciones(k, paginas, intervalo, fundido);
       if (id === 'portada') {
-        k.barre('subrayado-portada', 0.18, 'izq', { dur: 0.42 });
         k.sale('flecha-portada', 1.10, {}, { dur: 0.36, ease: 'sine.inOut' });
         const [[x, y], [destinoX, destinoY]] = datos.portada;
         k.tl.to(k.$('escobar-portada'), {
@@ -230,7 +247,7 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
         k.entra(`hito-punto-${pagina}`, inicio + 0.24, { scale: 0 }, { dur: 0.22 });
         const titulos = k.$('titulo-v03').filter(el => el.closest('.cuadro-v03').dataset.g === `pagina-${pagina}`);
         const firma = titulos.map(el => el.textContent.trim()).join(' ');
-        if (firma && !titulosVistos.has(firma)) {
+        if (pagina !== 1 && firma && !titulosVistos.has(firma)) {
           k.barre(titulos, inicio + 0.06, 'izq', { dur: 0.46, stagger: 0.07 });
           titulosVistos.add(firma);
         }
@@ -260,8 +277,11 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
       if (id === 'operativo') {
         for (let i = 1; i <= 3; i++) {
           k.entra(`version-${i}`, intervalo + 0.25 + (i - 1) * 0.34, { y: 14 }, { dur: 0.30 });
-          k.barre(`barra-${i}`, 2 * intervalo + i * 0.13, 'izq', { dur: 0.48, ease: 'sine.out' });
+          k.barre(`barra-${i}`, 2 * intervalo + 0.52 + (i - 1) * 0.43, 'izq',
+            { dur: 0.52, ease: 'sine.out' });
         }
+        k.entra('total-operativo', 2 * intervalo + 0.32, { y: 15 }, { dur: 0.36 });
+        k.barre('linea-cierre', 2 * intervalo + 1.96, 'izq', { dur: 0.36 });
       }
       if (id === 'senal') {
         armarAudio(k, intervalo);

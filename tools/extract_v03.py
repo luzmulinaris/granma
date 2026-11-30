@@ -2,6 +2,7 @@
 
 Uso: python tools/extract_v03.py <maqueta.pdf> <reconstrucciones.pdf>
 """
+import io
 import json
 import math
 import xml.etree.ElementTree as ET
@@ -92,7 +93,9 @@ GRAFICOS = {
     38: [("version-1", (750, 263, 1185, 501)),
          ("version-2", (750, 554, 1185, 730)),
          ("version-3", (750, 777, 1185, 970))],
-    39: [("barra-1", (958, 443, 1647, 522)),
+    39: [("total-operativo", (158, 563, 480, 703)),
+         ("linea-cierre", (538, 937, 1320, 945)),
+         ("barra-1", (958, 443, 1647, 522)),
          ("barra-2", (958, 579, 1140, 657)),
          ("barra-3", (958, 697, 1064, 776))],
 }
@@ -114,10 +117,12 @@ def corregir_fecha(pagina):
     raise ValueError(f"No se encontró la fecha de diciembre en la página {pagina.number + 1}")
 
 
+def imagen_pixmap(pixmap):
+    return Image.open(io.BytesIO(pixmap.pil_tobytes(format="PNG", unmultiply=bool(pixmap.alpha))))
+
+
 def guardar_pixmap(pixmap, nombre):
-    Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples).save(
-        OUTPUT / f"{nombre}.webp", quality=84, method=6
-    )
+    imagen_pixmap(pixmap).save(OUTPUT / f"{nombre}.webp", quality=84)
 
 
 def extraer_textos(pagina):
@@ -154,9 +159,7 @@ def separar_grafico(pagina):
                 sectores.append(dict(nodo.attrib))
                 padre.remove(nodo)
     separar_capas(pagina, [(1040, 180, 1900, 1050)])
-    guardar_pixmap(pagina.get_pixmap(), "relato-14")
-    separar_capas(pagina, [(60, 149, 960, 450), (940, 880, 1050, 1020)])
-    guardar_pixmap(pagina.get_pixmap(), "fondo")
+    guardar_pixmap(pagina.get_pixmap(alpha=True), "relato-14")
     return sectores
 
 
@@ -167,14 +170,12 @@ GRUPOS_VISUALES = {
 
 
 def guardar_grupos(pagina, numero, capas):
-    pixmap = pagina.get_pixmap()
-    imagen = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
-    with Image.open(OUTPUT / "fondo.webp") as fondo:
-        for indice, rect in enumerate(GRUPOS_VISUALES[numero]):
-            nombre = f"grupo-{numero}-{indice}"
-            imagen.crop(rect).save(OUTPUT / f"{nombre}.webp", quality=88)
-            imagen.paste(fondo.crop(rect), rect[:2])
-            capas["graficos"].setdefault(numero, []).append([nombre, rect])
+    imagen = imagen_pixmap(pagina.get_pixmap(alpha=True))
+    for indice, rect in enumerate(GRUPOS_VISUALES[numero]):
+        nombre = f"grupo-{numero}-{indice}"
+        imagen.crop(rect).save(OUTPUT / f"{nombre}.webp", quality=88)
+        imagen.paste((0, 0, 0, 0), rect)
+        capas["graficos"].setdefault(numero, []).append([nombre, rect])
     imagen.save(OUTPUT / f"relato-{numero}.webp", quality=88)
 
 
@@ -194,7 +195,14 @@ def separar_timeline(pagina, numero, capas):
             elementos.append(["punto", x0, y0, x1, y1])
     separar_capas(pagina, [(x0 - 3, y0 - 3, x1 + 3, y1 + 3)
                           for _, x0, y0, x1, y1 in elementos])
-    capas["timeline"][numero] = elementos
+    # Los tramos que llegan desde fuera de la página solo se conservan
+    # cuando terminan en un punto de esta composición.
+    puntos = [(x0 + x1, y0, y1) for tipo, x0, y0, x1, y1 in elementos if tipo == "punto"]
+    capas["timeline"][numero] = [
+        tramo for tramo in elementos
+        if tramo[0] != "linea" or tramo[2] >= 0
+        or any(abs(x - 2 * tramo[1]) < 2 and y0 <= tramo[4] <= y1 for x, y0, y1 in puntos)
+    ]
 
 
 def exportar_etiquetas_grafico(pagina):
@@ -229,7 +237,7 @@ def exportar_paginas(documento, prefijo, capas):
         else:
             graficos = GRAFICOS.get(numero, ())
             for nombre, rect in graficos:
-                guardar_pixmap(pagina.get_pixmap(clip=fitz.Rect(rect)), nombre)
+                guardar_pixmap(pagina.get_pixmap(clip=fitz.Rect(rect), alpha=True), nombre)
             separar_capas(pagina, [rect for _, rect in graficos], texto=numero == 38)
             if numero == 34:
                 separar_capas(pagina, [(x - 2, y - 2, x + 22, y + 22) for x, y in PUNTOS_UBICACION])
@@ -237,6 +245,8 @@ def exportar_paginas(documento, prefijo, capas):
             separar_capas(pagina, [(104, 477, 980, 599)])
         if numero == 14:
             exportar_etiquetas_grafico(pagina)
+        if numero == 15:
+            separar_capas(pagina, [(900, 246, 1276, 465)])
         if numero == 19:
             guardar_pixmap(pagina.get_pixmap(matrix=fitz.Matrix(2, 2),
                           clip=fitz.Rect(984, 288, 1815, 903)), "mapa-catedral")
@@ -255,7 +265,7 @@ def exportar_paginas(documento, prefijo, capas):
         elif numero in GRUPOS_VISUALES:
             guardar_grupos(pagina, numero, capas)
         else:
-            guardar_pixmap(pagina.get_pixmap(alpha=False), f"{prefijo}-{numero}")
+            guardar_pixmap(pagina.get_pixmap(alpha=True), f"{prefijo}-{numero}")
     return textos
 
 
@@ -315,9 +325,25 @@ def exportar_camion(pagina):
     )
 
 
+def separar_fondo(documento):
+    fondo = b"0 1080 1920 -1080 re\nf"
+    texturas = {}
+    for pagina in documento:
+        for xref, _, ancho, alto, *_ in pagina.get_images(full=True):
+            if (ancho, alto) in {(1672, 941), (3000, 1690)}:
+                texturas.setdefault(xref, pagina.number)
+        for xref in pagina.get_contents():
+            contenido = documento.xref_stream(xref)
+            if fondo in contenido[:100]:
+                documento.update_stream(xref, contenido.replace(fondo, fondo[:-1] + b"n", 1))
+    for xref, numero in texturas.items():
+        documento[numero].delete_image(xref)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with fitz.open(sys.argv[1]) as maqueta, fitz.open(sys.argv[2]) as secuencias:
+        separar_fondo(maqueta)
         exportar_camion(secuencias[13])
         portada = exportar_portada(maqueta)
         radio = exportar_imagen(maqueta, maqueta[35], 1009, 1402, "radio")
