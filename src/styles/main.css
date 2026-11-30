@@ -1024,3 +1024,156 @@ html:has(.visor-reconstruccion[open]) {
 .visor-reconstruccion__controles button:hover {
   background: rgb(0 0 0 / 8%);
 }
+
+.nucleo-v03,
+.nucleo-v03 .pin {
+  background: #c6c6c8;
+}
+.stage.stage-v03 {
+  width: 1920px;
+  height: 1080px;
+  margin-left: -960px;
+  top: var(--top-v03);
+  transform: scale(var(--escala-v03));
+}
+.visor-reconstruccion .stage.stage-v03 {
+  top: var(--top-visor-v03);
+  transform: scale(var(--escala-visor-v03));
+}
+.cuadro-v03 {
+  position: absolute;
+  inset: 0;
+}
+.cuadro-v03 > img:not(.grafico-v03, .hotel-v03) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.v03-lectura {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.escobar-portada-v03 {
+  position: absolute;
+  pointer-events: none;
+}
+.boton-reconstruccion--v03 {
+  left: 1080px;
+  top: 1027px;
+  padding-block: 6px;
+}
+.audio-v03 {
+  position: absolute;
+  left: 286px;
+  top: 456px;
+  width: 223px;
+  height: 220px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #111;
+  font: 700 78px/1 var(--f-sans);
+  cursor: pointer;
+}
+.audio-v03 span {
+  display: none;
+}
+.audio-v03.reproduciendo span {
+  display: grid;
+  position: absolute;
+  inset: 49px 38px 50px 45px;
+  place-items: center;
+  background: #bc817d;
+}
+.audio-v03__estado {
+  position: absolute;
+  left: 338px;
+  top: 925px;
+  font: 400 20px/1.2 var(--f-sans);
+}
+
+.secuencia-v03 {
+  position: absolute;
+  inset: 0;
+}
+.pieza-v03,
+.bomba-v03,
+.mano-v03 {
+  position: absolute;
+}
+.pieza-v03 img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hacia-izquierda {
+  rotate: 180deg;
+}
+.bomba-v03 {
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.mano-v03 {
+  left: 975px;
+  top: 286px;
+  width: 35px;
+  height: 39px;
+  overflow: hidden;
+  transform-origin: 16px 35px;
+}
+.avianca-v03 {
+  object-fit: contain;
+}
+
+
+.punto-v03 {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--rojo);
+}
+
+.radio-v03 > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 100% 100%;
+}
+
+.v03-fecha {
+  position: absolute;
+  color: var(--rojo);
+  font: 700 47.15px/53.46px var(--f-titulo);
+  white-space: nowrap;
+}
+
+
+#tequendama .cuadro-v03 {
+  overflow: hidden;
+}
+.hotel-v03 {
+  transform-origin: 62% 35%;
+}
+.hotel-conexiones-v03 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--rojo);
+  pointer-events: none;
+}
+.hotel-conexiones-v03 path {
+  fill: none;
+  stroke: var(--rojo);
+  stroke-width: 3;
+}

@@ -7,9 +7,8 @@ import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import Lenis from 'lenis';
 
-import { animaEscenaV02, escenaV02, inicioEscenaV02 } from './lib/escenas-v02.js';
+import { NUCLEOS_V03 as NUCLEOS, htmlSecuenciaV03, animaSecuenciaV03 } from './lib/diseno-v03.js';
 import { crearKit } from './lib/anim.js';
-import { NUCLEOS } from './nucleos/index.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -24,6 +23,13 @@ function escalar() {
   const vh = window.innerHeight;
   const s = Math.min(vw / ANCHO, vh / ALTO);
   raiz.style.setProperty('--s', s.toFixed(5));
+  const altoCabecera = 140 * s;
+  const escalaV03 = Math.min(vw / 1920, (vh - altoCabecera) / 1080);
+  raiz.style.setProperty('--escala-v03', escalaV03.toFixed(5));
+  raiz.style.setProperty('--top-v03', `${altoCabecera + (vh - altoCabecera - 1080 * escalaV03) / 2}px`);
+  const escalaVisor = Math.min(vw / 1920, vh / 1080);
+  raiz.style.setProperty('--escala-visor-v03', escalaVisor.toFixed(5));
+  raiz.style.setProperty('--top-visor-v03', `${(vh - 1080 * escalaVisor) / 2}px`);
   raiz.style.setProperty('--oy', `${Math.max(0, (vh - ALTO * s) / 2).toFixed(1)}px`);
 }
 escalar();
@@ -37,11 +43,11 @@ const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const historia = document.getElementById('historia');
 const secciones = NUCLEOS.map((n) => {
   const sec = document.createElement('section');
-  sec.className = 'nucleo';
+  sec.className = 'nucleo nucleo-v03';
   sec.id = n.id;
   sec.setAttribute('aria-label', n.nombre);
   sec.style.setProperty('--pasos', n.pasos);
-  sec.innerHTML = `<div class="pin"><div class="stage">${n.html()}</div></div>`;
+  sec.innerHTML = `<div class="pin"><div class="stage stage-v03">${n.html()}</div></div>`;
   historia.append(sec);
   return sec;
 });
@@ -59,7 +65,7 @@ if (!ver && !reducido) {
 const visor = document.createElement('dialog');
 visor.className = 'visor-reconstruccion';
 visor.setAttribute('aria-label', 'Reconstrucción ilustrada');
-visor.innerHTML = `<div class="stage"></div>
+visor.innerHTML = `<div class="stage stage-v03"></div>
   <div class="visor-reconstruccion__scroll" tabindex="0" autofocus aria-label="Desplazá para avanzar en la reconstrucción" data-lenis-prevent>
     <div class="visor-reconstruccion__recorrido" aria-hidden="true"></div>
   </div>
@@ -70,7 +76,6 @@ document.body.append(visor);
 const escenaVisor = visor.querySelector('.stage');
 const scrollVisor = visor.querySelector('.visor-reconstruccion__scroll');
 let animacionVisor;
-let inicioVisor;
 let cierreVisor;
 let fundidoVisor;
 
@@ -91,7 +96,7 @@ function actualizarReconstruccion() {
   const recorrido = scrollVisor.scrollHeight - scrollVisor.clientHeight;
   const progreso = recorrido > 0 ? scrollVisor.scrollTop / recorrido : 0;
   const progresoEscena = Math.min(1, progreso / 0.86);
-  animacionVisor.time(inicioVisor + progresoEscena * (animacionVisor.duration() - inicioVisor));
+  animacionVisor.progress(progresoEscena);
 
   clearTimeout(cierreVisor);
   if (recorrido > 0 && scrollVisor.scrollTop >= recorrido - 1) {
@@ -105,10 +110,9 @@ historia.addEventListener('click', (e) => {
   const boton = e.target.closest('[data-reconstruccion]');
   if (!boton || visor.open) return;
   const nombre = boton.dataset.reconstruccion;
-  escenaVisor.innerHTML = escenaV02(nombre, 'detalle');
+  escenaVisor.innerHTML = htmlSecuenciaV03(nombre);
   animacionVisor = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-  inicioVisor = inicioEscenaV02(nombre) + 0.2;
-  animaEscenaV02(crearKit(animacionVisor, escenaVisor), nombre, 'detalle');
+  animaSecuenciaV03(crearKit(animacionVisor, escenaVisor), nombre);
   lenis?.stop();
   visor.showModal();
   scrollVisor.scrollTop = 0;
@@ -169,11 +173,9 @@ function armar() {
   ScrollTrigger.refresh();
 
   if (ver) {
-    // Conserva las referencias de revisión anteriores a la unión de los hitos.
-    const [indiceOriginal, paso = 0] = ver.split(':').map(Number);
-    const i = indiceOriginal >= 3 ? indiceOriginal - 1 : indiceOriginal;
-    const t = indiceOriginal === 3 ? paso + 2.75 : paso;
+    const [i, t = 0] = ver.split(':').map(Number);
     const sec = secciones[i];
+    if (!sec) return;
     const tramo = sec.offsetHeight - window.innerHeight;
     window.scrollTo(0, sec.offsetTop + (t / NUCLEOS[i].pasos) * tramo);
     ScrollTrigger.update();

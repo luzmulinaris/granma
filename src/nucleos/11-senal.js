@@ -7,7 +7,7 @@ const CITA = "\"A la 1:35 cometió el error que todos estábamos esperando. Su c
 
 // Recorte (en % de la ilustración) de cada pieza del receptor, de arriba
 // hacia abajo, y la llamada de texto que le corresponde.
-const PIEZAS = [
+export const PIEZAS = [
   ['Antena receptora', [[5, 0], [58, 0], [58, 6], [46, 7.5], [44, 13], [5, 16]]],
   ['Soporte de antena', [[45.5, 7.8], [57, 7.8], [57, 16.3], [45.5, 16.3]]],
   ['Cable coaxial', [[60.2, 8], [84, 8], [84, 16.8], [60.2, 16.8]]],
