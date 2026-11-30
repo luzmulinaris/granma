@@ -1063,38 +1063,26 @@ html:has(.visor-reconstruccion[open]) {
   pointer-events: none;
 }
 .boton-reconstruccion--v03 {
-  left: 1080px;
-  top: calc(1027px - var(--recorte-inferior-v03, 0px));
-  padding-block: 6px;
+  left: 1535px;
+  top: 875px;
+  max-width: 255px;
 }
-.audio-v03 {
+.mapa-catedral-v03 {
   position: absolute;
-  left: 286px;
-  top: 456px;
-  width: 223px;
-  height: 220px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #111;
-  font: 700 78px/1 var(--f-sans);
-  cursor: pointer;
+  left: 984px;
+  top: 288px;
+  width: 831px;
+  height: 615px;
+  overflow: hidden;
 }
-.audio-v03 span {
-  display: none;
+.mapa-catedral-v03 img,
+.etiquetas-grafico-v03 {
+  width: 100%;
+  height: 100%;
 }
-.audio-v03.reproduciendo span {
-  display: grid;
-  position: absolute;
-  inset: 49px 38px 50px 45px;
-  place-items: center;
-  background: #bc817d;
-}
-.audio-v03__estado {
-  position: absolute;
-  left: 338px;
-  top: 925px;
-  font: 400 20px/1.2 var(--f-sans);
+.etiquetas-grafico-v03 {
+  inset: 0;
+  pointer-events: none;
 }
 
 .secuencia-v03 {
@@ -1176,23 +1164,6 @@ html:has(.visor-reconstruccion[open]) {
 }
 
 /* El arte conserva su encuadre, con el fondo extendido hasta los bordes. */
-.v03-bordes {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.v03-bordes::before,
-.v03-bordes::after {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: var(--fondo-cuadro) center / 100% 100%;
-}
-.v03-bordes--horizontal::before { right: 100%; transform: scaleX(-1); }
-.v03-bordes--horizontal::after { left: 100%; transform: scaleX(-1); }
-.v03-bordes--vertical::before { bottom: 100%; transform: scaleY(-1); }
-.v03-bordes--vertical::after { top: 100%; transform: scaleY(-1); }
 .v03-textos,
 .v03-sectores {
   position: absolute;
@@ -1213,9 +1184,6 @@ html:has(.visor-reconstruccion[open]) {
 }
 .v03-hito--punto { border-radius: 50%; }
 
-.flecha-portada-v03 {
-  margin-top: calc(-1 * var(--recorte-inferior-v03, 0px));
-}
 
 .plano-exacto-v03 {
   position: absolute;

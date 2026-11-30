@@ -20,7 +20,7 @@ const secuencias = {
 const crimenes = ['lara', 'cano', 'galan', 'espectador', 'avianca', 'das'];
 
 function textosV03(pagina, fragmentos = datos.textos[pagina]) {
-  const textos = fragmentos.map(([texto, x, y, size, fuente, color, angulo]) => {
+  const textos = fragmentos.filter(([, x]) => !(pagina === 14 && x >= 990) && !(pagina === 19 && x >= 984)).map(([texto, x, y, size, fuente, color, angulo]) => {
     const familia = fuente.startsWith('KarminaSans') ? 'sans' : fuente.startsWith('Karmina') ? 'serif' : 'titulo';
     const peso = fuente.includes('SemiBold') ? 600 : fuente.includes('Bold') ? 700 : fuente.includes('Medium') ? 500 : 400;
     const rotulo = size >= 60;
@@ -40,7 +40,8 @@ function textosV03(pagina, fragmentos = datos.textos[pagina]) {
         height="${tarjeta[3] - tarjeta[1]}" fill="#d6d7da" stroke="#d91403"></rect>` : '';
     return grupo ? `<g data-g="${grupo}">${fondo}${textoSvg}</g>` : textoSvg;
   }).join('');
-  return `<svg class="v03-textos" viewBox="0 0 1920 1080" aria-hidden="true">${textos}</svg>`;
+  return `<svg class="v03-textos" viewBox="0 0 1920 1080" aria-hidden="true">${pagina === 1 ? '<rect data-g="subrayado-portada" x="104.755" y="478.091" width="874.54" height="119.80" fill="#d91403"></rect>' : ''}
+    ${textos}</svg>`;
 }
 
 function sectoresV03() {
@@ -54,10 +55,7 @@ function sectoresV03() {
 
 function cuadro(tipo, pagina, contenido = '', escena) {
   const prefijo = tipo === 'relato' ? 'relato' : 'secuencia';
-  const fondo = new URL(url(`img/v03/${tipo === 'relato' ? 'fondo' : prefijo + '-' + pagina}.webp`), document.baseURI);
-  return `<div class="cuadro-v03" data-g="pagina-${escena?.id ?? pagina}" style="--fondo-cuadro:url('${fondo.href.replaceAll("'", "%27")}')">
-    <span class="v03-bordes v03-bordes--horizontal" aria-hidden="true"></span>
-    <span class="v03-bordes v03-bordes--vertical" aria-hidden="true"></span>
+  return `<div class="cuadro-v03" data-g="pagina-${escena?.id ?? pagina}">
     <img src="${url(`img/v03/${escena ? 'fondo' : prefijo + '-' + pagina}.webp`)}" alt=""
       width="1920" height="1080" ${pagina !== 1 && tipo === 'relato' ? 'loading="lazy"' : ''} decoding="async">
     <p class="v03-lectura">${escapar(escena?.lectura ?? datos[tipo][pagina])}</p>
@@ -95,7 +93,10 @@ function capaHotel(pagina) {
 
 function capasRelato(pagina) {
   if (pagina === 31 || pagina === 32) return capaHotel(pagina);
-  if (pagina === 14) return sectoresV03();
+  if (pagina === 14) return sectoresV03() + `<img class="abs grafico-v03 etiquetas-grafico-v03"
+    src="${url('img/v03/etiquetas-grafico.svg')}" alt="">`;
+  if (pagina === 19) return `<div class="mapa-catedral-v03"><img data-g="mapa-catedral-v03"
+    src="${url('img/v03/mapa-catedral.webp')}" alt="Mapa del recorrido de Envigado a La Catedral"></div>`;
   const graficos = (datos.graficos[pagina] ?? []).map(([nombre, [x, y, x2, y2]]) =>
     `<img class="abs grafico-v03" data-g="${nombre}" src="${url(`img/v03/${nombre}.webp`)}" alt=""
       style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">`).join('');
@@ -131,42 +132,25 @@ function cuadroUbicacionExacta() {
 }
 
 function controlAudio() {
-  return `<div data-g="audio-senal">
-    <button class="audio-v03" type="button" aria-label="Reproducir la narración de la declaración"><span aria-hidden="true">Ⅱ</span></button>
-    <audio src="${url('audio/ubicacion-exacta.mp3')}" preload="none"></audio>
-    <span class="audio-v03__estado" role="status"></span>
-  </div>`;
+  return `<audio data-g="audio-senal" src="${url('audio/ubicacion-exacta.mp3')}" preload="auto"></audio>`;
 }
 
 function armarAudio(k, fin) {
-  const [control] = k.$('audio-senal');
-  const audio = control.querySelector('audio');
-  const boton = control.querySelector('button');
-  const estado = control.querySelector('[role="status"]');
-  const actualizar = () => {
-    const reproduciendo = !audio.paused && !audio.ended;
-    boton.classList.toggle('reproduciendo', reproduciendo);
-    boton.setAttribute('aria-label', reproduciendo
-      ? 'Pausar la narración de la declaración'
-      : 'Reproducir la narración de la declaración');
-  };
-  for (const evento of ['play', 'pause', 'ended']) audio.addEventListener(evento, actualizar);
-  const reproducir = async (automatico) => {
-    estado.textContent = '';
-    try {
-      await audio.play();
-    } catch (error) {
-      if (error.name !== 'AbortError' && !automatico) estado.textContent = 'No se pudo reproducir el audio.';
-    }
-  };
-  boton.addEventListener('click', () => audio.paused ? reproducir(false) : audio.pause());
+  const [audio] = k.$('audio-senal');
+  const escena = audio.closest('.cuadro-v03');
+  const reproducir = () => audio.play().catch(() => {});
+  escena.addEventListener('click', () => {
+    if (!visible) return;
+    if (audio.paused) reproducir();
+    else audio.pause();
+  });
 
   let visible = false;
   function sincronizar() {
     const siguiente = k.tl.scrollTrigger.isActive && k.tl.time() < fin && !document.hidden;
     if (visible === siguiente) return;
     visible = siguiente;
-    if (visible && !audio.ended) reproducir(true);
+    if (visible && !audio.ended) reproducir();
     else if (!visible) audio.pause();
   }
   k.tl.eventCallback('onUpdate', sincronizar);
@@ -232,27 +216,32 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
     build(k) {
       transiciones(k, paginas, intervalo, fundido);
       if (id === 'portada') {
+        k.barre('subrayado-portada', 0.18, 'izq', { dur: 0.42 });
         k.sale('flecha-portada', 1.10, {}, { dur: 0.36, ease: 'sine.inOut' });
         const [[x, y], [destinoX, destinoY]] = datos.portada;
         k.tl.to(k.$('escobar-portada'), {
           x: destinoX - x, y: destinoY - y, duration: 1.05, ease: 'sine.inOut',
         }, 1.10);
       }
+      const titulosVistos = new Set();
       paginas.forEach((pagina, i) => {
         const inicio = i * intervalo;
         k.crece(`hito-linea-${pagina}`, inicio + 0.04, 'top', { dur: 0.46 });
         k.entra(`hito-punto-${pagina}`, inicio + 0.24, { scale: 0 }, { dur: 0.22 });
-        k.barre(k.$('titulo-v03').filter(el => el.closest('.cuadro-v03').dataset.g === `pagina-${pagina}`),
-          inicio + 0.06, 'izq', { dur: 0.46, stagger: 0.07 });
+        const titulos = k.$('titulo-v03').filter(el => el.closest('.cuadro-v03').dataset.g === `pagina-${pagina}`);
+        const firma = titulos.map(el => el.textContent.trim()).join(' ');
+        if (firma && !titulosVistos.has(firma)) {
+          k.barre(titulos, inicio + 0.06, 'izq', { dur: 0.46, stagger: 0.07 });
+          titulosVistos.add(firma);
+        }
         k.entra(k.$('hito-v03').filter(el => el.closest('.cuadro-v03').dataset.g === `pagina-${pagina}`),
           inicio + 0.24, { x: -18 }, { dur: 0.34 });
       });
       if (id === 'consecuencias') k.entra('sector-v03', 0.08, {}, { dur: 0.25, stagger: 0.065 });
       if (id === 'catedral') {
-        for (const [pagina, inicio, origen] of [[19, 1.24, '66% 69%'], [21, 4.34, '52% 26%']]) {
-          const imagen = k.$(`pagina-${pagina}`)[0].querySelector(':scope > img');
-          k.tl.to(imagen, { scale: 1.65, transformOrigin: origen, duration: 0.8, ease: 'sine.inOut' }, inicio);
-        }
+        k.tl.to(k.$('mapa-catedral-v03'), {
+          scale: 1.2, transformOrigin: '52% 78%', duration: 0.55, ease: 'sine.inOut',
+        }, 1.8 * intervalo);
       }
       if (id === 'tequendama') {
         k.tl.to(k.$('hotel-fachada'), { scale: 1.14, x: -26, y: -20, duration: 0.77, ease: 'sine.inOut' }, 2.88);

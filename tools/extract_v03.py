@@ -197,6 +197,28 @@ def separar_timeline(pagina, numero, capas):
     capas["timeline"][numero] = elementos
 
 
+def exportar_etiquetas_grafico(pagina):
+    SVG = "{http://www.w3.org/2000/svg}"
+    HREF = "{http://www.w3.org/1999/xlink}href"
+    ET.register_namespace("", SVG[1:-1])
+    ET.register_namespace("xlink", HREF[1:].split("}")[0])
+    original = ET.fromstring(pagina.get_svg_image(text_as_path=True))
+    salida = ET.Element(SVG + "svg", {"viewBox": "0 0 1920 1080"})
+    usos = []
+    for nodo in original.iter(SVG + "use"):
+        referencia = nodo.get(HREF, "")
+        if not referencia.startswith("#font_"):
+            continue
+        matriz = nodo.get("transform", "").removeprefix("matrix(").removesuffix(")").split(",")
+        if len(matriz) == 6 and float(matriz[4]) >= 990:
+            usos.append(nodo)
+    ids = {n.get(HREF)[1:] for n in usos}
+    definiciones = ET.SubElement(salida, SVG + "defs")
+    definiciones.extend(n for n in original[0] if n.get("id") in ids)
+    salida.extend(usos)
+    ET.ElementTree(salida).write(OUTPUT / "etiquetas-grafico.svg", encoding="utf-8")
+
+
 def exportar_paginas(documento, prefijo, capas):
     textos = {}
     for numero, pagina in enumerate(documento, 1):
@@ -211,6 +233,13 @@ def exportar_paginas(documento, prefijo, capas):
             separar_capas(pagina, [rect for _, rect in graficos], texto=numero == 38)
             if numero == 34:
                 separar_capas(pagina, [(x - 2, y - 2, x + 22, y + 22) for x, y in PUNTOS_UBICACION])
+        if numero == 1:
+            separar_capas(pagina, [(104, 477, 980, 599)])
+        if numero == 14:
+            exportar_etiquetas_grafico(pagina)
+        if numero == 19:
+            guardar_pixmap(pagina.get_pixmap(matrix=fitz.Matrix(2, 2),
+                          clip=fitz.Rect(984, 288, 1815, 903)), "mapa-catedral")
         separar_timeline(pagina, numero, capas)
         capas["textos"][numero] = extraer_textos(pagina)
         placas = [tuple(d["rect"]) for d in pagina.get_drawings()
