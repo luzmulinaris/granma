@@ -40,7 +40,9 @@ export function capasSecuenciaV03(nombre) {
         ${pieza('galan-saludo', [-117, 0, 151, 354], null, 'vehiculo-svg')}
       </div>` + figurasGalan.map(([x, y], i) => destello(`impacto-galan-${i}`, x, y, 120)).join('');
     case 'espectador':
-      return pieza('espectador-camion', [732, 565, 326, 161], 'camion-v03', 'vehiculo-svg')
+      return `<img class="abs grafico-v03" data-g="detalle-espectador" src="${url('img/v03/detalle-espectador.webp')}" alt=""
+          style="left:958px;top:435px;width:332px;height:226px">`
+        + pieza('espectador-camion-v03', [732, 565, 326, 161], 'camion-v03', 'vehiculo-svg')
         + destello('impacto-espectador', 841, 409, 318, true);
     case 'avianca':
       return `<img class="abs avianca-v03" data-g="avion-v03" src="${url('img/movimiento-v02-36.webp')}"
@@ -117,6 +119,8 @@ export function animaCapasV03(k, nombre) {
       return 4.23;
     case 'espectador':
       k.entra('camion-v03', 0.05, { x: 1200 }, { dur: 1.25, ease: 'sine.out' });
+      k.entra('detalle-espectador', 1.34, {}, { dur: 0.32 });
+      k.sale('detalle-espectador', 2.10, {}, { dur: 0.28 });
       impacto(k, 'impacto-espectador', 2.40);
       return 3.30;
     case 'avianca':
@@ -129,7 +133,7 @@ export function animaCapasV03(k, nombre) {
       tl.to($('avion-v03'), { x: 770, y: 20, rotation: 43, duration: 1.0, ease: 'sine.inOut' }, 2.38);
       return 3.68;
     case 'das':
-      k.entra('auto-das-v03', 1.44, { x: 1040 }, { dur: 0.68, ease: 'sine.out' });
+      k.entra('auto-das-v03', 0.18, { x: 1040 }, { dur: 0.68, ease: 'sine.out' });
       impacto(k, 'impacto-das', 2.20);
       return 3.03;
   }

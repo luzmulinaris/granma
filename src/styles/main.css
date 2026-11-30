@@ -1064,7 +1064,7 @@ html:has(.visor-reconstruccion[open]) {
 }
 .boton-reconstruccion--v03 {
   left: 1080px;
-  top: 1027px;
+  top: calc(1027px - var(--recorte-inferior-v03, 0px));
   padding-block: 6px;
 }
 .audio-v03 {
@@ -1158,9 +1158,6 @@ html:has(.visor-reconstruccion[open]) {
 }
 
 
-#tequendama .cuadro-v03 {
-  overflow: hidden;
-}
 .hotel-v03 {
   transform-origin: 62% 35%;
 }
@@ -1176,4 +1173,59 @@ html:has(.visor-reconstruccion[open]) {
   fill: none;
   stroke: var(--rojo);
   stroke-width: 3;
+}
+
+/* El arte conserva su encuadre, con el fondo extendido hasta los bordes. */
+.v03-bordes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.v03-bordes::before,
+.v03-bordes::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--fondo-cuadro) center / 100% 100%;
+}
+.v03-bordes--horizontal::before { right: 100%; transform: scaleX(-1); }
+.v03-bordes--horizontal::after { left: 100%; transform: scaleX(-1); }
+.v03-bordes--vertical::before { bottom: 100%; transform: scaleY(-1); }
+.v03-bordes--vertical::after { top: 100%; transform: scaleY(-1); }
+.v03-textos,
+.v03-sectores {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.v03-fuente-titulo { font-family: var(--f-titulo); }
+.v03-fuente-serif { font-family: var(--f-serif); }
+.v03-fuente-sans { font-family: var(--f-sans); }
+
+.v03-hito {
+  position: absolute;
+  background: var(--rojo);
+  pointer-events: none;
+}
+.v03-hito--punto { border-radius: 50%; }
+
+.flecha-portada-v03 {
+  margin-top: calc(-1 * var(--recorte-inferior-v03, 0px));
+}
+
+.plano-exacto-v03 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.plano-exacto-v03 svg {
+  transform: translate(-475px, -10px) scale(.83);
+  transform-origin: top left;
+}
+.plano-exacto-v03 [data-g="plano-fondo"] {
+  display: none;
 }

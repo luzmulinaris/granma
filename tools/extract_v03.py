@@ -3,6 +3,8 @@
 Uso: python tools/extract_v03.py <maqueta.pdf> <reconstrucciones.pdf>
 """
 import json
+import math
+import xml.etree.ElementTree as ET
 import sys
 from pathlib import Path
 
@@ -20,7 +22,7 @@ RECORTES_SECUENCIAS = {
     2: MOTOS_LARA,
     3: MOTOS_LARA + [(990, 300, 1134, 369), (1148, 391, 1247, 486)],
     4: MOTOS_LARA + [(990, 300, 1134, 369), (1148, 391, 1247, 486), (399, 384, 540, 427)],
-    7: [(976, 623, 1204, 717)],
+    7: [],
     8: [(921, 796, 1148, 894), (617, 897, 757, 952)],
     9: [(919, 772, 1146, 870), (934, 880, 1071, 958), (1780, 653, 1935, 784)],
     10: [(919, 772, 1146, 870), (1780, 653, 1935, 784)],
@@ -33,14 +35,14 @@ RECORTES_SECUENCIAS = {
 }
 
 
-def separar_capas(pagina, rectangulos, *, texto=False, tocar=False):
+def separar_capas(pagina, rectangulos, *, texto=False, tocar=False, grafica=True):
     for rect in rectangulos:
         pagina.add_redact_annot(rect, fill=False, cross_out=False)
     if rectangulos:
         pagina.apply_redactions(
             images=fitz.PDF_REDACT_IMAGE_NONE,
             graphics=(fitz.PDF_REDACT_LINE_ART_REMOVE_IF_TOUCHED if tocar
-                      else fitz.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED),
+                      else fitz.PDF_REDACT_LINE_ART_REMOVE_IF_COVERED) if grafica else 0,
             text=fitz.PDF_REDACT_TEXT_REMOVE if texto else fitz.PDF_REDACT_TEXT_NONE,
         )
 
@@ -63,6 +65,18 @@ def exportar_secuencia(documento, numero):
     imagen = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
     if insignia:
         imagen.paste(Image.frombytes("RGB", (insignia.width, insignia.height), insignia.samples), (1046, 407))
+    if numero == 14:
+        zona = (958, 435, 1290, 661)
+        original = imagen.crop(zona)
+        original.save(OUTPUT / "detalle-espectador.webp", quality=88)
+        # The original illustration is vector art drawn over the photograph.
+        separar_capas(pagina, [zona])
+        limpio = pagina.get_pixmap(clip=fitz.Rect(zona), alpha=False)
+        imagen.paste(Image.frombytes("RGB", (limpio.width, limpio.height), limpio.samples), zona[:2])
+    if numero == 7:
+        zona = fitz.Rect(976, 623, 1204, 717)
+        limpio = documento[5].get_pixmap(clip=zona, alpha=False)
+        imagen.paste(Image.frombytes("RGB", (limpio.width, limpio.height), limpio.samples), (976, 623))
     if numero == 13:
         # Los actores conservan la misma posición del fotograma anterior.
         zona = fitz.Rect(784, 345, 1084, 540)
@@ -75,7 +89,6 @@ PUNTOS_UBICACION = [(356, 463), (415, 450), (420, 556), (359, 556), (496, 556),
                     (511, 456), (593, 454), (456, 431), (592, 541), (598, 590),
                     (539, 595), (533, 531)]
 GRAFICOS = {
-    14: [("consecuencias", (1095, 188, 1820, 855))],
     38: [("version-1", (750, 263, 1185, 501)),
          ("version-2", (750, 554, 1185, 730)),
          ("version-3", (750, 777, 1185, 970))],
@@ -107,7 +120,84 @@ def guardar_pixmap(pixmap, nombre):
     )
 
 
-def exportar_paginas(documento, prefijo):
+def extraer_textos(pagina):
+    resultado = []
+    for bloque in pagina.get_text("dict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]:
+        for linea in bloque["lines"]:
+            angulo = math.degrees(math.atan2(linea["dir"][1], linea["dir"][0]))
+            for tramo in linea["spans"]:
+                if not tramo["text"].strip():
+                    continue
+                x, y = tramo["origin"]
+                resultado.append([tramo["text"], round(x, 2), round(y, 2),
+                                  round(tramo["size"], 2), tramo["font"],
+                                  f'#{tramo["color"]:06x}', round(angulo, 2)])
+    separar_capas(pagina, [pagina.rect], texto=True, grafica=False)
+    return resultado
+
+
+def separar_grafico(pagina):
+    # Los sectores están en dos colores. La leyenda queda fuera del área de datos.
+    ET.register_namespace('', 'http://www.w3.org/2000/svg')
+    ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
+    arbol = ET.fromstring(pagina.get_svg_image(text_as_path=False))
+    sectores = []
+    for padre in arbol.iter():
+        for nodo in list(padre):
+            if nodo.tag.endswith('}path') and nodo.get('fill') in ('#ff1d13', '#4f575c'):
+                if padre is arbol or nodo.get('d', '').count('C') < 1:
+                    continue
+                # La leyenda se dibuja junto a su texto, alrededor de x=970.
+                matriz = nodo.get('transform', '').removeprefix('matrix(').removesuffix(')').split(',')
+                if len(matriz) != 6 or float(matriz[4]) < 1090:
+                    continue
+                sectores.append(dict(nodo.attrib))
+                padre.remove(nodo)
+    separar_capas(pagina, [(1040, 180, 1900, 1050)])
+    guardar_pixmap(pagina.get_pixmap(), "relato-14")
+    separar_capas(pagina, [(60, 149, 960, 450), (940, 880, 1050, 1020)])
+    guardar_pixmap(pagina.get_pixmap(), "fondo")
+    return sectores
+
+
+GRUPOS_VISUALES = {
+    23: [(x, 497, x + 315, 876) for x in (120, 460, 801, 1143, 1484)],
+    29: [(280, y, 1660, y + 141) for y in (416, 563, 710, 857)],
+}
+
+
+def guardar_grupos(pagina, numero, capas):
+    pixmap = pagina.get_pixmap()
+    imagen = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
+    with Image.open(OUTPUT / "fondo.webp") as fondo:
+        for indice, rect in enumerate(GRUPOS_VISUALES[numero]):
+            nombre = f"grupo-{numero}-{indice}"
+            imagen.crop(rect).save(OUTPUT / f"{nombre}.webp", quality=88)
+            imagen.paste(fondo.crop(rect), rect[:2])
+            capas["graficos"].setdefault(numero, []).append([nombre, rect])
+    imagen.save(OUTPUT / f"relato-{numero}.webp", quality=88)
+
+
+def separar_timeline(pagina, numero, capas):
+    if numero not in (4, 5, 8, 9, 10, 11, 12, 13, 15, 16, 17, 24, 25, 26, 33, 34, 35, 37):
+        return
+    elementos = []
+    for dibujo in pagina.get_drawings():
+        rect = dibujo["rect"]
+        color = dibujo["fill"] or dibujo["color"]
+        if not color or not (color[0] > .6 and color[1] < .25 and color[2] < .25):
+            continue
+        x0, y0, x1, y1 = tuple(rect)
+        if 1050 < x0 < 1070 and rect.width < 1 and rect.height > 500:
+            elementos.append(["linea", x0, y0, x1, y1])
+        elif 1050 < x0 < 1060 and 15 < rect.width < 17 and abs(rect.width - rect.height) < .1:
+            elementos.append(["punto", x0, y0, x1, y1])
+    separar_capas(pagina, [(x0 - 3, y0 - 3, x1 + 3, y1 + 3)
+                          for _, x0, y0, x1, y1 in elementos])
+    capas["timeline"][numero] = elementos
+
+
+def exportar_paginas(documento, prefijo, capas):
     textos = {}
     for numero, pagina in enumerate(documento, 1):
         textos[numero] = " ".join(pagina.get_text().split())
@@ -121,7 +211,22 @@ def exportar_paginas(documento, prefijo):
             separar_capas(pagina, [rect for _, rect in graficos], texto=numero == 38)
             if numero == 34:
                 separar_capas(pagina, [(x - 2, y - 2, x + 22, y + 22) for x, y in PUNTOS_UBICACION])
-        guardar_pixmap(pagina.get_pixmap(alpha=False), f"{prefijo}-{numero}")
+        separar_timeline(pagina, numero, capas)
+        capas["textos"][numero] = extraer_textos(pagina)
+        placas = [tuple(d["rect"]) for d in pagina.get_drawings()
+                  if d["fill"] and max(d["fill"]) < .03
+                  and 270 < d["rect"].width < 1750 and 89 < d["rect"].height < 104
+                  and any(size >= 60 and color == '#ffffff'
+                          and d["rect"].contains(fitz.Point(x, y))
+                          for _, x, y, size, _, color, _ in capas["textos"][numero])]
+        capas["placas"][numero] = placas
+        separar_capas(pagina, [(x - .5, y - .5, x2 + .5, y2 + .5) for x, y, x2, y2 in placas])
+        if numero == 14:
+            capas["sectores"] = separar_grafico(pagina)
+        elif numero in GRUPOS_VISUALES:
+            guardar_grupos(pagina, numero, capas)
+        else:
+            guardar_pixmap(pagina.get_pixmap(alpha=False), f"{prefijo}-{numero}")
     return textos
 
 
@@ -158,26 +263,58 @@ def exportar_portada(documento):
     return posiciones
 
 
+def exportar_camion(pagina):
+    dibujos = [d for d in pagina.get_drawings() if 41 <= d["seqno"] <= 57]
+    formas = []
+    for dibujo in dibujos:
+        ruta = []
+        anterior = None
+        for tipo, inicio, *puntos in dibujo["items"]:
+            if inicio != anterior:
+                if ruta:
+                    ruta.append("Z")
+                ruta.append(f"M{inicio.x:.3f} {inicio.y:.3f}")
+            coordenadas = " ".join(f"{p.x:.3f} {p.y:.3f}" for p in puntos)
+            ruta.append(("C" if tipo == "c" else "L") + coordenadas)
+            anterior = puntos[-1]
+        color = "#" + "".join(f"{round(c * 255):02x}" for c in dibujo["fill"])
+        regla = "evenodd" if dibujo["even_odd"] else "nonzero"
+        formas.append(f'<path d="{" ".join(ruta)} Z" fill="{color}" fill-rule="{regla}"/>')
+    (ROOT / "public" / "svg" / "espectador-camion-v03.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="732 565 326 161">' +
+        "".join(formas) + "</svg>\n", encoding="utf-8"
+    )
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with fitz.open(sys.argv[1]) as maqueta, fitz.open(sys.argv[2]) as secuencias:
+        exportar_camion(secuencias[13])
         portada = exportar_portada(maqueta)
         radio = exportar_imagen(maqueta, maqueta[35], 1009, 1402, "radio")
         hotel = {
             31: exportar_imagen(maqueta, maqueta[30], 1024, 696, "hotel-fachada"),
             32: exportar_imagen(maqueta, maqueta[31], 1024, 1536, "hotel-interior"),
         }
+        separar_capas(maqueta[31], [(931, 572, 1238, 707)])
+        tarjetas_radio = [tuple(d["rect"]) for d in maqueta[35].get_drawings()
+                          if d["fill"] and .85 < d["fill"][0] < .88
+                          and 85 < d["rect"].width < 200 and 35 < d["rect"].height < 38]
+        separar_capas(maqueta[35], [(x - 1, y - 1, x2 + 1, y2 + 1)
+                                    for x, y, x2, y2 in tarjetas_radio])
         fechas = {numero: corregir_fecha(maqueta[numero - 1]) for numero in PAGINAS_FECHAS}
+        capas = {"textos": {}, "placas": {}, "timeline": {}, "graficos": dict(GRAFICOS)}
         datos = {
             "portada": portada,
             "radio": radio,
+            "tarjetasRadio": tarjetas_radio,
             "hotel": hotel,
             "fechas": fechas,
             "puntos": PUNTOS_UBICACION,
-            "graficos": GRAFICOS,
-            "relato": exportar_paginas(maqueta, "relato"),
-            "secuencias": exportar_paginas(secuencias, "secuencia"),
+            "relato": exportar_paginas(maqueta, "relato", capas),
+            "secuencias": exportar_paginas(secuencias, "secuencia", capas),
         }
+    datos.update(capas)
     for numero, (fecha, _, _) in fechas.items():
         datos["relato"][numero] += f" {fecha}"
     (ROOT / "src" / "data" / "v03.json").write_text(

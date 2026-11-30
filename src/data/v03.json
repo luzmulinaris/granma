@@ -19,6 +19,134 @@
     1651.928955078125,
     1058.48193359375
   ],
+  "tarjetasRadio": [
+    [
+      882.4819946289062,
+      47.89794921875,
+      1026.4599609375,
+      84.2869873046875
+    ],
+    [
+      1349.738037109375,
+      61.12701416015625,
+      1504.111083984375,
+      97.5159912109375
+    ],
+    [
+      1519.4229736328125,
+      214.28802490234375,
+      1630.0460205078125,
+      250.677001953125
+    ],
+    [
+      1470.18994140625,
+      320.1199951171875,
+      1615.0479736328125,
+      356.50897216796875
+    ],
+    [
+      1493.626953125,
+      452.4100341796875,
+      1605.6729736328125,
+      488.79901123046875
+    ],
+    [
+      1477.0970458984375,
+      515.905029296875,
+      1566.923095703125,
+      552.2940063476562
+    ],
+    [
+      1486.4720458984375,
+      608.1380004882812,
+      1630.048095703125,
+      644.5269775390625
+    ],
+    [
+      1455.5340576171875,
+      693.9559936523438,
+      1644.736083984375,
+      730.344970703125
+    ],
+    [
+      1487.405029296875,
+      783.136962890625,
+      1676.6070556640625,
+      819.5250244140625
+    ],
+    [
+      1495.1490478515625,
+      890.04296875,
+      1615.048095703125,
+      926.4320068359375
+    ],
+    [
+      1536.262939453125,
+      399.59503173828125,
+      1675.594970703125,
+      435.9840087890625
+    ],
+    [
+      744.7440185546875,
+      470.15301513671875,
+      922.0859985351562,
+      506.5419921875
+    ],
+    [
+      905.6799926757812,
+      572.8829956054688,
+      1039.27197265625,
+      609.27197265625
+    ],
+    [
+      877.5549926757812,
+      687.3410034179688,
+      1018.02197265625,
+      723.72998046875
+    ],
+    [
+      701.3070068359375,
+      841.6400146484375,
+      889.7420043945312,
+      878.0289916992188
+    ]
+  ],
+  "hotel": {
+    "31": [
+      693.6759033203125,
+      49.8895263671875,
+      2212.8701171875,
+      1082.466796875
+    ],
+    "32": [
+      1037.329833984375,
+      -20.8782958984375,
+      1771.248779296875,
+      1080.0
+    ]
+  },
+  "fechas": {
+    "33": [
+      "1 de diciembre 1993",
+      1100.55,
+      785.25
+    ],
+    "34": [
+      "1 de diciembre 1993",
+      1100.55,
+      785.25
+    ],
+    "35": [
+      "1 de diciembre 1993",
+      1100.55,
+      570.85
+    ],
+    "37": [
+      "2 de diciembre 1993",
+      1100.55,
+      785.25
+    ]
+  },
   "puntos": [
     [
       356,
@@ -69,77 +197,6 @@
       531
     ]
   ],
-  "graficos": {
-    "14": [
-      [
-        "consecuencias",
-        [
-          1095,
-          188,
-          1820,
-          855
-        ]
-      ]
-    ],
-    "38": [
-      [
-        "version-1",
-        [
-          750,
-          263,
-          1185,
-          501
-        ]
-      ],
-      [
-        "version-2",
-        [
-          750,
-          554,
-          1185,
-          730
-        ]
-      ],
-      [
-        "version-3",
-        [
-          750,
-          777,
-          1185,
-          970
-        ]
-      ]
-    ],
-    "39": [
-      [
-        "barra-1",
-        [
-          958,
-          443,
-          1647,
-          522
-        ]
-      ],
-      [
-        "barra-2",
-        [
-          958,
-          579,
-          1140,
-          657
-        ]
-      ],
-      [
-        "barra-3",
-        [
-          958,
-          697,
-          1064,
-          776
-        ]
-      ]
-    ]
-  },
   "relato": {
     "1": "La caída de Pablo Escobar El narcotraﬁcante más poderoso y temido de la historia",
     "2": "| Introducción Pablo Emilio Escobar Gaviria (1949–1993) fue un narcotraﬁcante colombiano y uno de los principales líderes del Cartel de Medellín. Su organización acumuló poder mediante el tráﬁco de cocaína, la corrupción y la violencia. Mientras buscaba reconocimiento público e incursionaba en la política, impulsó una confrontación contra el Estado para evitar su extradición a Estados Unidos. Sus últimos años estuvieron marcados por los asesinatos y atentados vinculados a esa confrontación, su entrega negociada en 1991 y la fuga de La Catedral en 1992. La persecución posterior terminó con su localización y muerte durante un operativo policial en Medellín, el 2 de diciembre de 1993.",
@@ -202,40 +259,5920 @@
     "18": "Ediﬁcio del DAS 6 de diciembre - bogotá carrera 27| calle 18 departamento de seguridad",
     "19": "Un cochebomba se posiciona frente al ediﬁcio del DAS 1 A las el cochebomba explota junto al edifcio 2"
   },
-  "fechas": {
-    "33": [
-      "1 de diciembre 1993",
-      1100.55,
-      785.25
+  "textos": {
+    "1": [
+      [
+        "La caída de ",
+        103.62,
+        462.94,
+        141.7,
+        "Amplitude-Bold",
+        "#080808",
+        0.0
+      ],
+      [
+        "Pablo Escobar",
+        103.62,
+        588.91,
+        141.7,
+        "Amplitude-Bold",
+        "#080808",
+        0.0
+      ],
+      [
+        "El narcotraﬁcante más poderoso y temido ",
+        104.75,
+        669.42,
+        39.4,
+        "Amplitude-Medium",
+        "#000000",
+        0.0
+      ],
+      [
+        "de la historia",
+        104.75,
+        711.97,
+        39.4,
+        "Amplitude-Medium",
+        "#000000",
+        0.0
+      ]
     ],
-    "34": [
-      "1 de diciembre 1993",
-      1100.55,
-      785.25
+    "2": [
+      [
+        "| ",
+        886.98,
+        327.28,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Introducción",
+        915.17,
+        327.28,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Pablo Emilio Escobar Gaviria (1949–1993) fue un narcotraﬁcante ",
+        886.42,
+        391.72,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "colombiano y uno de los principales líderes del Cartel de Medellín. ",
+        887.64,
+        426.62,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Su organización acumuló poder mediante el tráﬁco de cocaína, ",
+        887.41,
+        461.52,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "la corrupción y la violencia. Mientras buscaba reconocimiento ",
+        887.21,
+        496.42,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "público e incursionaba en la política, impulsó una confrontación ",
+        887.32,
+        531.32,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "contra el Estado para evitar su extradición a Estados Unidos.",
+        887.73,
+        566.22,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Sus últimos años estuvieron marcados por los asesinatos y atentados ",
+        887.47,
+        636.02,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "vinculados a esa confrontación, su entrega negociada en 1991 y la ",
+        885.72,
+        670.92,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "fuga de La Catedral en 1992. ",
+        887.38,
+        705.82,
+        29.08,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La persecución posterior terminó ",
+        1219.27,
+        705.82,
+        29.08,
+        "Karmina-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "con su localización y muerte durante un operativo policial en ",
+        887.9,
+        740.71,
+        29.08,
+        "Karmina-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Medellín, el 2 de diciembre de 1993.",
+        886.83,
+        775.61,
+        29.08,
+        "Karmina-Bold",
+        "#1e120d",
+        0.0
+      ]
     ],
-    "35": [
-      "1 de diciembre 1993",
-      1100.55,
-      570.85
+    "3": [
+      [
+        "Escobar queda expuesto",
+        886.98,
+        311.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        876.43,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        904.62,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ]
     ],
-    "37": [
-      "2 de diciembre 1993",
-      1100.55,
-      785.25
-    ]
-  },
-  "hotel": {
+    "4": [
+      [
+        "Escobar queda expuesto",
+        886.98,
+        311.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        876.43,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        904.62,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Durante sus primeros años, Escobar ejercía como Suplente de Jairo Ortega ",
+        886.98,
+        382.1,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "en la Cámara de Representantes. La representación política le ofrecía acceso ",
+        886.98,
+        415.63,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "y legitimidad pública.",
+        886.98,
+        449.16,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Agosto de 1983",
+        1096.08,
+        566.18,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Rodrigo Lara Bonilla, el ministro de Justicia de ",
+        1097.24,
+        655.46,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Colombia denuncia públicamente los vínculos ",
+        1097.26,
+        680.92,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de Pablo Escobar y otros jefes del Cartel de ",
+        1097.28,
+        706.38,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Medellín con el narcotráﬁco y la política.  ",
+        1097.28,
+        731.84,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Denuncia pública al narcotraﬁco",
+        1095.24,
+        622.94,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "5": [
+      [
+        "La noticia de la captura de Escobar en 1976 ",
+        1097.24,
+        621.67,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "vuelve a ser pública.  La exposición de sus an-",
+        1097.24,
+        647.13,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "tecedentes y las actuaciones judiciales alteran ",
+        1097.24,
+        672.59,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "su posición. Finalmente queda expuesto como ",
+        1097.24,
+        698.05,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "jefe del cartel de Medellín y visibilidad pública ",
+        1097.24,
+        723.51,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "se convierte en una vulnerabilidad.",
+        1097.24,
+        748.97,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Escobar queda expuesto",
+        886.98,
+        311.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        876.43,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        904.62,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Durante sus primeros años, Escobar ejercía como Suplente de Jairo Ortega ",
+        886.98,
+        382.1,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "en la Cámara de Representantes. La representación política le ofrecía acceso ",
+        886.98,
+        415.63,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "y legitimidad pública.",
+        886.98,
+        449.16,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "1984",
+        1096.08,
+        566.18,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "6": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "7": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.41,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "8": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.41,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Primer crimen: Asesinato de",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Rodrgio Lara Bonilla",
+        1099.71,
+        876.43,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Rodrigo Lara Bonilla, el ministro de Justicia ",
+        1101.71,
+        912.42,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de Colombia que había expuesto a Escobar, ",
+        1101.71,
+        937.88,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "es asesinado el 30 de abril de 1984 en Bogotá, ",
+        1101.71,
+        963.34,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "cuando sicarios en motocicleta dispararon ",
+        1101.71,
+        988.8,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "contra su vehículo.",
+        1101.71,
+        1014.26,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Abril de 1984",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "9": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Segundo crimen: Asesinato de",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Guillermo Cano",
+        1099.71,
+        876.43,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El 17 de diciembre es asesinado el director de ",
+        1101.71,
+        912.42,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El Espectador. El periodista había denuncia-",
+        1101.71,
+        937.88,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "do el narcotráﬁco y los antecedentes de Es-",
+        1101.71,
+        963.34,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "cobar.",
+        1101.71,
+        988.8,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Diciembre de 1986",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "10": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tercer crimen: Asesinato de",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Luís Carlos Galán",
+        1099.71,
+        876.43,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El 18 de agosto es asesinado en Soacha el ",
+        1101.71,
+        912.42,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "candidato presidencial Luis Carlos Galán. ",
+        1101.71,
+        937.88,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Su oposición al narcotráﬁco y su defensa ",
+        1101.71,
+        963.34,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de la extradición lo habían convertido en ",
+        1101.71,
+        988.8,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "un objetivo.",
+        1101.71,
+        1014.26,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Agosto de 1989",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "11": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Cuarto crimen:  Atentado a la ",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "sede de \"El Espectador\"",
+        1099.71,
+        876.43,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El 2 de septiembre una bomba destruye parte ",
+        1101.71,
+        912.42,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de las instalaciones del periódico en Bogotá en ",
+        1101.71,
+        937.88,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "busca de silenciar las denuncias periodísticas",
+        1101.71,
+        963.34,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Septiembre de 1989",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "12": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Quinto crimen:  Atentado al ",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "vuelo 203 de Avianca",
+        1099.71,
+        876.43,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El 27 de noviembre una bomba destruye el ",
+        1101.71,
+        912.42,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "avión en vuelo. Mueren las 107 personas que ",
+        1101.71,
+        937.88,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "iban a bordo. La violencia alcanza a pasaje-",
+        1101.71,
+        963.34,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "ros y tripulantes civiles.",
+        1101.71,
+        988.8,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Noviembre de 1989",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "13": [
+      [
+        "Violencia para frenar",
+        890.92,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la extradición",
+        890.92,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        908.56,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras quedar expuestos sus antecedentes, Escobar pasó a la clandestinidad. ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de ser extraditado a Estados Unidos se convirtió en uno de ",
+        890.92,
+        517.41,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los principales motivos de confrontación entre él y el Estado colombiano. ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Bajo el nombre de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los Extraditables",
+        1104.28,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#d91403",
+        0.0
+      ],
+      [
+        ", narcotraﬁcantes recurrieron a ame-",
+        1300.25,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nazas, secuestros y atentados durante más de dos años para presionar al ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Estado contra esa medida.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Último crimen:  Atentado al ",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "ediﬁcio del DAS",
+        1099.71,
+        876.43,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El 6 de diciembre un carro bomba explota ",
+        1101.71,
+        912.42,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "junto a la sede del Departamento Adminis-",
+        1101.71,
+        937.88,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "trativo de Seguridad en Bogotá. El atentado ",
+        1101.71,
+        963.34,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "afecta también a las personas y las viviendas ",
+        1101.71,
+        988.8,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "del entorno.",
+        1101.71,
+        1014.26,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Diciembre de 1989",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "14": [
+      [
+        "Las consecuencias de",
+        101.96,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "los atentados",
+        101.96,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        91.41,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antecedentes",
+        119.6,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Los asesinatos y atentados golpearon a funcionarios, dirigentes políticos, ",
+        101.96,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "periodistas y civiles. Escobar y sus aliados recurrieron a la violencia para ",
+        101.96,
+        517.41,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "silenciar denuncias, atacar a sus adversarios y presionar al Estado contra ",
+        101.96,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "la extradición. ",
+        101.96,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "fallecidos",
+        996.67,
+        935.01,
+        27.66,
+        "KarminaSans",
+        "#1f191a",
+        0.0
+      ],
+      [
+        "heridos",
+        996.67,
+        976.55,
+        27.66,
+        "KarminaSans",
+        "#1f191a",
+        0.0
+      ],
+      [
+        "250",
+        1480.19,
+        483.25,
+        21.46,
+        "KarminaSans-SemiBold",
+        "#3d3d3d",
+        0.0
+      ],
+      [
+        "750",
+        1480.19,
+        390.79,
+        21.46,
+        "KarminaSans-SemiBold",
+        "#3d3d3d",
+        0.0
+      ],
+      [
+        "1500",
+        1480.19,
+        300.18,
+        21.46,
+        "KarminaSans-SemiBold",
+        "#3d3d3d",
+        0.0
+      ],
+      [
+        "2500",
+        1480.19,
+        210.16,
+        21.46,
+        "KarminaSans-SemiBold",
+        "#3d3d3d",
+        0.0
+      ],
+      [
+        "l",
+        1472.82,
+        546.45,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        4.98
+      ],
+      [
+        ".",
+        1479.38,
+        547.07,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        9.19
+      ],
+      [
+        "b",
+        1485.97,
+        548.19,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        16.16
+      ],
+      [
+        "o",
+        1493.02,
+        550.16,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        22.96
+      ],
+      [
+        "n",
+        1501.42,
+        553.7,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        30.44
+      ],
+      [
+        "i",
+        1509.1,
+        558.34,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        35.83
+      ],
+      [
+        "l",
+        1512.25,
+        560.54,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        40.27
+      ],
+      [
+        "l",
+        1517.27,
+        564.78,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        45.93
+      ],
+      [
+        "a",
+        1521.86,
+        569.44,
+        16.62,
+        "KarminaSans-SemiBold",
+        "#000000",
+        52.24
+      ],
+      [
+        "g",
+        1526.47,
+        591.31,
+        18.9,
+        "KarminaSans-SemiBold",
+        "#000000",
+        69.56
+      ],
+      [
+        ".",
+        1529.49,
+        599.77,
+        18.9,
+        "KarminaSans-SemiBold",
+        "#000000",
+        76.01
+      ],
+      [
+        "c",
+        1531.16,
+        606.69,
+        18.9,
+        "KarminaSans-SemiBold",
+        "#000000",
+        85.18
+      ],
+      [
+        "a",
+        1531.88,
+        614.79,
+        18.9,
+        "KarminaSans-SemiBold",
+        "#000000",
+        93.34
+      ],
+      [
+        "n",
+        1531.47,
+        623.24,
+        18.9,
+        "KarminaSans-SemiBold",
+        "#000000",
+        102.21
+      ],
+      [
+        "o",
+        1529.52,
+        632.51,
+        18.9,
+        "KarminaSans-SemiBold",
+        "#000000",
+        111.8
+      ],
+      [
+        "c",
+        1557.68,
+        716.47,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        138.32
+      ],
+      [
+        ".",
+        1551.13,
+        722.22,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        141.42
+      ],
+      [
+        "g",
+        1542.48,
+        728.84,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        147.93
+      ],
+      [
+        "a",
+        1534.48,
+        733.85,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        152.41
+      ],
+      [
+        "l",
+        1526.46,
+        738.02,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        156.43
+      ],
+      [
+        "á",
+        1519.7,
+        741.01,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        160.46
+      ],
+      [
+        "n",
+        1511.23,
+        744.05,
+        19.33,
+        "KarminaSans-SemiBold",
+        "#000000",
+        165.17
+      ],
+      [
+        "a",
+        1438.73,
+        844.51,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -171.77
+      ],
+      [
+        "t",
+        1430.88,
+        843.38,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -171.77
+      ],
+      [
+        "e",
+        1422.62,
+        841.9,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -167.73
+      ],
+      [
+        "n",
+        1415.04,
+        840.28,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -167.73
+      ],
+      [
+        "t",
+        1405.22,
+        837.71,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -163.04
+      ],
+      [
+        "a",
+        1398.3,
+        835.63,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -163.04
+      ],
+      [
+        "d",
+        1389.73,
+        832.7,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -158.68
+      ],
+      [
+        "o",
+        1380.79,
+        829.22,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -156.1
+      ],
+      [
+        "“",
+        1368.23,
+        823.51,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -152.96
+      ],
+      [
+        "e",
+        1361.75,
+        820.21,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -152.96
+      ],
+      [
+        "l",
+        1354.93,
+        816.43,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -149.05
+      ],
+      [
+        "e",
+        1345.69,
+        810.8,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -146.23
+      ],
+      [
+        "s",
+        1339.22,
+        806.48,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -146.23
+      ],
+      [
+        "p",
+        1332.81,
+        801.87,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -142.16
+      ],
+      [
+        "e",
+        1326.45,
+        796.92,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -142.16
+      ],
+      [
+        "c",
+        1320.68,
+        792.12,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -138.06
+      ],
+      [
+        "t",
+        1314.19,
+        786.29,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -138.06
+      ],
+      [
+        "a",
+        1309.0,
+        781.29,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -133.91
+      ],
+      [
+        "d",
+        1302.7,
+        774.76,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -133.91
+      ],
+      [
+        "o",
+        1296.35,
+        767.6,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -128.92
+      ],
+      [
+        "r",
+        1289.8,
+        759.46,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -128.92
+      ],
+      [
+        "”",
+        1284.69,
+        752.53,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -124.42
+      ],
+      [
+        "a",
+        1237.83,
+        683.9,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -105.85
+      ],
+      [
+        "t",
+        1235.64,
+        676.24,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -105.85
+      ],
+      [
+        "e",
+        1233.63,
+        668.15,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -102.0
+      ],
+      [
+        "n",
+        1231.99,
+        660.53,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -102.0
+      ],
+      [
+        "t",
+        1230.27,
+        650.49,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -97.5
+      ],
+      [
+        "a",
+        1229.31,
+        643.37,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -97.5
+      ],
+      [
+        "d",
+        1228.4,
+        634.31,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -93.34
+      ],
+      [
+        "o",
+        1227.83,
+        624.73,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -93.34
+      ],
+      [
+        "a",
+        1227.73,
+        610.97,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -89.19
+      ],
+      [
+        "a",
+        1228.32,
+        598.52,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -86.14
+      ],
+      [
+        "v",
+        1229.12,
+        590.03,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -82.55
+      ],
+      [
+        "i",
+        1230.28,
+        581.34,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -82.55
+      ],
+      [
+        "a",
+        1230.94,
+        576.99,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -79.27
+      ],
+      [
+        "n",
+        1232.62,
+        568.06,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -79.27
+      ],
+      [
+        "c",
+        1234.93,
+        558.18,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -74.58
+      ],
+      [
+        "a",
+        1237.24,
+        549.78,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -74.58
+      ],
+      [
+        "a",
+        1205.69,
+        285.32,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -38.75
+      ],
+      [
+        "te",
+        1211.94,
+        280.29,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -38.75
+      ],
+      [
+        "n",
+        1224.83,
+        270.5,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -35.35
+      ],
+      [
+        "t",
+        1233.19,
+        264.59,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -35.35
+      ],
+      [
+        "a",
+        1239.21,
+        260.5,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -35.35
+      ],
+      [
+        "d",
+        1246.85,
+        255.53,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -31.73
+      ],
+      [
+        "o",
+        1255.05,
+        250.45,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -31.73
+      ],
+      [
+        "a",
+        1267.08,
+        243.48,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -28.53
+      ],
+      [
+        "l",
+        1275.1,
+        239.13,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -28.53
+      ],
+      [
+        "d",
+        1284.84,
+        234.12,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -25.74
+      ],
+      [
+        "a",
+        1293.27,
+        230.06,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -25.74
+      ],
+      [
+        "s",
+        1301.58,
+        226.28,
+        18.94,
+        "KarminaSans-SemiBold",
+        "#000000",
+        -25.74
+      ]
+    ],
+    "15": [
+      [
+        "Acuerdo de entrega",
+        890.93,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "con el gobierno",
+        890.93,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La entrega",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La escalada de asesinatos, atentados y secuestros convirtió la lucha contra ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "la extradición en una crisis nacional. Mientras continuaba la persecución a ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los narcotraﬁcantes, el gobierno de César Gaviria abrió otra vía: una política ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de sometimiento a la justicia que ofrecía rebajas de penas y garantías de no ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "extradición a quienes se entregaran y confesaran delitos. En ese contexto, ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Escobar negoció las condiciones de su reclusión.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La posibilidad de entregarse",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El gobierno de César Gaviria impulsa una ",
+        1101.71,
+        889.51,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "política de sometimiento a la justicia con ",
+        1101.71,
+        914.97,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "beneﬁcios por comparecencia y confesión. ",
+        1101.71,
+        940.43,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Se presentan las garantías y condiciones ",
+        1101.71,
+        965.89,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "negociadas para su reclusión en Envigado.",
+        1101.71,
+        991.35,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "1990",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "16": [
+      [
+        "Acuerdo de entrega",
+        890.93,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "con el gobierno",
+        890.93,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La entrega",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La escalada de asesinatos, atentados y secuestros convirtió la lucha contra ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "la extradición en una crisis nacional. Mientras continuaba la persecución a ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los narcotraﬁcantes, el gobierno de César Gaviria abrió otra vía: una política ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de sometimiento a la justicia que ofrecía rebajas de penas y garantías de no ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "extradición a quienes se entregaran y confesaran delitos. En ese contexto, ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Escobar negoció las condiciones de su reclusión.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La prohibición de la extradición",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La Asamblea Constituyente vota para la ",
+        1101.71,
+        889.51,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "prohibición de extraditar a los colombianos ",
+        1101.71,
+        914.97,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "por nacimiento.",
+        1101.71,
+        940.43,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Junio de 1991",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "17": [
+      [
+        "Acuerdo de entrega",
+        890.93,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "con el gobierno",
+        890.93,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La entrega",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La escalada de asesinatos, atentados y secuestros convirtió la lucha contra ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "la extradición en una crisis nacional. Mientras continuaba la persecución a ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los narcotraﬁcantes, el gobierno de César Gaviria abrió otra vía: una política ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de sometimiento a la justicia que ofrecía rebajas de penas y garantías de no ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "extradición a quienes se entregaran y confesaran delitos. En ese contexto, ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Escobar negoció las condiciones de su reclusión.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La entrega",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Pablo Escobar se entrega y es trasladado ",
+        1101.71,
+        889.51,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "a Envigado, a la prisión \"La Catedral\".",
+        1101.71,
+        914.97,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Junio de 1991",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "18": [
+      [
+        "Su prisión a medida:",
+        890.93,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "La catedral",
+        890.93,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La Catedral fue una prisión construida en las montañas de Envigado, Antio-",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "quia, para recluir a Pablo Escobar y a varios de sus hombres de conﬁanza, ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "como parte de su sometimiento a la justicia en 1991. Escobar intervino en ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "las condiciones de su encarcelamiento e incluso pudo elegir a algunos de ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "los guardianes. Aunque contaba con vigilancia del Ejército y guardias peni-",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "tenciarios, dentro del recinto impuso sus propias reglas.",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "19": [
+      [
+        "Su prisión a medida:",
+        75.97,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "La catedral",
+        75.97,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        65.42,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        93.61,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Envigado",
+        1066.67,
+        451.05,
+        20.69,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La Catedral",
+        1334.67,
+        805.84,
+        20.69,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "20": [
+      [
+        "Su prisión a medida:",
+        75.97,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "La catedral",
+        75.97,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        65.42,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        93.61,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Habitación de Escobar",
+        1512.48,
+        139.31,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Sala común",
+        1581.53,
+        307.78,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Habitación de los ",
+        1664.75,
+        461.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "otros reclusos",
+        1664.75,
+        479.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Cancha de fútbol ",
+        501.53,
+        797.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "y helipuerto",
+        501.53,
+        815.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "21": [
+      [
+        "Su prisión a medida:",
+        75.97,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "La catedral",
+        75.97,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        65.42,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        93.61,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Habitación de Escobar",
+        1512.48,
+        139.31,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Sala común",
+        1581.53,
+        307.78,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Habitación de los ",
+        1664.75,
+        461.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "otros reclusos",
+        1664.75,
+        479.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Cancha de fútbol ",
+        501.53,
+        797.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "y helipuerto",
+        501.53,
+        815.11,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "22": [
+      [
+        "Cama de agua",
+        1460.71,
+        177.42,
+        20.8,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Living con biblioteca",
+        1546.15,
+        309.96,
+        20.8,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Cocina y bar",
+        1674.28,
+        517.0,
+        20.8,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Sala de juegos",
+        1139.89,
+        1009.88,
+        20.8,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Jacuzzi",
+        691.45,
+        972.98,
+        20.8,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Su prisión a medida:",
+        75.97,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "La catedral",
+        75.97,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        65.42,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        93.61,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "23": [
+      [
+        "Roberto Escobar Gaviria",
+        156.03,
+        834.61,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Alias \"El osito\"",
+        156.03,
+        856.99,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "John Jairo Velásquez",
+        495.51,
+        834.61,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Alias \"Popeye\"",
+        495.51,
+        856.99,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Luis Carlos Aguilar",
+        838.34,
+        834.61,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Alias \"El mugre\"",
+        838.34,
+        856.99,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Otoniel González",
+        1179.93,
+        834.61,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Gustavo González",
+        1521.53,
+        834.61,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Alias \"Tavo\"",
+        1521.53,
+        856.99,
+        24.86,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Su prisión a medida:",
+        75.97,
+        216.92,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "La catedral",
+        75.97,
+        314.92,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        65.42,
+        125.89,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        93.61,
+        125.89,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Otros reclusos",
+        65.42,
+        392.81,
+        40.0,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "24": [
+      [
+        "Las condiciones",
+        906.6,
+        311.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "no se cumplen",
+        906.6,
+        409.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        896.05,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        924.24,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El asesinato de sus socios dentro de La Catedral evidenció que Escobar se-",
+        890.92,
+        483.88,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "guía ejerciendo su poder criminal desde la prisión. Ante la gravedad de los ",
+        890.92,
+        517.4,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "hechos, el gobierno de César Gaviria decidió intervenir el establecimiento ",
+        890.92,
+        550.93,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "y trasladarlo para poner ﬁn a esas condiciones de reclusión. Escobar se ",
+        890.92,
+        584.46,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "resistió al traslado y escapó junto con varios de sus hombres. Después ",
+        890.92,
+        617.99,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de trece meses de reclusión, volvía a la clandestinidad y comenzaba una ",
+        890.92,
+        651.52,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nueva etapa de persecución.",
+        890.92,
+        685.05,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Asesinatos dentro de la prisión",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Fernando Galeano y Gerardo «Kiko» Moncada ",
+        1101.71,
+        884.11,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "son asesinados dentro de La Catedral.",
+        1101.71,
+        909.57,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Julio de 1992",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "25": [
+      [
+        "Las condiciones",
+        906.6,
+        311.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "no se cumplen",
+        906.6,
+        409.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        896.05,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La reclusión",
+        924.24,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El asesinato de sus socios dentro de La Catedral evidenció que Escobar se-",
+        890.92,
+        483.88,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "guía ejerciendo su poder criminal desde la prisión. Ante la gravedad de los ",
+        890.92,
+        517.4,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "hechos, el gobierno de César Gaviria decidió intervenir el establecimiento ",
+        890.92,
+        550.93,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "y trasladarlo para poner ﬁn a esas condiciones de reclusión. Escobar se ",
+        890.92,
+        584.46,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "resistió al traslado y escapó junto con varios de sus hombres. Después ",
+        890.92,
+        617.99,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de trece meses de reclusión, volvía a la clandestinidad y comenzaba una ",
+        890.92,
+        651.52,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "nueva etapa de persecución.",
+        890.92,
+        685.05,
+        28.08,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Intervenir y trasladar",
+        1099.71,
+        846.73,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "El gobierno ordena retomar el control y trasla-",
+        1101.71,
+        884.11,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "dar a Escobar. Eduardo Mendoza, viceministro ",
+        1101.71,
+        909.57,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de Justicia, y Hernando Navas Rubio, director ",
+        1101.71,
+        935.03,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de Prisiones, ingresan y son retenidos por los ",
+        1101.71,
+        960.49,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "reclusos.",
+        1101.71,
+        985.95,
+        21.22,
+        "Karmina-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Julio de 1992",
+        1100.55,
+        796.7,
+        47.15,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "26": [
+      [
+        "De vuelta a ",
+        906.6,
+        311.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la clandestinidad",
+        906.6,
+        409.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        896.05,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La fuga",
+        924.24,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Entre la noche del 21 y la madrugada del 22 de julio de 1992, Pablo Escobar ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "escapó de La Catedral junto con varios de sus hombres, mientras las autori-",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "dades intentaban concretar su traslado. La vigilancia del penal no logró ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "impedir la salida y el operativo terminó sin su captura. La fuga puso ﬁn a ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "trece meses de reclusión y lo devolvió a la clandestinidad: desde entonces, ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "tendría que ocultarse mientras el Estado reorganizaba su búsqueda",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "27": [
+      [
+        "Escobar, su hermano y 9 ",
+        748.81,
+        955.73,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "cómplices patearon un muro ",
+        748.81,
+        979.73,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de yeso y escaparon ",
+        748.81,
+        1003.73,
+        20.0,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "De vuelta a ",
+        77.59,
+        311.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la clandestinidad",
+        77.59,
+        409.74,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        67.04,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La fuga",
+        95.23,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "28": [
+      [
+        "Formación del bloque",
+        890.93,
+        311.78,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "de búsqueda",
+        890.93,
+        409.79,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La búsqueda",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tras la fuga de La Catedral, el Gobierno reorganizó el Bloque de Búsqueda, ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "una unidad especial encargada de localizar y capturar a Pablo Escobar. La ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Policía Nacional encabezó la persecución, con apoyo de otras instituciones ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "colombianas y asistencia estadounidense en inteligencia y tecnología.",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La búsqueda combinó allanamientos, seguimiento de sus colaboradores, in-",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "formación de testigos e interceptación de comunicaciones. El objetivo era ",
+        890.92,
+        685.05,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "debilitar su red de protección y reducir los lugares donde podía esconderse. ",
+        890.92,
+        718.58,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Sus contactos, desplazamientos y llamadas se convirtieron en pistas para ",
+        890.92,
+        752.11,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "encontrarlo.",
+        890.92,
+        785.64,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "29": [
+      [
+        "Formación del bloque",
+        73.38,
+        245.42,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "de búsqueda",
+        73.38,
+        343.43,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        62.83,
+        154.4,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La búsqueda",
+        91.02,
+        154.4,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Recapturarlo y enfrentar su organización criminal",
+        1052.48,
+        491.43,
+        24.83,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Desmantelar la red de cocaína que llegaba a ",
+        1052.48,
+        644.81,
+        24.83,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Represalias, supervivencia y disputa del poder criminal",
+        1052.48,
+        789.23,
+        24.83,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Debilitar a su rival y proteger sus intereses en el narcotráﬁco",
+        1052.48,
+        927.55,
+        24.83,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "30": [
+      [
+        "La familia de Escobar ",
+        890.92,
+        311.81,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "en Tequendama",
+        890.92,
+        409.81,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Primeras pistas",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La familia quiso escapara a Alemania, pero su entrada fue prohibida. De ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "regreso en Colombia fue llevada por las autoridades colombianas a las Resi-",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "dencias Tequendama, un complejo de apartamentos propiedad del Ejército ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de Colombia en Bogotá, que tenía custodia y protección policial/militar.",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La estrategia del gobierno: La presencia de la familia en ese lugar formaba ",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "parte de una estrategia del Estado para acorralar a Pablo Escobar, ya que ",
+        890.92,
+        685.05,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "su esposa e hijos eran su punto más vulnerable.",
+        890.92,
+        718.58,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ]
+    ],
     "31": [
-      693.6759033203125,
-      49.8895263671875,
-      2212.8701171875,
-      1082.466796875
+      [
+        "La familia de Escobar ",
+        102.04,
+        311.81,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "en Tequendama",
+        102.04,
+        409.81,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        91.49,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Primeras pistas",
+        119.68,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Familia de Escobar",
+        768.13,
+        549.16,
+        27.19,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Policía de Colombia",
+        754.68,
+        681.2,
+        27.19,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
     ],
     "32": [
-      1037.329833984375,
-      -20.8782958984375,
-      1771.248779296875,
-      1080.0
+      [
+        "La familia de Escobar ",
+        102.04,
+        311.81,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "en Tequendama",
+        102.04,
+        409.81,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        91.49,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Primeras pistas",
+        119.68,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La polícia intervino",
+        741.92,
+        720.1,
+        27.19,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "sus líneas telefónicas",
+        741.92,
+        752.72,
+        27.19,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "33": [
+      [
+        "Acercamiento a ",
+        890.92,
+        311.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la ubicación",
+        890.92,
+        409.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Primeras pistas",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Mientras se cumplían las labores de rastreo, la expectativa estaba centrada ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "en el primero de diciembre, porque en esa fecha Escobar cumplía años. En ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "efecto, la voz del jefe del cartel de  Medellín se escuchó desde muy tempra-",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "no. Esta llamada no fue tan larga para rastrearlo por completo pero si para ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "reducir su ubicación. Luego, la familia se vuelve a comunicar con Escobar. ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Hubo una serie  de cinco llamadas para  y la ubicación se redujo a doce ",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "sitios posibles en un radio de dos manzanas.",
+        890.92,
+        685.05,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Ubicación reducida a 8 manzanas",
+        1099.71,
+        877.14,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "34": [
+      [
+        "Acercamiento a ",
+        890.92,
+        311.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "la ubicación",
+        890.92,
+        409.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Primeras pistas",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Mientras se cumplían las labores de rastreo, la expectativa estaba centrada ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "en el primero de diciembre, porque en esa fecha Escobar cumplía años. En ",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "efecto, la voz del jefe del cartel de  Medellín se escuchó desde muy tempra-",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "no. Esta llamada no fue tan larga para rastrearlo por completo pero si para ",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "reducir su ubicación. Luego, la familia se vuelve a comunicar con Escobar. ",
+        890.92,
+        617.99,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Hubo una serie  de cinco llamadas para  y la ubicación se redujo a doce ",
+        890.92,
+        651.52,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "sitios posibles en un radio de dos manzanas.",
+        890.92,
+        685.05,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Ubicación reducida a 12 sitios posibles",
+        1099.71,
+        877.14,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "35": [
+      [
+        "Ubicación exacta",
+        890.92,
+        311.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        880.37,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La última señal",
+        908.57,
+        220.76,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tal como lo esperaban, Escobar se comunicó nuevamente con su familia el 2 ",
+        890.92,
+        388.83,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "de diciembre, manteniendo una llamada de más de dos minutos, facilitando ",
+        890.92,
+        422.36,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "la localización de su ubicación.  ",
+        890.92,
+        455.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Ubicación exacta",
+        1099.71,
+        662.74,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "\"A la 1:35 cometió el error que todos estábamos esperando. ",
+        338.15,
+        724.87,
+        26.97,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Su conversación telefónica duró cerca de cuatro minutos  ",
+        338.15,
+        757.23,
+        26.97,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "y por primera vez en los 7 mesesde persecución violó su ",
+        338.15,
+        789.59,
+        26.97,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "seguridad personal, ese tiempo  nos permitió ubicar con ",
+        338.15,
+        821.95,
+        26.97,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "exactitud el sitio donde se encontraba\"",
+        338.15,
+        854.31,
+        26.97,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Declaración del general Octavio Vargas",
+        338.16,
+        897.89,
+        22.72,
+        "KarminaSans-Italic",
+        "#000000",
+        0.0
+      ]
+    ],
+    "36": [
+      [
+        "Ubicación exacta",
+        92.24,
+        311.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        81.69,
+        220.75,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "La última señal",
+        109.89,
+        220.75,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "La clave: el equipo de radiolocalización",
+        81.69,
+        392.83,
+        40.0,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ],
+      [
+        "Antena receptora",
+        891.86,
+        70.54,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Soporte de antena",
+        1359.11,
+        83.77,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Cable coaxial",
+        1528.8,
+        236.93,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Cubierta superior",
+        1479.56,
+        342.76,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Panel frontal",
+        1503.0,
+        475.05,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Botonera",
+        1486.47,
+        538.54,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Blindaje metálico",
+        1495.85,
+        630.78,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Placa de procesamiento",
+        1464.91,
+        716.6,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Fuente de alimentación",
+        1496.78,
+        805.78,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Chasis inferior",
+        1504.52,
+        912.68,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Perilla de control",
+        1545.64,
+        422.24,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Indicador de dirección",
+        754.12,
+        492.79,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Placa de control",
+        915.05,
+        595.52,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Módulo receptor",
+        886.93,
+        709.98,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Conectores posteriores",
+        710.68,
+        864.28,
+        17.64,
+        "KarminaSans",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "37": [
+      [
+        "La búsqueda ",
+        890.92,
+        311.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "llega a su ﬁn",
+        890.92,
+        409.83,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        884.32,
+        217.63,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "El operativo",
+        912.51,
+        217.63,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Con la ubicación exacta, comienza el operativo de búsqueda, que culmina ",
+        890.92,
+        483.88,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "con la muerte de Pablo Escobar en un tejado del barrio Los Olivos, en Me-",
+        890.92,
+        517.4,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "dellín. Desde entonces, distintos testimonios se han disputado la autoría ",
+        890.92,
+        550.93,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "del disparo que culminó con su vida.",
+        890.92,
+        584.46,
+        27.94,
+        "Amplitude-Regular",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Muerte de Pablo Escobar",
+        1099.71,
+        877.14,
+        24.75,
+        "Amplitude-Bold",
+        "#1e120d",
+        0.0
+      ]
+    ],
+    "38": [
+      [
+        "La búsqueda ",
+        111.6,
+        237.0,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "llega a su ﬁn",
+        111.6,
+        335.0,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        104.99,
+        142.79,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "El operativo",
+        133.18,
+        142.79,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ],
+      [
+        "Tres versiones sobre su muerte",
+        758.47,
+        218.42,
+        67.11,
+        "Amplitude-Bold",
+        "#d91403",
+        0.0
+      ]
+    ],
+    "39": [
+      [
+        "La búsqueda ",
+        111.6,
+        237.0,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "llega a su ﬁn",
+        111.6,
+        335.0,
+        84.7,
+        "Amplitude-Bold",
+        "#ffffff",
+        0.0
+      ],
+      [
+        "| ",
+        104.99,
+        142.79,
+        64.66,
+        "Amplitude-Medium",
+        "#d91403",
+        0.0
+      ],
+      [
+        "El operativo",
+        133.18,
+        142.79,
+        64.66,
+        "Amplitude-Medium",
+        "#1e120d",
+        0.0
+      ]
     ]
-  }
+  },
+  "placas": {
+    "1": [],
+    "2": [],
+    "3": [
+      [
+        876.427978515625,
+        241.2650146484375,
+        1798.7139892578125,
+        336.35198974609375
+      ]
+    ],
+    "4": [
+      [
+        876.427978515625,
+        241.2650146484375,
+        1798.7139892578125,
+        336.35198974609375
+      ]
+    ],
+    "5": [
+      [
+        876.427978515625,
+        241.2650146484375,
+        1798.7139892578125,
+        336.35198974609375
+      ]
+    ],
+    "6": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "7": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "8": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "9": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "10": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "11": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "12": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "13": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1683.636962890625,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1411.3289794921875,
+        434.0250244140625
+      ]
+    ],
+    "14": [
+      [
+        91.406005859375,
+        241.2650146484375,
+        894.6710205078125,
+        336.35198974609375
+      ],
+      [
+        91.40704345703125,
+        338.93804931640625,
+        622.364013671875,
+        434.0250244140625
+      ]
+    ],
+    "15": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1623.9549560546875,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1460.4110107421875,
+        434.0250244140625
+      ]
+    ],
+    "16": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1623.9549560546875,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1460.4110107421875,
+        434.0250244140625
+      ]
+    ],
+    "17": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1623.9549560546875,
+        336.35198974609375
+      ],
+      [
+        880.3720092773438,
+        338.93804931640625,
+        1460.4110107421875,
+        434.0250244140625
+      ]
+    ],
+    "18": [
+      [
+        880.3720703125,
+        241.2650146484375,
+        1649.3260498046875,
+        336.35198974609375
+      ],
+      [
+        880.3719482421875,
+        338.93804931640625,
+        1310.323974609375,
+        434.0250244140625
+      ]
+    ],
+    "19": [
+      [
+        65.416015625,
+        241.2650146484375,
+        834.3699951171875,
+        336.35198974609375
+      ],
+      [
+        65.416015625,
+        338.93804931640625,
+        495.3680114746094,
+        434.0250244140625
+      ]
+    ],
+    "20": [
+      [
+        65.416015625,
+        241.2650146484375,
+        834.3699951171875,
+        336.35198974609375
+      ],
+      [
+        65.416015625,
+        338.93804931640625,
+        495.3680114746094,
+        434.0250244140625
+      ]
+    ],
+    "21": [
+      [
+        65.416015625,
+        241.2650146484375,
+        834.3699951171875,
+        336.35198974609375
+      ],
+      [
+        65.416015625,
+        338.93804931640625,
+        495.3680114746094,
+        434.0250244140625
+      ]
+    ],
+    "22": [
+      [
+        65.416015625,
+        241.2650146484375,
+        834.3699951171875,
+        336.35198974609375
+      ],
+      [
+        65.416015625,
+        338.93804931640625,
+        495.3680114746094,
+        434.0250244140625
+      ]
+    ],
+    "23": [
+      [
+        65.416015625,
+        146.3990478515625,
+        834.3699951171875,
+        241.48602294921875
+      ],
+      [
+        65.416015625,
+        244.071044921875,
+        495.3680114746094,
+        339.15802001953125
+      ]
+    ],
+    "24": [
+      [
+        896.0499267578125,
+        241.2650146484375,
+        1493.6529541015625,
+        336.35198974609375
+      ],
+      [
+        896.0499877929688,
+        338.93804931640625,
+        1437.22900390625,
+        434.0250244140625
+      ]
+    ],
+    "25": [
+      [
+        896.0499267578125,
+        241.2650146484375,
+        1493.6529541015625,
+        336.35198974609375
+      ],
+      [
+        896.0499877929688,
+        338.93804931640625,
+        1437.22900390625,
+        434.0250244140625
+      ]
+    ],
+    "26": [
+      [
+        896.0489501953125,
+        241.2650146484375,
+        1328.6619873046875,
+        336.35198974609375
+      ],
+      [
+        896.0490112304688,
+        338.93804931640625,
+        1558.3079833984375,
+        434.0250244140625
+      ]
+    ],
+    "27": [
+      [
+        67.03399658203125,
+        241.2650146484375,
+        499.6470031738281,
+        336.35198974609375
+      ],
+      [
+        67.0340576171875,
+        338.93804931640625,
+        729.2930297851562,
+        434.0250244140625
+      ]
+    ],
+    "28": [
+      [
+        880.3720092773438,
+        241.2650146484375,
+        1699.458984375,
+        336.35198974609375
+      ],
+      [
+        880.3719482421875,
+        338.93804931640625,
+        1378.64794921875,
+        434.0250244140625
+      ]
+    ],
+    "29": [
+      [
+        62.82403564453125,
+        174.905029296875,
+        881.9110107421875,
+        269.99200439453125
+      ],
+      [
+        62.823974609375,
+        272.5780029296875,
+        561.0999755859375,
+        367.66497802734375
+      ]
+    ],
+    "30": [
+      [
+        880.3720092773438,
+        241.2650146484375,
+        1699.458984375,
+        336.35198974609375
+      ],
+      [
+        880.3709716796875,
+        338.93804931640625,
+        1487.344970703125,
+        434.0250244140625
+      ]
+    ],
+    "31": [
+      [
+        91.48602294921875,
+        241.2650146484375,
+        910.572998046875,
+        336.35198974609375
+      ],
+      [
+        91.4849853515625,
+        338.93804931640625,
+        698.458984375,
+        434.0250244140625
+      ]
+    ],
+    "32": [
+      [
+        91.48602294921875,
+        241.2650146484375,
+        910.572998046875,
+        336.35198974609375
+      ],
+      [
+        91.4849853515625,
+        338.93804931640625,
+        698.458984375,
+        434.0250244140625
+      ]
+    ],
+    "33": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1481.3399658203125,
+        336.35198974609375
+      ],
+      [
+        880.3709716796875,
+        338.93804931640625,
+        1356.4029541015625,
+        434.0250244140625
+      ]
+    ],
+    "34": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1481.3399658203125,
+        336.35198974609375
+      ],
+      [
+        880.3709716796875,
+        338.93804931640625,
+        1356.4029541015625,
+        434.0250244140625
+      ]
+    ],
+    "35": [
+      [
+        880.3709716796875,
+        241.2650146484375,
+        1532.5059814453125,
+        336.35198974609375
+      ]
+    ],
+    "36": [
+      [
+        81.69097900390625,
+        241.2650146484375,
+        733.8259887695312,
+        336.35198974609375
+      ]
+    ],
+    "37": [
+      [
+        880.3719482421875,
+        241.2650146484375,
+        1367.156982421875,
+        336.35198974609375
+      ],
+      [
+        880.3719482421875,
+        338.93804931640625,
+        1367.156982421875,
+        434.0250244140625
+      ]
+    ],
+    "38": [
+      [
+        101.04501342773438,
+        166.43402099609375,
+        587.8300170898438,
+        261.52099609375
+      ],
+      [
+        101.04501342773438,
+        264.10601806640625,
+        587.8300170898438,
+        359.1929931640625
+      ]
+    ],
+    "39": [
+      [
+        101.04501342773438,
+        166.43402099609375,
+        587.8300170898438,
+        261.52099609375
+      ],
+      [
+        101.04501342773438,
+        264.10601806640625,
+        587.8300170898438,
+        359.1929931640625
+      ]
+    ]
+  },
+  "timeline": {
+    "4": [
+      [
+        "linea",
+        1061.740966796875,
+        547.9998168945312,
+        1061.740966796875,
+        1154.55078125
+      ],
+      [
+        "punto",
+        1053.740966796875,
+        539.9998168945312,
+        1069.740966796875,
+        555.9998168945312
+      ]
+    ],
+    "5": [
+      [
+        "linea",
+        1061.740966796875,
+        547.9998168945312,
+        1061.740966796875,
+        1154.55078125
+      ],
+      [
+        "punto",
+        1053.740966796875,
+        539.9998168945312,
+        1069.740966796875,
+        555.9998168945312
+      ]
+    ],
+    "8": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "9": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "10": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ],
+      [
+        "linea",
+        1066.212646484375,
+        -406.6953125,
+        1066.212646484375,
+        331.3416748046875
+      ]
+    ],
+    "11": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ],
+      [
+        "linea",
+        1066.212646484375,
+        -406.6953125,
+        1066.212646484375,
+        331.3416748046875
+      ]
+    ],
+    "12": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ],
+      [
+        "linea",
+        1066.212646484375,
+        -406.6953125,
+        1066.212646484375,
+        331.3416748046875
+      ]
+    ],
+    "13": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "15": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "16": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "17": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "24": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "25": [
+      [
+        "linea",
+        1066.212646484375,
+        793.3046875,
+        1066.212646484375,
+        1531.3416748046875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        785.3046875,
+        1074.212646484375,
+        801.3046875
+      ]
+    ],
+    "26": [
+      [
+        "linea",
+        1066.212646484375,
+        -406.6953125,
+        1066.212646484375,
+        331.3416748046875
+      ]
+    ],
+    "33": [
+      [
+        "linea",
+        1066.212646484375,
+        823.7197265625,
+        1066.212646484375,
+        1561.7567138671875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        815.7197265625,
+        1074.212646484375,
+        831.7197265625
+      ]
+    ],
+    "34": [
+      [
+        "linea",
+        1066.212646484375,
+        823.7197265625,
+        1066.212646484375,
+        1561.7567138671875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        815.7197265625,
+        1074.212646484375,
+        831.7197265625
+      ]
+    ],
+    "35": [
+      [
+        "linea",
+        1066.212646484375,
+        609.3160400390625,
+        1066.212646484375,
+        1347.35302734375
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        601.3160400390625,
+        1074.212646484375,
+        617.3160400390625
+      ]
+    ],
+    "37": [
+      [
+        "linea",
+        1066.212646484375,
+        823.7197265625,
+        1066.212646484375,
+        1561.7567138671875
+      ],
+      [
+        "punto",
+        1058.212646484375,
+        815.7197265625,
+        1074.212646484375,
+        831.7197265625
+      ]
+    ]
+  },
+  "graficos": {
+    "38": [
+      [
+        "version-1",
+        [
+          750,
+          263,
+          1185,
+          501
+        ]
+      ],
+      [
+        "version-2",
+        [
+          750,
+          554,
+          1185,
+          730
+        ]
+      ],
+      [
+        "version-3",
+        [
+          750,
+          777,
+          1185,
+          970
+        ]
+      ]
+    ],
+    "39": [
+      [
+        "barra-1",
+        [
+          958,
+          443,
+          1647,
+          522
+        ]
+      ],
+      [
+        "barra-2",
+        [
+          958,
+          579,
+          1140,
+          657
+        ]
+      ],
+      [
+        "barra-3",
+        [
+          958,
+          697,
+          1064,
+          776
+        ]
+      ]
+    ],
+    "23": [
+      [
+        "grupo-23-0",
+        [
+          120,
+          497,
+          435,
+          876
+        ]
+      ],
+      [
+        "grupo-23-1",
+        [
+          460,
+          497,
+          775,
+          876
+        ]
+      ],
+      [
+        "grupo-23-2",
+        [
+          801,
+          497,
+          1116,
+          876
+        ]
+      ],
+      [
+        "grupo-23-3",
+        [
+          1143,
+          497,
+          1458,
+          876
+        ]
+      ],
+      [
+        "grupo-23-4",
+        [
+          1484,
+          497,
+          1799,
+          876
+        ]
+      ]
+    ],
+    "29": [
+      [
+        "grupo-29-0",
+        [
+          280,
+          416,
+          1660,
+          557
+        ]
+      ],
+      [
+        "grupo-29-1",
+        [
+          280,
+          563,
+          1660,
+          704
+        ]
+      ],
+      [
+        "grupo-29-2",
+        [
+          280,
+          710,
+          1660,
+          851
+        ]
+      ],
+      [
+        "grupo-29-3",
+        [
+          280,
+          857,
+          1660,
+          998
+        ]
+      ]
+    ]
+  },
+  "sectores": [
+    {
+      "transform": "matrix(1,0,0,-1,1470.0873,584.9175)",
+      "d": "M0 0C11.052 0 21.266-5.896 26.792-15.468L0-30.936Z",
+      "fill": "#ff1d13"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1470.0873,553.9813)",
+      "d": "M0 0C22.105 0 42.531-11.793 53.583-30.936L26.792-46.404C21.266-36.833 11.052-30.936 0-30.936Z",
+      "fill": "#4f575c"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1491.962,603.2234)",
+      "d": "M0 0C4.513-7.816 4.513-17.445 0-25.26L-21.875-12.63Z",
+      "fill": "#ff1d13"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1516.4915,589.0619)",
+      "d": "M0 0C9.572-16.579 9.572-37.005 0-53.584L-24.529-39.422C-20.017-31.607-20.017-21.977-24.529-14.162Z",
+      "fill": "#4f575c"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1513.8379,641.1128)",
+      "d": "M0 0C-9.024-15.631-25.702-25.259-43.751-25.259V25.259Z",
+      "fill": "#ff1d13"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1572.6919,675.0927)",
+      "d": "M0 0C-21.164-36.657-60.277-59.238-102.605-59.238V8.721C-84.556 8.72-67.878 18.349-58.854 33.98Z",
+      "fill": "#4f575c"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1470.0873,675.0927)",
+      "d": "M0 0C-21.164 0-40.72 11.291-51.302 29.62L0 59.239Z",
+      "fill": "#ff1d13"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1470.0873,838.2226)",
+      "d": "M0 0C-79.445 0-152.855 42.383-192.578 111.184L-51.302 192.749C-40.72 174.421-21.164 163.13 0 163.13Z",
+      "fill": "#4f575c"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1280.6414,725.2298)",
+      "d": "M0 0C-39.076 67.682-39.076 151.07 0 218.752L189.446 109.376Z",
+      "fill": "#ff1d13"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1268.4064,732.29409)",
+      "d": "M0 0C-41.6 72.054-41.6 160.827 0 232.881L12.235 225.817C-26.841 158.134-26.841 74.747 12.235 7.064Z",
+      "fill": "#4f575c"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1328.3195,534.004)",
+      "d": "M0 0C29.242 50.649 83.284 81.85 141.768 81.85V-81.85Z",
+      "fill": "#ff1d13"
+    },
+    {
+      "transform": "matrix(1,0,0,-1,1109.3109,407.55903)",
+      "d": "M0 0C74.416 128.893 211.943 208.294 360.776 208.295V-44.595C302.292-44.595 248.251-75.796 219.009-126.445Z",
+      "fill": "#4f575c"
+    }
+  ]
 }

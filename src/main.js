@@ -24,12 +24,28 @@ function escalar() {
   const s = Math.min(vw / ANCHO, vh / ALTO);
   raiz.style.setProperty('--s', s.toFixed(5));
   const altoCabecera = 140 * s;
-  const escalaV03 = Math.min(vw / 1920, (vh - altoCabecera) / 1080);
-  raiz.style.setProperty('--escala-v03', escalaV03.toFixed(5));
-  raiz.style.setProperty('--top-v03', `${altoCabecera + (vh - altoCabecera - 1080 * escalaV03) / 2}px`);
-  const escalaVisor = Math.min(vw / 1920, vh / 1080);
-  raiz.style.setProperty('--escala-visor-v03', escalaVisor.toFixed(5));
-  raiz.style.setProperty('--top-visor-v03', `${(vh - 1080 * escalaVisor) / 2}px`);
+  const altoRelato = Math.max(1, vh - altoCabecera);
+  const anchoMaqueta = 1920;
+  const altoMaqueta = 1080;
+  // Ocupa el ancho en pantallas de escritorio cuando el recorte se limita
+  // a la zona de respiro de la maqueta. En ventanas más extremas, el fondo
+  // continúa hasta el borde y el contenido conserva un encuadre legible.
+  const calcularEncuadre = (alto, recorteMaximo) => {
+    const anchoCompleto = vw / anchoMaqueta;
+    const altoCompleto = alto / altoMaqueta;
+    return Math.max(
+      Math.min(anchoCompleto, altoCompleto / (1 - recorteMaximo)),
+      Math.min(altoCompleto, anchoCompleto / (1 - recorteMaximo)),
+    );
+  };
+  const escalaV03 = calcularEncuadre(altoRelato, 0.12);
+  const margenV03 = (altoRelato - altoMaqueta * escalaV03) / 2;
+  raiz.style.setProperty('--escala-v03', String(escalaV03));
+  raiz.style.setProperty('--top-v03', `${altoCabecera + margenV03}px`);
+  raiz.style.setProperty('--recorte-inferior-v03', `${Math.max(0, -margenV03 / escalaV03)}px`);
+  const escalaVisor = calcularEncuadre(vh, 0.08);
+  raiz.style.setProperty('--escala-visor-v03', String(escalaVisor));
+  raiz.style.setProperty('--top-visor-v03', `${(vh - altoMaqueta * escalaVisor) / 2}px`);
   raiz.style.setProperty('--oy', `${Math.max(0, (vh - ALTO * s) / 2).toFixed(1)}px`);
 }
 escalar();
