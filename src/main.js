@@ -51,7 +51,7 @@ const secciones = NUCLEOS.map((n) => {
   sec.setAttribute('aria-label', n.nombre);
   sec.style.setProperty('--pasos', n.pasos);
   sec.style.setProperty('--fondo-nucleo', n.fondo);
-  sec.innerHTML = `<div class="pin" hidden inert><div class="stage stage-v03">${n.html()}</div></div>`;
+  sec.innerHTML = `<div class="pin"><div class="stage stage-v03">${n.html()}</div></div>`;
   historia.append(sec);
   return sec;
 });
@@ -59,41 +59,33 @@ const secciones = NUCLEOS.map((n) => {
 const paneles = secciones.map(seccion => seccion.querySelector('.pin'));
 const imagenesApertura = paneles.map((panel, i) => i === 0 ? null :
   panel.querySelector('.portada-compartida-v03, .cuadro-v03:first-child > img'));
-let panelActivo = -1;
-let panelSiguiente = -1;
+let imagenEntrante;
 
-function actualizarPaneles() {
+function actualizarLienzo() {
   const y = window.scrollY;
   const siguiente = secciones.findIndex(seccion => seccion.offsetTop > y);
-  const activo = siguiente < 0 ? secciones.length - 1 : siguiente - 1;
-  const distancia = siguiente < 0 ? Infinity : secciones[siguiente].offsetTop - y;
-  const tramo = window.innerHeight * 0.44;
-  const avance = reducido ? 0 : Math.max(0, 1 - distancia / tramo);
-  const progreso = avance * avance * (3 - 2 * avance);
-  const entrante = progreso > 0 ? siguiente : -1;
-  if (panelActivo !== activo || panelSiguiente !== entrante) {
-    paneles.forEach((panel, i) => {
-      panel.hidden = i !== activo && i !== entrante;
-      panel.inert = i !== activo;
-    });
-    panelActivo = activo;
-    panelSiguiente = entrante;
-  }
+  const activo = siguiente < 0 ? secciones.length - 1 : Math.max(0, siguiente - 1);
   const fondoActual = secciones[activo].style.getPropertyValue('--fondo-nucleo');
-  historia.style.backgroundColor = entrante < 0 ? fondoActual :
-    gsap.utils.interpolate(fondoActual, NUCLEOS[entrante].fondo, progreso);
-  paneles[activo].style.opacity = String(1 - progreso * (0.72 + 0.28 * progreso));
-  imagenesApertura[activo]?.style.removeProperty('translate');
-  if (entrante >= 0) {
-    paneles[entrante].style.opacity = String(progreso);
-    // La imagen se asienta antes de que empiece el primer paso del núcleo.
-    imagenesApertura[entrante]?.style.setProperty('translate', `0 ${28 * (1 - progreso)}px`);
+  const altoLienzo = paneles[activo].offsetHeight;
+  const distancia = siguiente < 0 ? Infinity : secciones[siguiente].offsetTop - y;
+  const avance = Math.max(0, 1 - distancia / altoLienzo);
+  const progreso = avance * avance * (3 - 2 * avance);
+
+  historia.style.backgroundColor = progreso > 0
+    ? gsap.utils.interpolate(fondoActual, NUCLEOS[siguiente].fondo, progreso)
+    : fondoActual;
+
+  const imagen = !reducido && progreso > 0 ? imagenesApertura[siguiente] : null;
+  if (imagenEntrante !== imagen) {
+    imagenEntrante?.style.removeProperty('translate');
+    imagenEntrante = imagen;
   }
+  imagenEntrante?.style.setProperty('translate', `0 ${28 * (1 - progreso)}px`);
 }
 
-window.addEventListener('scroll', actualizarPaneles, { passive: true });
-window.addEventListener('resize', actualizarPaneles);
-actualizarPaneles();
+window.addEventListener('scroll', actualizarLienzo, { passive: true });
+window.addEventListener('resize', actualizarLienzo);
+actualizarLienzo();
 
 // ---------------------------------------------------------- scroll suave
 let lenis = null;
@@ -208,8 +200,8 @@ function armar() {
     // Línea de tiempo atada al scroll: 1 unidad = 1 paso.
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },
-      onUpdate: actualizarPaneles,
-      scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: ver ? true : 0.6 },
+      onUpdate: actualizarLienzo,
+      scrollTrigger: { trigger: sec, start: 'top top', end: () => `+=${sec.offsetHeight - paneles[i].offsetHeight}`, scrub: ver ? true : 0.35 },
     });
     const k = crearKit(tl, sec);
     n.build(k);
@@ -237,10 +229,10 @@ function armar() {
     const [i, t = 0] = ver.split(':').map(Number);
     const sec = secciones[i];
     if (!sec) return;
-    const tramo = sec.offsetHeight - window.innerHeight;
+    const tramo = sec.offsetHeight - paneles[i].offsetHeight;
     window.scrollTo(0, sec.offsetTop + (t / NUCLEOS[i].pasos) * tramo);
     ScrollTrigger.update();
-    actualizarPaneles();
+    actualizarLienzo();
   }
 }
 

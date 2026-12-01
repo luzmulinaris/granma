@@ -42,7 +42,7 @@ export function capasSecuenciaV03(nombre) {
     case 'espectador':
       return pieza('espectador-camion-v03', [732, 565, 326, 161], 'camion-v03', 'vehiculo-svg')
         + `<img class="abs grafico-v03" data-g="detalle-espectador" src="${url('img/v03/detalle-espectador.svg')}" alt=""
-          style="left:958px;top:435px;width:332px;height:226px">`
+          style="left:958px;top:435px;width:332px;height:226px;visibility:hidden">`
         + destello('impacto-espectador', 841, 409, 318, true);
     case 'avianca':
       return `<img class="abs avianca-v03" data-g="avion-v03" src="${url('img/movimiento-v02-36.webp')}"
@@ -121,12 +121,15 @@ export function animaCapasV03(k, nombre) {
       k.sale('mano-galan-v03', 1.50, {}, { dur: 0.28 });
       figurasGalan.forEach((_, i) => impacto(k, `impacto-galan-${i}`, 2.96 + i * 0.16));
       return 4.23;
-    case 'espectador':
-      k.entra('camion-v03', 0.05, { x: 1200 }, { dur: 1.25, ease: 'sine.out' });
-      k.entra('detalle-espectador', 1.34, {}, { dur: 0.32 });
+    case 'espectador': {
+      const entradaCamion = 0.05;
+      const duracionEntrada = 1.25;
+      k.entra('camion-v03', entradaCamion, { x: 1200 }, { dur: duracionEntrada, ease: 'sine.out' });
+      k.entra('detalle-espectador', entradaCamion + duracionEntrada + 0.12, {}, { dur: 0.32 });
       k.sale('detalle-espectador', 2.10, {}, { dur: 0.28 });
       impacto(k, 'impacto-espectador', 2.40);
       return 3.30;
+    }
     case 'avianca':
       tl.to($('avion-v03'), { keyframes: [
         { x: 155, y: -120, rotation: -7, duration: 0.59, ease: 'sine.in' },

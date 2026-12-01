@@ -1047,12 +1047,7 @@ html:has(.visor-reconstruccion[open]) {
   background: transparent;
 }
 .nucleo-v03 .pin {
-  position: fixed;
-  inset: 0;
   z-index: 1;
-}
-.nucleo-v03 .pin[hidden] {
-  display: none;
 }
 .stage.stage-v03 {
   width: 1920px;
@@ -1122,16 +1117,6 @@ html:has(.visor-reconstruccion[open]) {
   pointer-events: none;
 }
 
-.circulo-habitacion-v03 {
-  position: absolute;
-  left: 841px;
-  top: 75px;
-  width: 443px;
-  height: 443px;
-  border: 4px solid var(--rojo);
-  background: rgb(255 30 18 / 18%);
-  border-radius: 50%;
-}
 
 .mapa-catedral-v03 {
   position: absolute;
@@ -1270,4 +1255,12 @@ html:has(.visor-reconstruccion[open]) {
   margin: 0;
   color: #ba1b08;
   font: 500 39.4px/1.12 var(--f-titulo);
+}
+
+.fondo-espectador-v03 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(39.8% 32.4% 38.3% 49.7%);
 }
