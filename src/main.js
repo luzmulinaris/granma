@@ -30,6 +30,8 @@ function escalar() {
   const escalaV03 = Math.min(vw / anchoMaqueta, altoRelato / altoMaqueta);
   const margenV03 = (altoRelato - altoMaqueta * escalaV03) / 2;
   raiz.style.setProperty('--escala-v03', String(escalaV03));
+  raiz.style.setProperty('--fondo-ancho-relato', `${vw / escalaV03}px`);
+  raiz.style.setProperty('--fondo-alto-relato', `${altoRelato / escalaV03}px`);
   raiz.style.setProperty('--top-v03', `${altoCabecera + margenV03}px`);
   raiz.style.setProperty('--oy', `${Math.max(0, (vh - ALTO * s) / 2).toFixed(1)}px`);
 }

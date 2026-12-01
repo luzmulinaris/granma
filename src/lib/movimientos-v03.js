@@ -40,17 +40,21 @@ export function capasSecuenciaV03(nombre) {
         ${pieza('galan-saludo', [-117, 0, 151, 354], null, 'vehiculo-svg')}
       </div>` + figurasGalan.map(([x, y], i) => destello(`impacto-galan-${i}`, x, y, 120)).join('');
     case 'espectador':
-      return `<img class="abs grafico-v03" data-g="detalle-espectador" src="${url('img/v03/detalle-espectador.webp')}" alt=""
+      return pieza('espectador-camion-v03', [732, 565, 326, 161], 'camion-v03', 'vehiculo-svg')
+        + `<img class="abs grafico-v03" data-g="detalle-espectador" src="${url('img/v03/detalle-espectador.svg')}" alt=""
           style="left:958px;top:435px;width:332px;height:226px">`
-        + pieza('espectador-camion-v03', [732, 565, 326, 161], 'camion-v03', 'vehiculo-svg')
         + destello('impacto-espectador', 841, 409, 318, true);
     case 'avianca':
       return `<img class="abs avianca-v03" data-g="avion-v03" src="${url('img/movimiento-v02-36.webp')}"
         alt="" style="left:259px;top:644px;width:475px;height:321px">`
         + destello('impacto-avianca', 818, 394, 280, true);
     case 'das':
-      return pieza('das-auto', [911, 659, 225, 141], 'auto-das-v03', 'vehiculo-svg hacia-izquierda')
-        + destello('impacto-das', 900, 587, 239, true);
+      return pieza('das-auto', [911, 659, 225, 141], 'auto-das-v03', 'vehiculo-svg')
+        + destello('impacto-das', 900, 587, 239, true)
+        + [[1110, 656, 322, 58], [572, 684, 323, 59]].map(([x, y, ancho, alto], i) =>
+          `<img class="abs grafico-v03" data-g="das-cartel-${i + 1}"
+            src="${url(`img/v03/das-cartel-${i + 1}.webp`)}" alt=""
+            style="left:${x}px;top:${y}px;width:${ancho}px;height:${alto}px">`).join('');
   }
 }
 
@@ -134,6 +138,8 @@ export function animaCapasV03(k, nombre) {
       return 3.68;
     case 'das':
       k.entra('auto-das-v03', 0.18, { x: 1040 }, { dur: 0.68, ease: 'sine.out' });
+      k.entra('das-cartel-1', 0.18, {}, { dur: 0.23 });
+      k.entra('das-cartel-2', 2.20, {}, { dur: 0.23 });
       impacto(k, 'impacto-das', 2.20);
       return 3.03;
   }

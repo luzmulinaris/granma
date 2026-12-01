@@ -21,8 +21,8 @@ MOTOS_LARA = [(1325, 432, 1462, 484)]
 RECORTES_SECUENCIAS = {
     1: MOTOS_LARA,
     2: MOTOS_LARA,
-    3: MOTOS_LARA + [(990, 300, 1134, 369), (1148, 391, 1247, 486)],
-    4: MOTOS_LARA + [(990, 300, 1134, 369), (1148, 391, 1247, 486), (399, 384, 540, 427)],
+    3: MOTOS_LARA + [(987, 296, 1142, 379), (1148, 391, 1247, 486)],
+    4: MOTOS_LARA + [(987, 296, 1142, 379), (1148, 391, 1247, 486), (390, 372, 552, 440)],
     7: [],
     8: [(921, 796, 1148, 894), (617, 897, 757, 952)],
     9: [(919, 772, 1146, 870), (934, 880, 1071, 958), (1780, 653, 1935, 784)],
@@ -59,6 +59,14 @@ def exportar_secuencia(documento, numero):
     pagina = documento[numero - 1]
     # El recorte del avión toca la insignia del cuadro 2; se conserva su forma.
     insignia = pagina.get_pixmap(clip=fitz.Rect(1046, 407, 1096, 466)) if numero == 17 else None
+    if numero == 14:
+        detalle = [d for d in pagina.get_drawings() if 58 <= d["seqno"] <= 82]
+        exportar_trazos(detalle, "detalle-espectador", (958, 435, 332, 226))
+        quitar_trazos(pagina, detalle)
+    if numero == 19:
+        for indice, rect in enumerate([(1110, 656, 1432, 714), (572, 684, 895, 743)], 1):
+            guardar_pixmap(pagina.get_pixmap(clip=fitz.Rect(rect)), f"das-cartel-{indice}")
+        separar_capas(pagina, [(1108, 654, 1433, 715), (571, 682, 896, 744)], texto=True)
     separar_capas(pagina, RECORTES_SECUENCIAS.get(numero, ()))
     if numero in CENTROS_EXPLOSIONES:
         separar_capas(pagina, [CENTROS_EXPLOSIONES[numero]], tocar=True)
@@ -66,14 +74,6 @@ def exportar_secuencia(documento, numero):
     imagen = Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples)
     if insignia:
         imagen.paste(Image.frombytes("RGB", (insignia.width, insignia.height), insignia.samples), (1046, 407))
-    if numero == 14:
-        zona = (958, 435, 1290, 661)
-        original = imagen.crop(zona)
-        original.save(OUTPUT / "detalle-espectador.webp", quality=88)
-        # The original illustration is vector art drawn over the photograph.
-        separar_capas(pagina, [zona])
-        limpio = pagina.get_pixmap(clip=fitz.Rect(zona), alpha=False)
-        imagen.paste(Image.frombytes("RGB", (limpio.width, limpio.height), limpio.samples), zona[:2])
     if numero == 7:
         zona = fitz.Rect(976, 623, 1204, 717)
         limpio = documento[5].get_pixmap(clip=zona, alpha=False)
@@ -84,6 +84,62 @@ def exportar_secuencia(documento, numero):
         limpio = documento[11].get_pixmap(clip=zona, alpha=False)
         imagen.paste(Image.frombytes("RGB", (limpio.width, limpio.height), limpio.samples), (784, 345))
     imagen.save(OUTPUT / f"secuencia-{numero}.webp", quality=84, method=6)
+
+
+def quitar_trazos(pagina, dibujos):
+    separar_capas(pagina, [tuple(d["rect"] + (-3, -3, 3, 3)) for d in dibujos])
+
+
+def trazado(dibujo):
+    partes = []
+    fin = None
+    for tipo, *puntos in dibujo["items"]:
+        if tipo == "re":
+            r = puntos[0]
+            partes.append(f"M{r.x0},{r.y0}H{r.x1}V{r.y1}H{r.x0}Z")
+            fin = None
+            continue
+        if tipo not in ("l", "c"):
+            continue
+        if puntos[0] != fin:
+            partes.append(f"M{puntos[0].x},{puntos[0].y}")
+        partes.append(("L" if tipo == "l" else "C") + " ".join(f"{p.x},{p.y}" for p in puntos[1:]))
+        fin = puntos[-1]
+    if dibujo["closePath"]:
+        partes.append("Z")
+    def color(rgb):
+        return "#" + "".join(f"{round(c * 255):02x}" for c in rgb) if rgb else "none"
+    return (f'<path d="{" ".join(partes)}" fill="{color(dibujo["fill"])}" '
+            f'fill-opacity="{dibujo["fill_opacity"] or 0}" stroke="{color(dibujo["color"])}" '
+            f'stroke-opacity="{dibujo["stroke_opacity"] or 0}" stroke-width="{dibujo["width"] or 0}"/>')
+
+
+def exportar_trazos(dibujos, nombre, vista):
+    interior = "".join(trazado(d) for d in dibujos)
+    (OUTPUT / f"{nombre}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(map(str, vista))}">{interior}</svg>',
+        encoding="utf-8")
+
+
+ANOTACIONES = {
+    20: [[478, 479, 486], [480, 481, 489], [482, 483, 492], [484, 485, 495]],
+    22: [[788, 813, 793], [789, 814, 796], [790, 815, 799], [791, 812, 805, 806], [792, 816, 802]],
+    27: [[545, 551], [546, 547, 548]],
+}
+
+
+def separar_anotaciones(pagina, numero, capas, dibujos):
+    grupos = ANOTACIONES[numero]
+    capas["anotaciones"][numero] = []
+    for indice, grupo in enumerate(grupos):
+        capa = [dibujos[n] for n in grupo if n in dibujos]
+        if numero == 27 and indice == 0:
+            capa = [dict(dibujo, fill_opacity=.2) if dibujo["seqno"] == 551 else dibujo for dibujo in capa]
+        exportar_trazos(capa, f"anotacion-{numero}-{indice}", (0, 0, 1920, 1080))
+        cajas = [tuple(d["rect"]) for d in capa if d["fill"] and d["rect"].width > 60
+                 and all(.85 < canal < .90 for canal in d["fill"])]
+        capas["anotaciones"][numero].append(cajas)
+    quitar_trazos(pagina, [dibujos[n] for grupo in grupos for n in grupo if n in dibujos])
 
 
 PUNTOS_UBICACION = [(356, 463), (415, 450), (420, 556), (359, 556), (496, 556),
@@ -173,9 +229,16 @@ def guardar_grupos(pagina, numero, capas):
     imagen = imagen_pixmap(pagina.get_pixmap(alpha=True))
     for indice, rect in enumerate(GRUPOS_VISUALES[numero]):
         nombre = f"grupo-{numero}-{indice}"
-        imagen.crop(rect).save(OUTPUT / f"{nombre}.webp", quality=88)
+        if numero == 29:
+            x, y, x2, y2 = rect
+            for parte, area in [("retrato", (x, y, 690, y2)), ("flecha", (690, y, x2, y2))]:
+                nombre_parte = f"{parte}-29-{indice}"
+                imagen.crop(area).save(OUTPUT / f"{nombre_parte}.webp", quality=88)
+                capas["graficos"].setdefault(numero, []).append([nombre_parte, area])
+        else:
+            imagen.crop(rect).save(OUTPUT / f"{nombre}.webp", quality=88)
+            capas["graficos"].setdefault(numero, []).append([nombre, rect])
         imagen.paste((0, 0, 0, 0), rect)
-        capas["graficos"].setdefault(numero, []).append([nombre, rect])
     imagen.save(OUTPUT / f"relato-{numero}.webp", quality=88)
 
 
@@ -227,7 +290,7 @@ def exportar_etiquetas_grafico(pagina):
     ET.ElementTree(salida).write(OUTPUT / "etiquetas-grafico.svg", encoding="utf-8")
 
 
-def exportar_paginas(documento, prefijo, capas):
+def exportar_paginas(documento, prefijo, capas, trazos_originales=None):
     textos = {}
     for numero, pagina in enumerate(documento, 1):
         textos[numero] = " ".join(pagina.get_text().split())
@@ -260,7 +323,13 @@ def exportar_paginas(documento, prefijo, capas):
                           for _, x, y, size, _, color, _ in capas["textos"][numero])]
         capas["placas"][numero] = placas
         separar_capas(pagina, [(x - .5, y - .5, x2 + .5, y2 + .5) for x, y, x2, y2 in placas])
-        if numero == 14:
+        if numero in ANOTACIONES:
+            separar_anotaciones(pagina, numero, capas, trazos_originales[numero])
+        if numero in (33, 34):
+            imagen = imagen_pixmap(pagina.get_pixmap(alpha=True))
+            imagen.paste((0, 0, 0, 0), (0, 310, 830, 900))
+            imagen.save(OUTPUT / f"relato-{numero}.webp", quality=88)
+        elif numero == 14:
             capas["sectores"] = separar_grafico(pagina)
         elif numero in GRUPOS_VISUALES:
             guardar_grupos(pagina, numero, capas)
@@ -325,6 +394,18 @@ def exportar_camion(pagina):
     )
 
 
+# Las guías del PDF están ordenadas por columna. Este orden sigue las piezas
+# de arriba hacia abajo, igual que PIEZAS en el relato.
+ORDEN_GUIAS_RADIO = (7, 9, 11, 13, 29, 15, 21, 17, 31, 19, 33, 23, 25, 35, 27)
+
+
+def separar_guias_radio(pagina):
+    dibujos = {d["seqno"]: d for d in pagina.get_drawings()}
+    guias = [[dibujos[numero], dibujos[numero + 1]] for numero in ORDEN_GUIAS_RADIO]
+    quitar_trazos(pagina, [dibujo for guia in guias for dibujo in guia])
+    return ["".join(trazado(dibujo) for dibujo in guia) for guia in guias]
+
+
 def separar_fondo(documento):
     fondo = b"0 1080 1920 -1080 re\nf"
     texturas = {}
@@ -343,7 +424,14 @@ def separar_fondo(documento):
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with fitz.open(sys.argv[1]) as maqueta, fitz.open(sys.argv[2]) as secuencias:
+        trazos_originales = {n: {d["seqno"]: d for d in maqueta[n - 1].get_drawings()} for n in ANOTACIONES}
+        guias_radio = separar_guias_radio(maqueta[35])
         separar_fondo(maqueta)
+        pagina = maqueta[19]
+        xref = next(i[0] for i in pagina.get_images() if i[2:4] == (1536, 907))
+        with Image.open(io.BytesIO(maqueta.extract_image(xref)["image"])) as paisaje:
+            paisaje.save(OUTPUT / "paisaje-catedral.webp", quality=88)
+        pagina.delete_image(xref)
         exportar_camion(secuencias[13])
         portada = exportar_portada(maqueta)
         radio = exportar_imagen(maqueta, maqueta[35], 1009, 1402, "radio")
@@ -358,15 +446,16 @@ def main():
         separar_capas(maqueta[35], [(x - 1, y - 1, x2 + 1, y2 + 1)
                                     for x, y, x2, y2 in tarjetas_radio])
         fechas = {numero: corregir_fecha(maqueta[numero - 1]) for numero in PAGINAS_FECHAS}
-        capas = {"textos": {}, "placas": {}, "timeline": {}, "graficos": dict(GRAFICOS)}
+        capas = {"textos": {}, "placas": {}, "timeline": {}, "graficos": dict(GRAFICOS), "anotaciones": {}}
         datos = {
             "portada": portada,
             "radio": radio,
             "tarjetasRadio": tarjetas_radio,
+            "guiasRadio": guias_radio,
             "hotel": hotel,
             "fechas": fechas,
             "puntos": PUNTOS_UBICACION,
-            "relato": exportar_paginas(maqueta, "relato", capas),
+            "relato": exportar_paginas(maqueta, "relato", capas, trazos_originales),
             "secuencias": exportar_paginas(secuencias, "secuencia", capas),
         }
     datos.update(capas)
