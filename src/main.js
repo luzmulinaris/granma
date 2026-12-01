@@ -58,8 +58,10 @@ const secciones = NUCLEOS.map((n) => {
 
 const paneles = secciones.map(seccion => seccion.querySelector('.pin'));
 const imagenesApertura = paneles.map((panel, i) => i === 0 ? null :
-  panel.querySelector('.portada-compartida-v03, .cuadro-v03:first-child > img'));
+  panel.querySelector('.portada-compartida-v03') ? null
+    : panel.querySelector('.cuadro-v03:first-child > img'));
 let imagenEntrante;
+let panelSaliente;
 
 function actualizarLienzo() {
   const y = window.scrollY;
@@ -74,6 +76,15 @@ function actualizarLienzo() {
   historia.style.backgroundColor = progreso > 0
     ? gsap.utils.interpolate(fondoActual, NUCLEOS[siguiente].fondo, progreso)
     : fondoActual;
+
+  const panel = paneles[activo];
+  if (panelSaliente !== panel) {
+    panelSaliente?.style.removeProperty('--opacidad-linea');
+    panelSaliente = panel;
+  }
+  const salidaLinea = Math.min(1, avance * 2);
+  const opacidadLinea = reducido ? 1 : 1 - salidaLinea * salidaLinea * (3 - 2 * salidaLinea);
+  panel.style.setProperty('--opacidad-linea', opacidadLinea);
 
   const imagen = !reducido && progreso > 0 ? imagenesApertura[siguiente] : null;
   if (imagenEntrante !== imagen) {

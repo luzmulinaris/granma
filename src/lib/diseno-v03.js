@@ -89,16 +89,48 @@ function sectoresV03() {
 function cuadro(tipo, pagina, contenido = '', escena, fragmentos) {
   const prefijo = tipo === 'relato' ? 'relato' : 'secuencia';
   const imagen = url(`img/v03/${prefijo}-${pagina}.webp`);
+  const arteIndependiente = tipo === 'relato' &&
+    ([21, 31, 32, 36].includes(pagina) || (pagina >= 6 && pagina <= 13));
   const fondo = tipo === 'secuencias'
     ? ` style="--fondo-secuencia:url('${new URL(imagen, document.baseURI).href}')"` : '';
   return `<div class="cuadro-v03" data-g="pagina-${escena?.id ?? pagina}"${fondo}>
     ${tipo === 'relato' && [20, 21].includes(pagina) ? `<div class="paisaje-catedral-v03" style="--paisaje-catedral:url('${url('img/v03/paisaje-catedral.webp')}')"></div>` : ''}
-    ${escena || (tipo === 'relato' && [31, 32, 36].includes(pagina)) ? '' : `<img src="${imagen}" alt=""
+    ${tipo === 'relato' && pagina === 21 ? `<svg class="abs capa" data-g="zoom-recinto"
+      width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+      <image href="${url('img/v03/relato-20.webp')}" width="1920" height="1080"/>
+      <circle cx="1064" cy="295" r="222" fill="${ROJO}" fill-opacity=".31"/>
+    </svg>` : ''}
+    ${escena || arteIndependiente ? '' : `<img src="${imagen}" alt=""
       width="1920" height="1080" ${pagina !== 1 && tipo === 'relato' ? 'loading="lazy"' : ''} decoding="async">`}
     <p class="v03-lectura">${escapar(escena?.lectura ?? datos[tipo][pagina])}</p>
     ${contenido}
-    ${tipo === 'relato' ? textosV03(pagina, escena?.textos ?? fragmentos) : ''}
+    ${tipo === 'relato' ? textosV03(pagina, pagina === 21
+      ? datos.textos[pagina].filter(([, , , size]) => size >= 60)
+      : escena?.textos ?? fragmentos) : ''}
     ${tipo === 'relato' && pagina === 1 ? '<p class="bajada-portada-v03">El narcotraficante más poderoso y temido de la historia</p>' : ''}
+  </div>`;
+}
+
+// Posiciones en el lienzo continuo, medidas desde el comienzo del núcleo.
+const fotosConfrontacion = [
+  [1415.00, 3174.51, 463.33, 'Automóvil de Lara Bonilla'],
+  [1491.39, 4201.54, 408.02, 'Portada de El Espectador sobre Guillermo Cano'],
+  [1467.62, 5304.76, 412.30, 'Fotografía de archivo del acto de Luis Carlos Galán'],
+  [1437.05, 6387.83, 409.78, 'Sede de El Espectador después del atentado'],
+  [1379.11, 7473.00, 427.20, 'Restos del vuelo 203 de Avianca'],
+  [1489.04, 8554.53, 399.62, 'Edificio del DAS después del atentado'],
+];
+
+function imagenesConfrontacion() {
+  return `<div class="collage-confrontacion">
+    <img data-g="collage-inicio" src="${url('img/v03/confrontacion-inicio.svg')}"
+      alt="" width="1920" height="1080" decoding="async">
+    <img data-g="collage-continuacion" src="${url('img/v03/confrontacion-continuacion.svg')}"
+      alt="" width="1920" height="1080" decoding="async">
+  </div>
+  <div class="fotos-confrontacion" data-g="fotos-confrontacion">
+    ${fotosConfrontacion.map(([x, y, ancho, alt], i) => `<img src="${url(`img/v03/confrontacion-foto-${i + 1}.webp`)}"
+      alt="${escapar(alt)}" style="left:${x}px;top:${y}px;width:${ancho}px" decoding="async">`).join('')}
   </div>`;
 }
 
@@ -130,7 +162,8 @@ function capasRelato(pagina) {
     `<img class="abs grafico-v03" data-g="${nombre}" src="${url(`img/v03/${nombre}.webp`)}" alt=""
       style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">`).join('');
   const mapa = [33, 34].includes(pagina) ? `<div class="plano-exacto-v03 plano-pistas-v03">${plano()}</div>` : '';
-  if (pagina !== 36) return graficos + mapa + hitoRelato(pagina);
+  if (pagina !== 36) return graficos + mapa +
+    (pagina >= 8 && pagina <= 13 ? '' : hitoRelato(pagina));
   const [x, y, x2, y2] = datos.radio;
   return `<div class="abs radio-v03" style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">
     ${PIEZAS.map(([nombre, poligono]) => `<span data-g="radio-pieza-v03" role="img" aria-label="${nombre}"
@@ -276,6 +309,7 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
         + (bajadaApertura.length ? `<div class="abs capa" data-g="bajada-apertura">${textosV03(primera, bajadaApertura, true)}</div>` : '')
         + (bajadaConfrontacion.length
           ? `<div class="abs capa" data-g="bajada-confrontacion">${textosV03(7, bajadaConfrontacion, true)}</div>` : '');
+      if (id === 'confrontacion') return imagenesConfrontacion() + hitoRelato(8) + cuadros;
       const portada = datos.portadasCompartidas[primera];
       if (portada) {
         return `<img class="portada-compartida-v03" src="${url(`img/v03/${portada}.webp`)}"
@@ -314,6 +348,15 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
           x: destinoX - x, y: destinoY - y, duration: 1.05, ease: 'sine.inOut',
         }, 1.10);
       }
+      if (id === 'confrontacion') {
+        const ultimoHito = inicioDe(7);
+        k.tl.to(k.$('fotos-confrontacion'), { y: -7560, duration: ultimoHito, ease: 'none' }, 0);
+        k.tl.to(k.$('fotos-confrontacion'), {
+          y: -7930, duration: pasos - ultimoHito, ease: 'none',
+        }, ultimoHito);
+        k.entra('collage-continuacion', inicioDe(4), {}, { dur: fundido, ease: 'sine.inOut' });
+        k.sale('collage-inicio', inicioDe(4), {}, { dur: fundido, ease: 'sine.inOut' });
+      }
       if (bajadaConfrontacion.length) {
         k.entra('bajada-confrontacion', inicioDe(1), {}, { dur: fundido, ease: 'sine.inOut' });
       }
@@ -350,9 +393,8 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
         k.tl.to(k.$('mapa-catedral-v03'), {
           scale: 7, transformOrigin: '32% 85%', duration: 0.42, ease: 'power2.in',
         }, 3.07);
-        const [recinto] = k.$('pagina-21');
         const corte = inicioDe(paginas.indexOf(22));
-        k.tl.to(recinto.querySelector(':scope > img'), {
+        k.tl.to(k.$('zoom-recinto'), {
           scale: 2.3, transformOrigin: '55% 28%', duration: 0.5, ease: 'power2.in',
         }, corte - 0.38);
       }
