@@ -1023,7 +1023,7 @@ html:has(.visor-reconstruccion[open]) {
 }
 
 #historia {
-  background: #c3c4ca;
+  background: #d8d9dd;
 }
 #historia::before,
 #historia::after {
@@ -1069,6 +1069,7 @@ html:has(.visor-reconstruccion[open]) {
   position: absolute;
   inset: 0;
 }
+.portada-compartida-v03,
 .cuadro-v03 > img:not(.grafico-v03, .hotel-v03) {
   position: absolute;
   inset: 0;
@@ -1141,9 +1142,15 @@ html:has(.visor-reconstruccion[open]) {
   z-index: 1;
 }
 .mapa-catedral-v03 img,
+.mapa-catedral-v03 svg,
 .etiquetas-grafico-v03 {
   width: 100%;
   height: 100%;
+}
+.mapa-catedral-v03 svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .etiquetas-grafico-v03 {
   inset: 0;
@@ -1220,20 +1227,6 @@ html:has(.visor-reconstruccion[open]) {
 .hotel-v03 {
   transform-origin: 62% 35%;
 }
-.hotel-conexiones-v03 {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--rojo);
-  pointer-events: none;
-}
-.hotel-conexiones-v03 path {
-  fill: none;
-  stroke: var(--rojo);
-  stroke-width: 3;
-}
-
 /* El arte conserva su encuadre, con el fondo extendido hasta los bordes. */
 .v03-textos,
 .v03-sectores {
@@ -1275,6 +1268,6 @@ html:has(.visor-reconstruccion[open]) {
   top: 635px;
   width: 880px;
   margin: 0;
-  color: #080808;
+  color: #ba1b08;
   font: 500 39.4px/1.12 var(--f-titulo);
 }

@@ -5,12 +5,13 @@ Uso: python tools/extract_v03.py <maqueta.pdf> <reconstrucciones.pdf>
 import io
 import json
 import math
+import re
 import xml.etree.ElementTree as ET
 import sys
 from pathlib import Path
 
 import fitz
-from PIL import Image
+from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "img" / "v03"
@@ -99,6 +100,11 @@ def trazado(dibujo):
             partes.append(f"M{r.x0},{r.y0}H{r.x1}V{r.y1}H{r.x0}Z")
             fin = None
             continue
+        if tipo == "qu":
+            q = puntos[0]
+            partes.append("M" + "L".join(f"{p.x},{p.y}" for p in (q.ul, q.ur, q.lr, q.ll)) + "Z")
+            fin = None
+            continue
         if tipo not in ("l", "c"):
             continue
         if puntos[0] != fin:
@@ -128,6 +134,41 @@ ANOTACIONES = {
 }
 
 
+def quitar_anotaciones_originales(pagina, dibujos):
+    """Silencia los operadores de pintura de las guías y cajas del PDF."""
+    documento = pagina.parent
+    numero = rb"-?[0-9]+(?:\.[0-9]+)?"
+    trasladados = re.compile(rb"(?m)^q 1 0 0 1 (" + numero + rb") (" + numero
+                            + rb") cm\s*\n((?:[^\n]+\n)*?)([Sf])\nQ")
+    rectangulos = re.compile(rb"(?m)^(" + rb") (".join([numero] * 4) + rb") re\s*\n([SfB])\n")
+    for xref in pagina.get_contents():
+        contenido = documento.xref_stream(xref)
+        posiciones = []
+        for dibujo in dibujos:
+            tipo, inicio, *_ = dibujo["items"][0]
+            if tipo == "re":
+                coords = (inicio.x0, 1080 - inicio.y1, inicio.width, inicio.height)
+                candidatos, operador = rectangulos, 5
+            else:
+                if tipo == "qu":
+                    inicio = inicio.ul
+                coords = (inicio.x, 1080 - inicio.y)
+                candidatos, operador = trasladados, 4
+            for candidato in candidatos.finditer(contenido):
+                if any(abs(float(candidato[j + 1]) - valor) > .002 for j, valor in enumerate(coords)):
+                    continue
+                if operador == 4 and candidato[operador].decode() != dibujo["type"].replace("s", "S"):
+                    continue
+                posiciones.append(candidato.start(operador))
+        contenido = bytearray(contenido)
+        for posicion in posiciones:
+            contenido[posicion] = ord("n")
+        if pagina.number == 26:
+            # El círculo de la fuga está en un formulario de transparencia.
+            contenido = contenido.replace(b"0 TL/Fm0 Do", b"0 TL", 1)
+        documento.update_stream(xref, bytes(contenido))
+
+
 def separar_anotaciones(pagina, numero, capas, dibujos):
     grupos = ANOTACIONES[numero]
     capas["anotaciones"][numero] = []
@@ -139,7 +180,7 @@ def separar_anotaciones(pagina, numero, capas, dibujos):
         cajas = [tuple(d["rect"]) for d in capa if d["fill"] and d["rect"].width > 60
                  and all(.85 < canal < .90 for canal in d["fill"])]
         capas["anotaciones"][numero].append(cajas)
-    quitar_trazos(pagina, [dibujos[n] for grupo in grupos for n in grupo if n in dibujos])
+
 
 
 PUNTOS_UBICACION = [(356, 463), (415, 450), (420, 556), (359, 556), (496, 556),
@@ -290,6 +331,29 @@ def exportar_etiquetas_grafico(pagina):
     ET.ElementTree(salida).write(OUTPUT / "etiquetas-grafico.svg", encoding="utf-8")
 
 
+def exportar_mapa_catedral(pagina, capas):
+    ruta = next(d for d in pagina.get_drawings()
+                if d["width"] == 4 and len(d["items"]) > 500)
+    capas["rutaCatedral"] = trazado(ruta).replace(
+        "<path ", '<path data-g="ruta-catedral" pathLength="1" '
+        'stroke-linecap="round" stroke-linejoin="round" ', 1)
+    # Quita solo la operación de pintura de la ruta, conservando las calles
+    # y ambos carteles en la imagen de fondo.
+    documento = pagina.parent
+    for xref in pagina.get_contents():
+        contenido = documento.xref_stream(xref)
+        marcador = contenido.find(b"\n4 w ")
+        if marcador < 0:
+            continue
+        fin = contenido.index(b"\nS\n", marcador)
+        documento.update_stream(xref, contenido[:fin] + b"\nn\n" + contenido[fin + 3:])
+        break
+    else:
+        raise ValueError("No se encontró el trazo del recorrido de La Catedral")
+    guardar_pixmap(pagina.get_pixmap(matrix=fitz.Matrix(2, 2),
+                  clip=fitz.Rect(984, 288, 1815, 903)), "mapa-catedral")
+
+
 def exportar_paginas(documento, prefijo, capas, trazos_originales=None):
     textos = {}
     for numero, pagina in enumerate(documento, 1):
@@ -311,8 +375,7 @@ def exportar_paginas(documento, prefijo, capas, trazos_originales=None):
         if numero == 15:
             separar_capas(pagina, [(900, 246, 1276, 465)])
         if numero == 19:
-            guardar_pixmap(pagina.get_pixmap(matrix=fitz.Matrix(2, 2),
-                          clip=fitz.Rect(984, 288, 1815, 903)), "mapa-catedral")
+            exportar_mapa_catedral(pagina, capas)
         separar_timeline(pagina, numero, capas)
         capas["textos"][numero] = extraer_textos(pagina)
         placas = [tuple(d["rect"]) for d in pagina.get_drawings()
@@ -402,7 +465,7 @@ ORDEN_GUIAS_RADIO = (7, 9, 11, 13, 29, 15, 21, 17, 31, 19, 33, 23, 25, 35, 27)
 def separar_guias_radio(pagina):
     dibujos = {d["seqno"]: d for d in pagina.get_drawings()}
     guias = [[dibujos[numero], dibujos[numero + 1]] for numero in ORDEN_GUIAS_RADIO]
-    quitar_trazos(pagina, [dibujo for guia in guias for dibujo in guia])
+    quitar_anotaciones_originales(pagina, [dibujo for guia in guias for dibujo in guia])
     return ["".join(trazado(dibujo) for dibujo in guia) for guia in guias]
 
 
@@ -421,10 +484,42 @@ def separar_fondo(documento):
         documento[numero].delete_image(xref)
 
 
+# Las composiciones comparten las fotos de apertura. Lo que cambia entre
+# páginas queda en su propia capa para que conserve sus transiciones.
+PORTADAS_COMPARTIDAS = ((3, 4, 5), tuple(range(6, 14)), (15, 16, 17), (24, 25))
+
+
+def separar_portadas_compartidas():
+    portadas = {}
+    for paginas in PORTADAS_COMPARTIDAS:
+        rutas = [OUTPUT / f"relato-{n}.webp" for n in paginas]
+        imagenes = []
+        for ruta in rutas:
+            with Image.open(ruta) as imagen:
+                imagenes.append(imagen.convert("RGBA"))
+        base = imagenes[0]
+        diferencias = Image.new("L", base.size)
+        for imagen in imagenes[1:]:
+            for canal in ImageChops.difference(base, imagen).split():
+                diferencias = ImageChops.lighter(diferencias, canal)
+        variable = diferencias.point(lambda valor: 255 if valor else 0)
+        fija = ImageChops.invert(variable)
+        vacia = Image.new("RGBA", base.size)
+        nombre = f"portada-{paginas[0]}"
+        Image.composite(base, vacia, fija).save(OUTPUT / f"{nombre}.webp", lossless=True)
+        for pagina, ruta, imagen in zip(paginas, rutas, imagenes):
+            Image.composite(imagen, vacia, variable).save(ruta, lossless=True)
+            portadas[pagina] = nombre
+    return portadas
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with fitz.open(sys.argv[1]) as maqueta, fitz.open(sys.argv[2]) as secuencias:
         trazos_originales = {n: {d["seqno"]: d for d in maqueta[n - 1].get_drawings()} for n in ANOTACIONES}
+        for n, grupos in ANOTACIONES.items():
+            quitar_anotaciones_originales(maqueta[n - 1],
+                [trazos_originales[n][i] for grupo in grupos for i in grupo if i in trazos_originales[n]])
         guias_radio = separar_guias_radio(maqueta[35])
         separar_fondo(maqueta)
         pagina = maqueta[19]
@@ -459,6 +554,7 @@ def main():
             "secuencias": exportar_paginas(secuencias, "secuencia", capas),
         }
     datos.update(capas)
+    datos["portadasCompartidas"] = separar_portadas_compartidas()
     for numero, (fecha, _, _) in fechas.items():
         datos["relato"][numero] += f" {fecha}"
     (ROOT / "src" / "data" / "v03.json").write_text(

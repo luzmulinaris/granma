@@ -50,12 +50,15 @@ const secciones = NUCLEOS.map((n) => {
   sec.id = n.id;
   sec.setAttribute('aria-label', n.nombre);
   sec.style.setProperty('--pasos', n.pasos);
+  sec.style.setProperty('--fondo-nucleo', n.fondo);
   sec.innerHTML = `<div class="pin" hidden inert><div class="stage stage-v03">${n.html()}</div></div>`;
   historia.append(sec);
   return sec;
 });
 
 const paneles = secciones.map(seccion => seccion.querySelector('.pin'));
+const imagenesApertura = paneles.map((panel, i) => i === 0 ? null :
+  panel.querySelector('.portada-compartida-v03, .cuadro-v03:first-child > img'));
 let panelActivo = -1;
 let panelSiguiente = -1;
 
@@ -64,8 +67,9 @@ function actualizarPaneles() {
   const siguiente = secciones.findIndex(seccion => seccion.offsetTop > y);
   const activo = siguiente < 0 ? secciones.length - 1 : siguiente - 1;
   const distancia = siguiente < 0 ? Infinity : secciones[siguiente].offsetTop - y;
-  const tramo = window.innerHeight * .34;
-  const progreso = reducido ? 0 : Math.max(0, 1 - distancia / tramo);
+  const tramo = window.innerHeight * 0.44;
+  const avance = reducido ? 0 : Math.max(0, 1 - distancia / tramo);
+  const progreso = avance * avance * (3 - 2 * avance);
   const entrante = progreso > 0 ? siguiente : -1;
   if (panelActivo !== activo || panelSiguiente !== entrante) {
     paneles.forEach((panel, i) => {
@@ -75,8 +79,16 @@ function actualizarPaneles() {
     panelActivo = activo;
     panelSiguiente = entrante;
   }
-  paneles[activo].style.opacity = String(1 - progreso);
-  if (entrante >= 0) paneles[entrante].style.opacity = String(progreso);
+  const fondoActual = secciones[activo].style.getPropertyValue('--fondo-nucleo');
+  historia.style.backgroundColor = entrante < 0 ? fondoActual :
+    gsap.utils.interpolate(fondoActual, NUCLEOS[entrante].fondo, progreso);
+  paneles[activo].style.opacity = String(1 - progreso * (0.72 + 0.28 * progreso));
+  imagenesApertura[activo]?.style.removeProperty('translate');
+  if (entrante >= 0) {
+    paneles[entrante].style.opacity = String(progreso);
+    // La imagen se asienta antes de que empiece el primer paso del núcleo.
+    imagenesApertura[entrante]?.style.setProperty('translate', `0 ${28 * (1 - progreso)}px`);
+  }
 }
 
 window.addEventListener('scroll', actualizarPaneles, { passive: true });
@@ -196,6 +208,7 @@ function armar() {
     // Línea de tiempo atada al scroll: 1 unidad = 1 paso.
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },
+      onUpdate: actualizarPaneles,
       scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: ver ? true : 0.6 },
     });
     const k = crearKit(tl, sec);
