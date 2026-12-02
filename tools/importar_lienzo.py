@@ -241,6 +241,18 @@ def marcar_fuga(objetos):
     objetos[8].set("data-circulo-fuga", "")
 
 
+def marcar_grafico_busqueda(grafico):
+    piezas = list(grafico)
+    etapas = ([0, 6, 7, 8, 17, 18, 19, 20], range(9, 17), range(1, 6))
+    for etapa, indices in enumerate(etapas):
+        grupo = ET.SubElement(grafico, f"{{{SVG}}}g", {"data-titulo-entrada": f"20 {etapa}"})
+        if etapa == 1:
+            grupo.set("data-barrido-titulo", "")
+        for indice in indices:
+            grafico.remove(piezas[indice])
+            grupo.append(piezas[indice])
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     raiz[1].set("data-fondo-lienzo", "")
@@ -294,6 +306,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
         marcar_fuga(objetos)
+        marcar_grafico_busqueda(objetos[28])
         marcar_tequendama(objetos)
         marcar_ubicacion(objetos)
         marcar_versiones(objetos)
