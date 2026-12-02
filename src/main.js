@@ -206,9 +206,13 @@ function actualizarLienzo() {
         : Math.max(0, Math.min(1, (entrada - version.inicio) / 105));
       if (version.avance === avance) continue;
       version.avance = avance;
-      version.texto.style.opacity = avance;
       version.texto.style.visibility = avance > 0 ? '' : 'hidden';
-      version.texto.style.translate = `0 ${(1 - avance) * 28}px`;
+      if (version.texto.hasAttribute('data-barrido-titulo')) {
+        version.texto.style.clipPath = avance === 1 ? '' : `inset(-2px ${(1 - avance) * 100}% -2px -2px) fill-box`;
+      } else {
+        version.texto.style.opacity = avance;
+        version.texto.style.translate = `0 ${(1 - avance) * 28}px`;
+      }
     }
     for (const portada of portadas) {
       const { grupo, inicio, fin, boton } = portada;

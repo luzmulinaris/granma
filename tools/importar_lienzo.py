@@ -74,6 +74,10 @@ def marcar_lineas(numero, objetos):
         for y, grupo in hitos:
             for objeto in grupo:
                 objetos[objeto].set("data-hito", f"{clave} {y}")
+                clase_fecha = {1: "cls-25", 2: "cls-62", 3: "cls-69"}[numero]
+                for nodo in objetos[objeto].iter():
+                    if nodo.tag == f"{{{SVG}}}text" and nodo.get("class") == clase_fecha:
+                        nodo.set("data-fecha-hito", "")
         for grupo in trazos:
             for nodo in objetos[grupo].iter():
                 linea = nodo.get("x1") in ("1061.74", "1066.21")
@@ -155,6 +159,7 @@ def marcar_ubicacion(objetos):
 
 
 def marcar_versiones(objetos):
+    objetos[88].set("data-barrido-titulo", "")
     for umbral, indices in (
         (13275, [88]), (13385, [89]), (13440, range(92, 96)),
         (13675, [90]), (13730, range(96, 98)),
@@ -210,6 +215,8 @@ def marcar_titulos(numero, objetos):
         for orden, etapa in enumerate(etapas):
             for nodo in etapa:
                 nodo.set("data-titulo-entrada", f"{clave} {orden}")
+                if etapa is grupo[1]:
+                    nodo.set("data-barrido-titulo", "")
 
 
 def marcar_grafico_consecuencias(objetos):

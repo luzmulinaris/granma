@@ -114,7 +114,12 @@ export function animarLineas(lineas, entrada, reducido) {
       const progreso = limitar((posicion - y + 62) / 104);
       contenido.forEach((pieza, indice) => {
         const avance = boton ? limitar((posicion - y + 62 - indice * 42) / 104) : progreso;
-        revelar(pieza, avance, `0 ${(1 - avance) * 44}px`);
+        if (pieza.hasAttribute('data-fecha-hito')) {
+          pieza.style.visibility = avance > 0 ? '' : 'hidden';
+          pieza.style.clipPath = avance === 1 ? '' : `inset(-2px ${(1 - avance) * 100}% -2px -2px) fill-box`;
+        } else {
+          revelar(pieza, avance, `0 ${(1 - avance) * 44}px`);
+        }
       });
       if (boton) {
         const avance = limitar((posicion - y + 62 - contenido.length * 42) / 80);
