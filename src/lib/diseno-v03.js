@@ -30,7 +30,7 @@ const cartelesHotel = {
 
 function textosV03(pagina, fragmentos = datos.textos[pagina], compartido = false) {
   const grupos = new Map();
-  const textos = fragmentos.filter(([, x, y]) => !(pagina === 1 && y > 600) && !(pagina === 14 && x >= 990) && !(pagina === 19 && x >= 984)).map(([texto, x, y, size, fuente, color, angulo]) => {
+  const textos = fragmentos.filter(([, x, y]) => !(pagina === 1 && y > 600) && !(pagina === 14 && x >= 990) && !(pagina === 29 && y < 400) && !(pagina === 19 && x >= 984)).map(([texto, x, y, size, fuente, color, angulo]) => {
     const familia = fuente.startsWith('KarminaSans') ? 'sans' : fuente.startsWith('Karmina') ? 'serif' : 'titulo';
     const peso = fuente.includes('SemiBold') ? 600 : fuente.includes('Bold') ? 700 : fuente.includes('Medium') ? 500 : 400;
     const rotulo = size >= 60;
@@ -47,8 +47,9 @@ function textosV03(pagina, fragmentos = datos.textos[pagina], compartido = false
       ? (rotulo ? 'fuga-subtitulo' : 'fuga-bajada') : '';
     const grupo = anotacion >= 0 ? `anotacion-${pagina}-${anotacion}` : retrato >= 0 ? `grupo-${pagina}-${retrato}` : radio >= 0 ? `radio-texto-${radio}` : esTitulo ? 'titulo-v03' : fecha ? 'hito-v03' : textoFuga;
     const tinta = pagina === 1 || texto.trim() === '|' ? '#ba1b08' : rotulo && !esTitulo ? '#211915' : color;
+    const desplazamiento = pagina === 29 && retrato >= 0 ? 'translate(56.89 0) ' : '';
     const textoSvg = `<text x="${x}" y="${y}" fill="${tinta}" font-size="${size}" font-weight="${peso}"
-      class="v03-fuente-${familia}" transform="rotate(${angulo} ${x} ${y})"${fuente.includes('Italic') ? ' font-style="italic"' : ''}
+      class="v03-fuente-${familia}" transform="${desplazamiento}rotate(${angulo} ${x} ${y})"${fuente.includes('Italic') ? ' font-style="italic"' : ''}
       xml:space="preserve">${escapar(texto)}</text>`;
     const tarjeta = radio < 0 ? null : datos.tarjetasRadio?.find(([x0, y0, x1, y1]) =>
       x >= x0 && x < x1 && y > y0 && y < y1);
@@ -111,37 +112,42 @@ function cuadro(tipo, pagina, contenido = '', escena, fragmentos) {
   </div>`;
 }
 
-// Posiciones en el lienzo continuo, medidas desde el comienzo del núcleo.
-const fotosConfrontacion = [
-  [1415.00, 3174.51, 463.33, 'Automóvil de Lara Bonilla'],
-  [1491.39, 4201.54, 408.02, 'Portada de El Espectador sobre Guillermo Cano'],
-  [1467.62, 5304.76, 412.30, 'Fotografía de archivo del acto de Luis Carlos Galán'],
-  [1437.05, 6387.83, 409.78, 'Sede de El Espectador después del atentado'],
-  [1379.11, 7473.00, 427.20, 'Restos del vuelo 203 de Avianca'],
-  [1489.04, 8554.53, 399.62, 'Edificio del DAS después del atentado'],
+// Coordenadas del tramo continuo de Antecedentes en 1.svg.
+const inicioConfrontacion = 6730.2607;
+const finConfrontacion = 11080;
+const sucesosContinuos = [
+  [7527.7646, 1383.6769, 7765.8151, 463.33, 'Automóvil de Lara Bonilla'],
+  [8118.4832, 1466.0120, 8321.8116, 408.02, 'Portada de El Espectador sobre Guillermo Cano'],
+  [8682.8486, 1448.3751, 8898.1084, 412.30, 'Fotografía de archivo del acto de Luis Carlos Galán'],
+  [9277.0950, 1435.8849, 9475.3958, 409.90, 'Sede de El Espectador después del atentado'],
+  [9865.3833, 1399.1968, 10062.9571, 427.20, 'Restos del vuelo 203 de Avianca'],
+  [10460.9489, 1311.7545, 10730.3327, 522.94, 'Edificio del DAS después del atentado'],
 ];
 
-function imagenesConfrontacion() {
-  return `<div class="collage-confrontacion">
-    <img data-g="collage-inicio" src="${url('img/v03/confrontacion-inicio.svg')}"
-      alt="" width="1920" height="1080" decoding="async">
-    <img data-g="collage-continuacion" src="${url('img/v03/confrontacion-continuacion.svg')}"
-      alt="" width="1920" height="1080" decoding="async">
-  </div>`;
-}
-
-function fotosDelTramo(pagina) {
-  const altoTramo = 1080;
-  const inicio = (pagina - 6) * altoTramo;
-  const fotos = fotosConfrontacion.map(([x, y, ancho, alt], i) => {
-    // Cada tramo muestra la porción de la misma foto que intersecta el lienzo.
-    const alto = [261.46, 340.69, 315.12, 325.81, 295.04, 266][i];
-    if (y >= inicio + altoTramo || y + alto <= inicio) return '';
-    return `<img src="${url(`img/v03/confrontacion-foto-${i + 1}.webp`)}"
-      alt="${y < inicio ? '' : escapar(alt)}"
-      style="left:${x}px;top:${y - inicio}px;width:${ancho}px" decoding="async">`;
-  }).join('');
-  return fotos ? `<div class="fotos-confrontacion">${fotos}</div>` : '';
+function confrontacionContinua() {
+  const apertura = datos.textos[7].filter(([, , y]) => y < 730);
+  const primerPunto = sucesosContinuos[0][0] - inicioConfrontacion - 3.4;
+  const ultimoPunto = sucesosContinuos.at(-1)[0] - inicioConfrontacion - 3.4;
+  return `<div class="cuadro-v03">
+    <img src="${url('img/v03/confrontacion-inicio.svg')}" alt="" width="1920" height="1080" decoding="async">
+    ${textosV03(7, apertura)}
+  </div>
+  <span class="v03-hito v03-hito--linea" aria-hidden="true"
+    style="left:1064px;top:${primerPunto}px;width:4px;height:${ultimoPunto - primerPunto}px"></span>
+  ${sucesosContinuos.map(([fecha, x, y, ancho, alt], i) => {
+    const pagina = i + 8;
+    const offset = fecha - inicioConfrontacion - 796.7;
+    return `<div class="cuadro-v03" style="top:${offset}px;pointer-events:none">
+      ${textosV03(pagina, datos.textos[pagina].filter(([, , posY]) => posY > 730))}
+      <p class="v03-lectura">${escapar(datos.relato[pagina])}</p>
+      <span class="v03-hito v03-hito--punto" aria-hidden="true"
+        style="left:1058px;top:785.3px;width:16px;height:16px"></span>
+      ${botonCrimen(pagina)}
+    </div>
+    <img class="foto-sucesos-v03" src="${url(`img/v03/confrontacion-foto-${i + 1}.webp`)}"
+      alt="${escapar(alt)}" style="left:${x}px;top:${y - inicioConfrontacion}px;width:${ancho}px"
+      loading="lazy" decoding="async">`;
+  }).join('')}`;
 }
 
 function botonCrimen(pagina) {
@@ -170,9 +176,13 @@ function capasRelato(pagina) {
   </div>`;
   const graficos = (datos.graficos[pagina] ?? []).map(([nombre, [x, y, x2, y2]]) =>
     `<img class="abs grafico-v03" data-g="${nombre}" src="${url(`img/v03/${nombre}.webp`)}" alt=""
-      style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">`).join('');
+      style="left:${x + (pagina === 29 ? 56.89 : 0)}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">`).join('');
   const mapa = [33, 34].includes(pagina) ? `<div class="plano-exacto-v03 plano-pistas-v03">${plano()}</div>` : '';
-  if (pagina !== 36) return graficos + mapa +
+  const encabezado = pagina === 29 ? `<svg class="v03-textos" viewBox="0 0 1920 1080" aria-hidden="true">
+    <text class="v03-fuente-titulo" data-g="encabezado-bloque" x="115.76" y="351.36" fill="${ROJO}"
+      font-size="41" font-weight="700">Quiénes iban detrás de Escobar</text>
+  </svg>` : '';
+  if (pagina !== 36) return graficos + mapa + encabezado +
     (pagina >= 8 && pagina <= 13 ? '' : hitoRelato(pagina));
   const [x, y, x2, y2] = datos.radio;
   return `<div class="abs radio-v03" style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px">
@@ -194,7 +204,7 @@ function hitoRelato(pagina, escena = pagina) {
 const ubicacionExacta = 'ubicacion-exacta';
 
 function cuadroUbicacionExacta() {
-  const textos = datos.textos[35].filter(([, x]) => x >= 880);
+  const textos = datos.textos[35].filter(([, x, , size]) => x >= 880 && size < 60);
   const lectura = [...textos.map(([texto]) => texto), datos.fechas[35][0]].join(' ');
   const mapa = `<div class="plano-exacto-v03" data-g="plano-exacto-v03" role="img"
     aria-label="Plano de las manzanas donde los puntos posibles se reducen a la ubicación exacta">${plano()}</div>`;
@@ -259,7 +269,7 @@ function transiciones(k, paginas, intervalo, duracion) {
 const fondoClaro = '#d8d9dd';
 const fondosOscuros = {
   1: '#464647', 3: '#464647', 6: '#464647',
-  apertura: '#5b5b5f', 19: '#5b5b5f', 22: '#5b5b5f',
+  19: '#5b5b5f', 22: '#5b5b5f',
   26: '#5b5b5f', 28: '#5b5b5f', 30: '#5b5b5f', 37: '#5b5b5f',
 };
 
@@ -279,30 +289,58 @@ const capitulos = [
   ['operativo', 'La búsqueda llega a su fin', 37, 39],
 ];
 
+// Las coordenadas son relativas al comienzo de cada capítulo en los SVG continuos.
+const tramosEditoriales = {
+  poder: { apertura: 4, hitos: [[4, 566.18], [5, 901.37]], alto: 1180 },
+  entrega: { apertura: 15, hitos: [[15, 796.69], [16, 1121.87], [17, 1367.37]], alto: 1565 },
+  acuerdo: { apertura: 24, hitos: [[24, 593.30], [25, 885.56]], alto: 1135, desplazarCabecera: -14 },
+};
+
+function tramoEditorial({ apertura, hitos, desplazarCabecera = 0 }) {
+  const corte = apertura === 4 ? 500 : 730;
+  const base = datos.textos[apertura];
+  const punto = datos.timeline[apertura].find(([tipo]) => tipo === 'punto');
+  const [, x, y, x2, y2] = punto;
+  const fechaBase = base.find(([, , posY, size]) => posY > corte && size >= 34)[2];
+  const centro = y + (y2 - y) / 2 - fechaBase;
+  const arte = datos.portadasCompartidas[apertura === 4 ? 3 : apertura];
+  return `<div class="cuadro-v03">
+    <img src="${url(`img/v03/${arte}.webp`)}" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+    <div class="cuadro-v03" style="top:${desplazarCabecera}px">
+      ${textosV03(apertura, base.filter(([, , posY]) => posY < corte))}
+    </div>
+  </div>
+  <span class="v03-hito v03-hito--linea" aria-hidden="true"
+    style="left:${(x + x2) / 2 - 2}px;top:${hitos[0][1] + centro}px;width:4px;height:${hitos.at(-1)[1] - hitos[0][1]}px"></span>
+  ${hitos.map(([pagina, fecha]) => `<div class="cuadro-v03 cuadro-v03--hito" style="top:${fecha - fechaBase}px">
+    ${textosV03(pagina, datos.textos[pagina].filter(([, , posY, size]) => posY > corte && (pagina !== 17 || size < 34)))}
+    <p class="v03-lectura">${escapar(datos.relato[pagina])}</p>
+    <span class="v03-hito v03-hito--punto" aria-hidden="true"
+      style="left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px"></span>
+  </div>`).join('')}`;
+}
+
 const intervalo = 1.55;
 const fundido = 0.60;
 
 export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
+  if (id === 'confrontacion') {
+    return { id, nombre, altoContinuo: finConfrontacion - inicioConfrontacion, fondo: fondoClaro, html: confrontacionContinua };
+  }
+  const tramo = tramosEditoriales[id];
+  if (tramo) {
+    return { id, nombre, altoContinuo: tramo.alto, fondo: fondoClaro, html: () => tramoEditorial(tramo) };
+  }
   const paginas = id === 'senal' ? [35, ubicacionExacta, 36]
     : Array.from({ length: ultima - primera + 1 }, (_, i) => primera + i);
-  const tieneApertura = id === 'entrega' || id === 'acuerdo';
-  const escenas = tieneApertura ? ['apertura', ...paginas] : paginas;
-  const desfase = Number(tieneApertura);
+  const escenas = paginas;
   const pasosBase = Math.max(1, escenas.length * intervalo - 0.4);
-  const comunesDesde = indice => datos.textos[paginas[indice]].filter(fragmento => {
-    const [texto, , , size] = fragmento;
-    if (size < 25 || /[0-9]{4}/.test(texto)) return false;
-    const firma = JSON.stringify(fragmento);
-    return paginas.slice(indice + 1).every(pagina => datos.textos[pagina].some(item => JSON.stringify(item) === firma));
-  });
-  const textosCompartidos = [3, 6, 15, 24, 33].includes(primera) ? comunesDesde(0) : [];
-  const titulosCompartidos = tieneApertura
-    ? textosCompartidos.filter(([, , , size]) => size >= 60) : textosCompartidos;
-  const bajadaApertura = tieneApertura ? textosCompartidos.filter(([, , , size]) => size < 60) : [];
-  const firmasIniciales = new Set(textosCompartidos.map(fragmento => JSON.stringify(fragmento)));
-  const bajadaConfrontacion = primera === 6
-    ? comunesDesde(1).filter(fragmento => !firmasIniciales.has(JSON.stringify(fragmento))) : [];
-  const firmasCompartidas = new Set([...firmasIniciales, ...bajadaConfrontacion.map(fragmento => JSON.stringify(fragmento))]);
+  const portada = datos.portadasCompartidas[primera];
+  const encabezadoInicial = new Set(datos.textos[primera]
+    .filter(([, , , size]) => size >= 60)
+    .map(([texto]) => texto.trim()));
+  const fragmentosDe = (pagina) => pagina === primera ? datos.textos[pagina]
+    : datos.textos[pagina].filter(([texto, , , size]) => size < 60 || !encabezadoInicial.has(texto.trim()));
   const tiempos = id === 'catedral' ? [0, 1.55, 3.45, 5.45, 7.10, 9.05] : intervalo;
   const pasos = id === 'catedral' ? 10.65 : id === 'bloque' ? 3.55 : id === 'senal' ? 4.1 + intervalo : id === 'operativo' ? pasosBase + 1.5 : pasosBase;
   return {
@@ -311,16 +349,9 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
     pasos,
     fondo: fondosOscuros[escenas[0]] ?? fondoClaro,
     html() {
-      const apertura = tieneApertura ? '<div class="cuadro-v03" data-g="pagina-apertura"></div>' : '';
-      const cuadros = apertura + paginas.map(pagina => pagina === ubicacionExacta ? cuadroUbicacionExacta() : cuadro('relato', pagina,
-        fotosDelTramo(pagina) + botonCrimen(pagina) + capasRelato(pagina) + (pagina === 35 ? controlAudio() : ''), undefined,
-        firmasCompartidas.size ? datos.textos[pagina].filter(fragmento => !firmasCompartidas.has(JSON.stringify(fragmento))) : undefined)).join('')
-        + (titulosCompartidos.length ? textosV03(primera, titulosCompartidos, true) : '')
-        + (bajadaApertura.length ? `<div class="abs capa" data-g="bajada-apertura">${textosV03(primera, bajadaApertura, true)}</div>` : '')
-        + (bajadaConfrontacion.length
-          ? `<div class="abs capa" data-g="bajada-confrontacion">${textosV03(7, bajadaConfrontacion, true)}</div>` : '');
-      if (id === 'confrontacion') return imagenesConfrontacion() + hitoRelato(8) + cuadros;
-      const portada = datos.portadasCompartidas[primera];
+      const cuadros = paginas.map(pagina => pagina === ubicacionExacta ? cuadroUbicacionExacta() : cuadro('relato', pagina,
+        capasRelato(pagina) + (pagina === 35 ? controlAudio() : ''), undefined,
+        fragmentosDe(pagina))).join('');
       if (portada) {
         return `<img class="portada-compartida-v03" src="${url(`img/v03/${portada}.webp`)}"
           alt="" width="1920" height="1080" decoding="async">${cuadros}`;
@@ -343,12 +374,12 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
     build(k) {
       const duracion = id === 'catedral' ? 0.21 : fundido;
       transiciones(k, escenas, tiempos, duracion);
-      const inicioDe = i => typeof tiempos === 'number' ? (i + desfase) * tiempos : tiempos[i];
+      const inicioDe = i => typeof tiempos === 'number' ? i * tiempos : tiempos[i];
       escenas.slice(1).forEach((pagina, i) => {
         const anterior = fondosOscuros[escenas[i]] ?? fondoClaro;
         const fondo = fondosOscuros[pagina] ?? fondoClaro;
         if (fondo !== anterior) {
-          k.tl.to(k.root, { '--fondo-nucleo': fondo, duration: duracion, ease: 'sine.inOut' }, inicioDe(i + 1 - desfase));
+          k.tl.to(k.root, { '--fondo-nucleo': fondo, duration: duracion, ease: 'sine.inOut' }, inicioDe(i + 1));
         }
       });
       if (id === 'portada') {
@@ -358,16 +389,6 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
           x: destinoX - x, y: destinoY - y, duration: 1.05, ease: 'sine.inOut',
         }, 1.10);
       }
-      if (id === 'confrontacion') {
-        k.entra('collage-continuacion', inicioDe(4), {}, { dur: fundido, ease: 'sine.inOut' });
-        k.sale('collage-inicio', inicioDe(4), {}, { dur: fundido, ease: 'sine.inOut' });
-      }
-      if (bajadaConfrontacion.length) {
-        k.entra('bajada-confrontacion', inicioDe(1), {}, { dur: fundido, ease: 'sine.inOut' });
-      }
-      if (bajadaApertura.length) k.entra('bajada-apertura', inicioDe(0), {}, { dur: fundido, ease: 'sine.inOut' });
-      const titulosFijos = k.$('titulo-v03').filter(el => el.closest('.v03-textos-compartidos'));
-      k.barre(titulosFijos, 0.06, 'izq', { dur: 0.46, stagger: 0.07 });
       const titulosVistos = new Set();
       paginas.forEach((pagina, i) => {
         const inicio = inicioDe(i);
@@ -375,9 +396,9 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
         const siguiente = paginas[i + 1];
         const tieneHitoSiguiente = siguiente === ubicacionExacta || datos.timeline?.[siguiente]?.length;
         if (siguiente !== undefined && !tieneHitoSiguiente && k.$(`hito-linea-${pagina}`).length) {
-          k.tl.to(k.$(`hito-linea-${pagina}`), {
-            scaleY: 0, duration: 0.18, ease: 'power2.out',
-          }, inicioDe(i + 1));
+          const salida = inicioDe(i + 1) - 0.16;
+          k.sale(`hito-linea-${pagina}`, salida, { scaleY: 0 }, { dur: 0.24 });
+          k.sale(`hito-punto-${pagina}`, salida, {}, { dur: 0.24 });
         }
         k.entra(`hito-punto-${pagina}`, inicio + 0.24, { scale: 0 }, { dur: 0.22 });
         const titulos = k.$('titulo-v03').filter(el => el.closest('.cuadro-v03')?.dataset.g === `pagina-${pagina}`);
@@ -431,6 +452,7 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
         for (let i = 0; i < 5; i++) k.entra(`grupo-23-${i}`, inicioDe(paginas.indexOf(23)) + 0.35 + i * 0.15, {}, { dur: 0.24 });
       }
       if (id === 'bloque') {
+        k.entra('encabezado-bloque', intervalo + 0.18, {}, { dur: 0.23 });
         for (let i = 0; i < 4; i++) {
           k.entra(`retrato-29-${i}`, intervalo + 0.27 + i * 0.08, {}, { dur: 0.24 });
           k.barre(`flecha-29-${i}`, intervalo + 0.75 + i * 0.08, 'izq', { dur: 0.24 });
@@ -457,6 +479,10 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
       }
       if (id === 'senal') {
         armarAudio(k, intervalo);
+        k.crece(`hito-linea-${ubicacionExacta}`, intervalo + 0.20, 'top', { dur: 0.36 });
+        k.entra(`hito-punto-${ubicacionExacta}`, intervalo + 0.20, { scale: 0 }, { dur: 0.22 });
+        k.sale(`hito-linea-${ubicacionExacta}`, 2 * intervalo - 0.16, { scaleY: 0 }, { dur: 0.24 });
+        k.sale(`hito-punto-${ubicacionExacta}`, 2 * intervalo - 0.16, {}, { dur: 0.24 });
         k.entra('plano-exacto-v03', intervalo + 0.15, { y: 22 }, { dur: 0.32 });
         k.origen('resto exacto onda');
         k.sale('resto', intervalo + 0.52, { scale: 0 }, { dur: 0.18, stagger: 0.035 });

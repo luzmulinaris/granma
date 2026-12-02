@@ -49,7 +49,12 @@ const secciones = NUCLEOS.map((n) => {
   sec.className = 'nucleo nucleo-v03';
   sec.id = n.id;
   sec.setAttribute('aria-label', n.nombre);
-  sec.style.setProperty('--pasos', n.pasos);
+  if (n.altoContinuo) {
+    sec.classList.add('nucleo-v03--continuo');
+    sec.style.setProperty('--alto-continuo', `${n.altoContinuo}px`);
+  } else {
+    sec.style.setProperty('--pasos', n.pasos);
+  }
   sec.style.setProperty('--fondo-nucleo', n.fondo);
   sec.innerHTML = `<div class="pin"><div class="stage stage-v03">${n.html()}</div></div>`;
   historia.append(sec);
@@ -57,9 +62,12 @@ const secciones = NUCLEOS.map((n) => {
 });
 
 const paneles = secciones.map(seccion => seccion.querySelector('.pin'));
-const imagenesApertura = paneles.map((panel, i) => i === 0 ? null :
-  panel.querySelector('.portada-compartida-v03') ? null
-    : panel.querySelector('.cuadro-v03:first-child > img'));
+const imagenesApertura = paneles.map((panel, i) => {
+  if (i === 0 || panel.closest('.nucleo-v03--continuo') || panel.querySelector('.portada-compartida-v03')) {
+    return null;
+  }
+  return panel.querySelector('.cuadro-v03:first-child > img');
+});
 let imagenEntrante;
 let panelSaliente;
 
@@ -68,7 +76,7 @@ function actualizarLienzo() {
   const siguiente = secciones.findIndex(seccion => seccion.offsetTop > y);
   const activo = siguiente < 0 ? secciones.length - 1 : Math.max(0, siguiente - 1);
   const fondoActual = secciones[activo].style.getPropertyValue('--fondo-nucleo');
-  const altoLienzo = paneles[activo].offsetHeight;
+  const altoLienzo = Math.min(window.innerHeight, paneles[activo].offsetHeight);
   const distancia = siguiente < 0 ? Infinity : secciones[siguiente].offsetTop - y;
   const avance = Math.max(0, 1 - distancia / altoLienzo);
   const progreso = avance * avance * (3 - 2 * avance);
@@ -208,6 +216,7 @@ function animar() {
 function armar() {
   NUCLEOS.forEach((n, i) => {
     const sec = secciones[i];
+    if (n.altoContinuo) return;
     // Línea de tiempo atada al scroll: 1 unidad = 1 paso.
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },
@@ -240,6 +249,11 @@ function armar() {
     const [i, t = 0] = ver.split(':').map(Number);
     const sec = secciones[i];
     if (!sec) return;
+    if (NUCLEOS[i].altoContinuo) {
+      window.scrollTo(0, sec.offsetTop + t * window.innerHeight);
+      actualizarLienzo();
+      return;
+    }
     const tramo = sec.offsetHeight - paneles[i].offsetHeight;
     window.scrollTo(0, sec.offsetTop + (t / NUCLEOS[i].pasos) * tramo);
     ScrollTrigger.update();

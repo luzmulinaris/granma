@@ -1064,17 +1064,32 @@ html:has(.visor-reconstruccion[open]) {
   position: absolute;
   inset: 0;
 }
-.collage-confrontacion,
-.collage-confrontacion img,
-.fotos-confrontacion,
-.fotos-confrontacion img {
+.nucleo-v03--continuo {
+  height: calc(var(--top-v03) + var(--alto-continuo) * var(--escala-v03));
+}
+.nucleo-v03--continuo .pin {
+  position: relative;
+  height: 100%;
+}
+.nucleo-v03--continuo .stage-v03 {
+  height: var(--alto-continuo);
+}
+.nucleo-v03--continuo .cuadro-v03 {
+  bottom: auto;
+  height: 1080px;
+}
+.nucleo-v03--continuo .boton-reconstruccion {
+  left: 1100px;
+  top: 1040px;
+  max-width: 200px;
+  z-index: 1;
+  pointer-events: auto;
+}
+.foto-sucesos-v03 {
   position: absolute;
+  height: auto;
   pointer-events: none;
 }
-.collage-confrontacion,
-.fotos-confrontacion { inset: 0; }
-.fotos-confrontacion { overflow: hidden; }
-.fotos-confrontacion img { height: auto; }
 
 .portada-compartida-v03,
 .cuadro-v03 > img:not(.grafico-v03, .hotel-v03) {
