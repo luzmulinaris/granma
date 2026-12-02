@@ -207,7 +207,7 @@ function actualizarLienzo() {
       audio.actualizar(centro >= 9470 && centro < 10410);
     }
     if (graficosCierre) animarGraficosCierre(graficosCierre, posicion, altoVentana, movimientoReducido.matches);
-    if (despiece) animarDespiece(despiece, entrada, movimientoReducido.matches, altoVentana);
+    if (despiece) animarDespiece(despiece, posicion, movimientoReducido.matches, altoVentana);
     for (const version of versiones) {
       const avance = movimientoReducido.matches ? 1
         : Math.max(0, Math.min(1, (entrada - version.inicio) / 105));

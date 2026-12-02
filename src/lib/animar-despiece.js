@@ -47,16 +47,31 @@ export function prepararDespiece(svg) {
         ...anotaciones.slice(30 + rotulo * 3, 33 + rotulo * 3)],
     };
   });
-  return { completa, piezas, avance: 0 };
+  return { completa, piezas, inicio: ilustracion.getBBox().y };
 }
 
-export function animarDespiece(despiece, entrada, reducido, altoVentana) {
-  // La ilustración termina de formarse antes de que su parte superior salga de vista.
-  const ventana = Math.min(880, altoVentana * 0.72);
-  const avance = reducido ? 1 : tramo(entrada, 10925, 10925 + ventana);
-  if (despiece.avance === avance && despiece.iniciado) return;
-  despiece.iniciado = true;
-  despiece.avance = avance;
+export function animarDespiece(despiece, posicion, reducido, altoVentana) {
+  const visible = posicion + altoVentana * 0.38 >= despiece.inicio;
+  if (despiece.visible === visible && despiece.reducido === reducido) return;
+  despiece.visible = visible;
+  despiece.reducido = reducido;
+  cancelAnimationFrame(despiece.cuadro);
+
+  if (reducido || !visible) {
+    dibujar(despiece, reducido ? 1 : 0);
+    return;
+  }
+
+  const inicio = performance.now();
+  function avanzar(ahora) {
+    const avance = tramo(ahora - inicio, 0, 1650);
+    dibujar(despiece, avance);
+    if (avance < 1) despiece.cuadro = requestAnimationFrame(avanzar);
+  }
+  despiece.cuadro = requestAnimationFrame(avanzar);
+}
+
+function dibujar(despiece, avance) {
   const completa = tramo(avance, 0.86, 1);
   despiece.completa.style.opacity = completa;
 
