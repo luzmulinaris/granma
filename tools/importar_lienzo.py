@@ -136,6 +136,9 @@ def exportar_mesa(origen, destino, numero, imagenes):
             objetos[indice].set("data-evento", nombre)
             objetos[indice].set("data-tipo", tipo)
 
+    if numero == 2:
+        objetos[55].set("data-ruta-catedral", "")
+
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
         objetos[76].attrib.update({

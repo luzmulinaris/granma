@@ -82,7 +82,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -98,6 +98,15 @@ async function cargarMesa(mesa, numero) {
   mesa.parte.prepend(svg);
   colocarReconstrucciones(svg, mesa.parte);
   mesa.lineas = prepararLineas(svg, mesa.parte);
+  const camino = svg.querySelector('[data-ruta-catedral]');
+  if (camino) {
+    const { y, height } = camino.getBBox();
+    const longitud = camino.getTotalLength();
+    mesa.ruta = { camino, inicio: y, alto: height, longitud, avance: 0 };
+    camino.style.strokeDasharray = longitud;
+    camino.style.strokeDashoffset = longitud;
+    camino.style.visibility = 'hidden';
+  }
   mesa.portadas = [...svg.querySelectorAll('[data-fija]')].map((grupo) => {
     const [inicio, fin] = grupo.dataset.fija.split(' ').map(Number);
     return { grupo, inicio, fin, anterior: 0 };
@@ -109,10 +118,11 @@ let cuadro = 0;
 
 function actualizarLienzo() {
   cuadro = 0;
-  for (const { lineas, portadas, origen } of partes) {
+  for (const { lineas, portadas, ruta, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
     animarLineas(lineas, entrada, movimientoReducido.matches);
+    if (ruta) actualizarRuta(ruta, entrada);
     for (const portada of portadas) {
       const { grupo, inicio, fin } = portada;
       const recorrido = Math.max(0, fin - inicio - 1080);
@@ -122,6 +132,15 @@ function actualizarLienzo() {
       portada.anterior = avance;
     }
   }
+}
+
+function actualizarRuta(ruta, entrada) {
+  ruta.avance = Math.min(1, Math.max(ruta.avance, (entrada - ruta.inicio) / ruta.alto));
+  const visible = movimientoReducido.matches ? 1 : ruta.avance;
+  if (ruta.anterior === visible) return;
+  ruta.anterior = visible;
+  ruta.camino.style.visibility = visible > 0 ? '' : 'hidden';
+  ruta.camino.style.strokeDashoffset = (1 - visible) * ruta.longitud;
 }
 
 function programarActualizacion() {
