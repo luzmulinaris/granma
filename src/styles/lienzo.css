@@ -37,6 +37,23 @@ rect[data-fondo-lienzo] {
   height: 100%;
 }
 
+.recorrido-paisaje-prision {
+  --alto-paisaje: min(100dvh, calc(1200 * var(--unidad-lienzo)));
+  position: absolute;
+  inset: calc(var(--inicio-paisaje) * var(--unidad-lienzo)) 0 auto;
+  height: calc(var(--recorrido-paisaje) * var(--unidad-lienzo) + var(--alto-paisaje));
+  pointer-events: none;
+}
+
+.recorrido-paisaje-prision img {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: var(--alto-paisaje);
+  object-fit: cover;
+  opacity: 0.7;
+}
+
 .ancla-lienzo {
   position: absolute;
   width: 1px;

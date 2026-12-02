@@ -30,13 +30,17 @@ export function prepararPrision(svg) {
     return uso;
   }
 
-  const fondo = paisaje.cloneNode(false);
-  fondo.removeAttribute('transform');
-  fondo.setAttribute('x', '0');
-  fondo.setAttribute('y', '0');
-  fondo.setAttribute('width', '1920');
-  fondo.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-  paisaje.before(fondo);
+  const bases = [svg.querySelector('[data-fondo-lienzo]'), paisaje.previousElementSibling];
+  const fondo = document.createElement('div');
+  fondo.className = 'recorrido-paisaje-prision';
+  fondo.style.setProperty('--inicio-paisaje', INICIO);
+  fondo.style.setProperty('--recorrido-paisaje', FIN - INICIO);
+  fondo.hidden = true;
+  const foto = document.createElement('img');
+  foto.src = paisaje.getAttribute('href');
+  foto.alt = '';
+  fondo.append(foto);
+  svg.before(fondo);
 
   const ventana = crear('rect');
   ventana.setAttribute('width', '1920');
@@ -83,7 +87,7 @@ export function prepararPrision(svg) {
 
   const { x, width } = giro.getBBox();
   const reclusos = [...svg.querySelectorAll('[data-recluso]')];
-  return { fondo, marco, ventana, modelo, exterior, etiquetas, habitacion, interior,
+  return { fondo, bases, marco, ventana, modelo, exterior, etiquetas, habitacion, interior,
     centroX, centroY, ejeGiro: x + width / 2, fuentes, reclusos };
 }
 
@@ -91,7 +95,8 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
   if (prision.reducido !== reducido) {
     prision.reducido = reducido;
     for (const fuente of prision.fuentes) fuente.style.opacity = reducido ? 1 : 0;
-    prision.fondo.style.display = reducido ? 'none' : '';
+    prision.fondo.hidden = reducido;
+    for (const base of prision.bases) base.style.visibility = reducido ? '' : 'hidden';
     prision.marco.style.display = reducido ? 'none' : '';
   }
 
@@ -102,9 +107,8 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
     if (prision.avance !== avance || prision.alto !== altoEscena) {
       prision.avance = avance;
       prision.alto = altoEscena;
-      prision.fondo.setAttribute('height', String(altoEscena));
       prision.ventana.setAttribute('height', String(altoEscena));
-      for (const nodo of [prision.fondo, prision.marco]) nodo.setAttribute('transform', `translate(0 ${y})`);
+      prision.marco.setAttribute('transform', `translate(0 ${y})`);
 
       const vuelta = tramo(avance, 4940, 5630);
       const angulo = vuelta * 2 * Math.PI;
