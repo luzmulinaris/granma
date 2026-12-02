@@ -79,12 +79,12 @@ function actualizarLienzo() {
 
   const panel = paneles[activo];
   if (panelSaliente !== panel) {
-    panelSaliente?.style.removeProperty('--opacidad-linea');
+    panelSaliente?.style.removeProperty('--recorte-linea');
     panelSaliente = panel;
   }
-  const salidaLinea = Math.min(1, avance * 2);
-  const opacidadLinea = reducido ? 1 : 1 - salidaLinea * salidaLinea * (3 - 2 * salidaLinea);
-  panel.style.setProperty('--opacidad-linea', opacidadLinea);
+  const salidaLinea = Math.min(1, avance * 5);
+  const recorteLinea = reducido ? Number(avance > 0) : 1 - (1 - salidaLinea) ** 3;
+  panel.style.setProperty('--recorte-linea', `${recorteLinea * 100}%`);
 
   const imagen = !reducido && progreso > 0 ? imagenesApertura[siguiente] : null;
   if (imagenEntrante !== imagen) {

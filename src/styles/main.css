@@ -1073,6 +1073,7 @@ html:has(.visor-reconstruccion[open]) {
 }
 .collage-confrontacion,
 .fotos-confrontacion { inset: 0; }
+.fotos-confrontacion { overflow: hidden; }
 .fotos-confrontacion img { height: auto; }
 
 .portada-compartida-v03,
@@ -1242,7 +1243,7 @@ html:has(.visor-reconstruccion[open]) {
   background: var(--rojo);
   pointer-events: none;
 }
-.v03-hito--linea { opacity: var(--opacidad-linea, 1); }
+.v03-hito--linea { clip-path: inset(0 0 var(--recorte-linea, 0%) 0); }
 .v03-hito--punto { border-radius: 50%; }
 
 

@@ -94,7 +94,7 @@ function cuadro(tipo, pagina, contenido = '', escena, fragmentos) {
   const fondo = tipo === 'secuencias'
     ? ` style="--fondo-secuencia:url('${new URL(imagen, document.baseURI).href}')"` : '';
   return `<div class="cuadro-v03" data-g="pagina-${escena?.id ?? pagina}"${fondo}>
-    ${tipo === 'relato' && [20, 21].includes(pagina) ? `<div class="paisaje-catedral-v03" style="--paisaje-catedral:url('${url('img/v03/paisaje-catedral.webp')}')"></div>` : ''}
+    ${tipo === 'relato' && [20, 21, 22].includes(pagina) ? `<div class="paisaje-catedral-v03" style="--paisaje-catedral:url('${url('img/v03/paisaje-catedral.webp')}')"></div>` : ''}
     ${tipo === 'relato' && pagina === 21 ? `<svg class="abs capa" data-g="zoom-recinto"
       width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
       <image href="${url('img/v03/relato-20.webp')}" width="1920" height="1080"/>
@@ -127,11 +127,21 @@ function imagenesConfrontacion() {
       alt="" width="1920" height="1080" decoding="async">
     <img data-g="collage-continuacion" src="${url('img/v03/confrontacion-continuacion.svg')}"
       alt="" width="1920" height="1080" decoding="async">
-  </div>
-  <div class="fotos-confrontacion" data-g="fotos-confrontacion">
-    ${fotosConfrontacion.map(([x, y, ancho, alt], i) => `<img src="${url(`img/v03/confrontacion-foto-${i + 1}.webp`)}"
-      alt="${escapar(alt)}" style="left:${x}px;top:${y}px;width:${ancho}px" decoding="async">`).join('')}
   </div>`;
+}
+
+function fotosDelTramo(pagina) {
+  const altoTramo = 1080;
+  const inicio = (pagina - 6) * altoTramo;
+  const fotos = fotosConfrontacion.map(([x, y, ancho, alt], i) => {
+    // Cada tramo muestra la porción de la misma foto que intersecta el lienzo.
+    const alto = [261.46, 340.69, 315.12, 325.81, 295.04, 266][i];
+    if (y >= inicio + altoTramo || y + alto <= inicio) return '';
+    return `<img src="${url(`img/v03/confrontacion-foto-${i + 1}.webp`)}"
+      alt="${y < inicio ? '' : escapar(alt)}"
+      style="left:${x}px;top:${y - inicio}px;width:${ancho}px" decoding="async">`;
+  }).join('');
+  return fotos ? `<div class="fotos-confrontacion">${fotos}</div>` : '';
 }
 
 function botonCrimen(pagina) {
@@ -303,7 +313,7 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
     html() {
       const apertura = tieneApertura ? '<div class="cuadro-v03" data-g="pagina-apertura"></div>' : '';
       const cuadros = apertura + paginas.map(pagina => pagina === ubicacionExacta ? cuadroUbicacionExacta() : cuadro('relato', pagina,
-        botonCrimen(pagina) + capasRelato(pagina) + (pagina === 35 ? controlAudio() : ''), undefined,
+        fotosDelTramo(pagina) + botonCrimen(pagina) + capasRelato(pagina) + (pagina === 35 ? controlAudio() : ''), undefined,
         firmasCompartidas.size ? datos.textos[pagina].filter(fragmento => !firmasCompartidas.has(JSON.stringify(fragmento))) : undefined)).join('')
         + (titulosCompartidos.length ? textosV03(primera, titulosCompartidos, true) : '')
         + (bajadaApertura.length ? `<div class="abs capa" data-g="bajada-apertura">${textosV03(primera, bajadaApertura, true)}</div>` : '')
@@ -349,11 +359,6 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
         }, 1.10);
       }
       if (id === 'confrontacion') {
-        const ultimoHito = inicioDe(7);
-        k.tl.to(k.$('fotos-confrontacion'), { y: -7560, duration: ultimoHito, ease: 'none' }, 0);
-        k.tl.to(k.$('fotos-confrontacion'), {
-          y: -7930, duration: pasos - ultimoHito, ease: 'none',
-        }, ultimoHito);
         k.entra('collage-continuacion', inicioDe(4), {}, { dur: fundido, ease: 'sine.inOut' });
         k.sale('collage-inicio', inicioDe(4), {}, { dur: fundido, ease: 'sine.inOut' });
       }
@@ -367,6 +372,13 @@ export const NUCLEOS_V03 = capitulos.map(([id, nombre, primera, ultima]) => {
       paginas.forEach((pagina, i) => {
         const inicio = inicioDe(i);
         k.crece(`hito-linea-${pagina}`, inicio + 0.04, 'top', { dur: 0.46 });
+        const siguiente = paginas[i + 1];
+        const tieneHitoSiguiente = siguiente === ubicacionExacta || datos.timeline?.[siguiente]?.length;
+        if (siguiente !== undefined && !tieneHitoSiguiente && k.$(`hito-linea-${pagina}`).length) {
+          k.tl.to(k.$(`hito-linea-${pagina}`), {
+            scaleY: 0, duration: 0.18, ease: 'power2.out',
+          }, inicioDe(i + 1));
+        }
         k.entra(`hito-punto-${pagina}`, inicio + 0.24, { scale: 0 }, { dur: 0.22 });
         const titulos = k.$('titulo-v03').filter(el => el.closest('.cuadro-v03')?.dataset.g === `pagina-${pagina}`);
         const firma = titulos.map(el => el.textContent.trim()).join(' ');
