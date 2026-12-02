@@ -9,12 +9,13 @@ export function prepararGraficosCierre(svg) {
     return {
       barra, orden,
       ancho: Number(barra.getAttribute('width')),
+      y: Number(barra.getAttribute('y')),
       valor: svg.querySelector(`[data-valor-operativo="${orden}"]`),
     };
   });
 
   return {
-    barras, linea,
+    barras, linea, inicio: Math.min(...barras.map(({ y }) => y)),
     inicioLinea: Number(linea.getAttribute('x1')),
     finLinea: Number(linea.getAttribute('x2')),
     total: [...svg.querySelectorAll('[data-total-operativo]')],
@@ -22,26 +23,43 @@ export function prepararGraficosCierre(svg) {
 }
 
 export function animarGraficosCierre(graficos, posicion, altoVentana, reducido) {
-  const y = reducido ? 14830 : Math.min(14830, posicion + altoVentana * 0.9);
-  const borde = reducido ? 14830 : Math.min(14830, posicion + altoVentana);
-  if (y === graficos.anterior && borde === graficos.borde) return;
-  graficos.anterior = y;
-  graficos.borde = borde;
+  // Espera a que la primera barra esté dentro de la ventana y deja que
+  // la secuencia termine aunque el lector llegue rápido al pie de página.
+  const visible = posicion + altoVentana * 0.6 >= graficos.inicio;
+  if (visible === graficos.visible && reducido === graficos.reducido) return;
+  graficos.visible = visible;
+  graficos.reducido = reducido;
+  cancelAnimationFrame(graficos.cuadro);
 
-  const total = tramo(y, 14205, 14365);
+  if (reducido || !visible) {
+    dibujar(graficos, reducido ? 1500 : 0);
+    return;
+  }
+
+  const inicio = performance.now();
+  function avanzar(ahora) {
+    const tiempo = Math.min(1500, Math.max(0, ahora - inicio));
+    dibujar(graficos, tiempo);
+    if (tiempo < 1500) graficos.cuadro = requestAnimationFrame(avanzar);
+  }
+  graficos.cuadro = requestAnimationFrame(avanzar);
+}
+
+function dibujar(graficos, tiempo) {
+  const total = tramo(tiempo, 0, 420);
   for (const pieza of graficos.total) {
     pieza.style.opacity = total;
     pieza.style.translate = `0 ${(1 - total) * 22}px`;
   }
 
   for (const { barra, orden, ancho, valor } of graficos.barras) {
-    const inicio = 14210 + orden * 128;
-    const avance = tramo(y, inicio, inicio + 185);
+    const inicio = 120 + orden * 240;
+    const avance = tramo(tiempo, inicio, inicio + 500);
     barra.setAttribute('width', String(ancho * avance * (2 - avance)));
     valor.style.opacity = tramo(avance, 0.34, 0.92);
   }
 
-  const cierre = tramo(borde, 14655, 14805);
+  const cierre = tramo(tiempo, 1120, 1500);
   const { linea, inicioLinea, finLinea } = graficos;
   linea.style.visibility = cierre > 0 ? '' : 'hidden';
   linea.setAttribute('x2', String(inicioLinea + cierre * (finLinea - inicioLinea)));
