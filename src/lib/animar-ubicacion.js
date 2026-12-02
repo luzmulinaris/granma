@@ -43,21 +43,25 @@ export function prepararUbicacion(svg) {
   return { plano, resaltados, marcas, punto };
 }
 
-export function animarUbicacion(ubicacion, entrada, reducido) {
-  const y = Math.max(7100, Math.min(10470, entrada));
-  if (ubicacion.anterior === y && ubicacion.reducido === reducido) return;
+export function animarUbicacion(ubicacion, posicion, altoVentana, reducido) {
+  const entrada = posicion + altoVentana * 0.78;
+  const y = Math.max(7100, Math.min(10600, entrada));
+  if (ubicacion.anterior === y && ubicacion.reducido === reducido && ubicacion.alto === altoVentana) return;
+  ubicacion.alto = altoVentana;
   ubicacion.anterior = y;
   ubicacion.reducido = reducido;
   const { plano, resaltados, marcas, punto } = ubicacion;
   const progreso = (inicio, fin) => reducido ? Number(y >= inicio) : tramo(y, inicio, fin);
   const llegada = progreso(10295, 10415);
-  const desplazamiento = Math.max(0, y - 7730);
-  const escala = 1 - 0.35 * progreso(9070, 9460) + 0.28 * llegada;
-  const transicion = progreso(9210, 9530) * (1 - progreso(9960, 10295));
-  const opacidad = progreso(7275, 7530) * (1 - 0.72 * transicion);
+  // Compensa el scroll solo durante este tramo para fijar el plano en pantalla.
+  const margen = altoVentana * 0.2;
+  const fin = 10600 - altoVentana * 0.78;
+  const desplazamiento = Math.max(0, Math.min(posicion, fin) + margen - 7145);
+  const escala = Math.min(0.48, altoVentana * 0.56 / 510);
+  const opacidad = progreso(7275, 7530);
   plano.style.opacity = opacidad;
   plano.style.visibility = opacidad > 0 ? '' : 'hidden';
-  plano.setAttribute('transform', `translate(100 ${7145 + desplazamiento}) scale(${escala}) translate(-100 -7145)`);
+  plano.setAttribute('transform', `translate(540 ${7145 + desplazamiento}) scale(${escala}) translate(-100 -7145)`);
 
   resaltados.style.opacity = progreso(8430, 8590) * (1 - llegada);
   marcas.forEach((marca, indice) => {

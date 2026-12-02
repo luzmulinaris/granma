@@ -62,6 +62,18 @@ export function prepararLineas(svg, parte) {
     recorte.append(linea.ventana);
     svg.querySelector('defs').append(recorte);
     linea.trazos = [...svg.querySelectorAll(`[data-trazo="${clave}"]`)];
+    if (linea.sigueScroll) {
+      // La línea continúa debajo de la bajada de «La última señal».
+      const tramo = linea.trazos.find((nodo) => nodo.localName === 'line'
+        && Number(nodo.getAttribute('y1')) > 9845 && Number(nodo.getAttribute('y2')) < 9450);
+      if (tramo) {
+        const salida = tramo.cloneNode(false);
+        tramo.setAttribute('y1', '9450');
+        salida.setAttribute('y2', '9845');
+        tramo.after(salida);
+        linea.trazos.push(salida);
+      }
+    }
     // Extendemos el trazo hacia la portada en la misma columna de los hitos.
     const segmento = linea.trazos.find((trazo) => trazo.localName === 'line');
     if (segmento && linea.inicio < primerHito) {

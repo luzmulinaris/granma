@@ -105,7 +105,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -163,7 +163,8 @@ async function cargarMesa(mesa, numero) {
     camino.style.visibility = 'hidden';
   }
   const icono = svg.querySelector('[data-reproducir]');
-  const botonAudio = icono ? colocarAudio(mesa.parte, icono) : null;
+  mesa.audio = icono ? colocarAudio(mesa.parte, icono) : null;
+  const botonAudio = mesa.audio?.boton;
   const portadaAudio = icono?.closest('[data-fija]');
   mesa.portadas = [...svg.querySelectorAll('[data-fija]')].map((grupo) => {
     const [inicio, fin] = grupo.dataset.fija.split(' ').map(Number);
@@ -177,7 +178,7 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const altoVentana = window.innerHeight / escala;
     const entrada = posicion + altoVentana * 0.78;
@@ -193,7 +194,11 @@ function actualizarLienzo() {
     if (ruta) actualizarRuta(ruta, posicion, altoVentana);
     if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
-    if (ubicacion) animarUbicacion(ubicacion, entrada, movimientoReducido.matches);
+    if (ubicacion) animarUbicacion(ubicacion, posicion, altoVentana, movimientoReducido.matches);
+    if (audio) {
+      const centro = posicion + altoVentana * 0.5;
+      audio.actualizar(centro >= 9470 && centro < 10410);
+    }
     if (graficosCierre) animarGraficosCierre(graficosCierre, posicion, altoVentana, movimientoReducido.matches);
     if (despiece) animarDespiece(despiece, entrada, movimientoReducido.matches, altoVentana);
     for (const version of versiones) {
@@ -300,22 +305,41 @@ function colocarAudio(parte, icono) {
   boton.append(aviso);
   parte.append(audio, boton);
 
-  boton.addEventListener('click', () => {
+  let activo = false;
+
+  function reproducir(automatico) {
     aviso.textContent = '';
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
     audio.play().catch((error) => {
-      if (error.name !== 'AbortError') aviso.textContent = 'El audio no se pudo reproducir. Volvé a intentar.';
+      if (error.name === 'AbortError' || (automatico && !activo)) return;
+      aviso.textContent = error.name === 'NotAllowedError'
+        ? 'Tocá el parlante para escuchar el audio.'
+        : 'El audio no se pudo reproducir. Volvé a intentar.';
     });
+  }
+
+  boton.addEventListener('click', () => {
+    if (audio.paused) reproducir(false);
+    else audio.pause();
   });
   for (const evento of ['playing', 'pause', 'ended']) {
     audio.addEventListener(evento, () => {
       boton.setAttribute('aria-pressed', String(!audio.paused));
     });
   }
-  return boton;
+  return {
+    boton,
+    actualizar(dentro) {
+      if (dentro === activo && (dentro || audio.paused)) return;
+      activo = dentro;
+      if (activo) {
+        reproducir(true);
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        aviso.textContent = '';
+      }
+    },
+  };
 }
 
 function colocarReconstrucciones(svg, parte) {
