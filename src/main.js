@@ -95,6 +95,7 @@ async function cargarMesa(mesa, numero) {
     imagen.setAttribute('href', new URL(imagen.dataset.imagen, baseLienzo).href);
   });
   mesa.parte.prepend(svg);
+  colocarReconstrucciones(svg, mesa.parte);
   mesa.portadas = [...svg.querySelectorAll('[data-fija]')].map((grupo) => {
     const [inicio, fin] = grupo.dataset.fija.split(' ').map(Number);
     return { grupo, inicio, fin, anterior: 0 };
@@ -185,22 +186,26 @@ historia.addEventListener('keydown', (evento) => {
   alternarAudio();
 });
 
-const crimenes = [
-  ['lara', 7698],
-  ['cano', 8225],
-  ['galan', 8855],
-  ['espectador', 9450],
-  ['avianca', 9984],
-  ['das', 10578],
-];
-for (const [nombre, y] of crimenes) {
-  const control = document.createElement('button');
-  control.type = 'button';
-  control.className = 'reconstruccion-lienzo';
-  control.dataset.reconstruccion = nombre;
-  control.setAttribute('aria-haspopup', 'dialog');
-  control.textContent = 'Ver reconstrucción';
-  partes[0].parte.append(ubicar(control, 1100, y));
+function colocarReconstrucciones(svg, parte) {
+  const eventos = [...svg.querySelectorAll('[data-evento]')];
+  eventos.sort((a, b) => a.getBBox().y - b.getBBox().y);
+  for (const texto of eventos) {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'reconstruccion-lienzo';
+    control.dataset.reconstruccion = texto.dataset.evento;
+    control.setAttribute('aria-haspopup', 'dialog');
+    control.textContent = `Ver cómo ocurrió el ${texto.dataset.tipo}`;
+
+    function ubicarDebajoDelTexto() {
+      const { y, height } = texto.getBBox();
+      ubicar(control, 1100, y + height + 14);
+    }
+
+    ubicarDebajoDelTexto();
+    parte.append(control);
+    document.fonts.ready.then(ubicarDebajoDelTexto);
+  }
 }
 
 async function iniciarVisor(evento) {

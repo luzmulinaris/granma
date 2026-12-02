@@ -39,6 +39,15 @@ PORTADAS = {
     ],
 }
 
+RECONSTRUCCIONES = {
+    51: ("lara", "asesinato"),
+    71: ("cano", "asesinato"),
+    65: ("galan", "asesinato"),
+    59: ("espectador", "atentado"),
+    57: ("avianca", "atentado"),
+    77: ("das", "atentado"),
+}
+
 FUENTES = {
     "Amplitude-Bold, Amplitude": "var(--f-titulo); font-weight: 700",
     "Amplitude-Medium, Amplitude": "var(--f-titulo); font-weight: 500",
@@ -88,6 +97,11 @@ def exportar_mesa(origen, destino, numero, imagenes):
             raiz[2].remove(objeto)
             envoltorio.append(objeto)
             raiz[2].insert(posicion, envoltorio)
+
+    if numero == 1:
+        for indice, (nombre, tipo) in RECONSTRUCCIONES.items():
+            objetos[indice].set("data-evento", nombre)
+            objetos[indice].set("data-tipo", tipo)
 
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
