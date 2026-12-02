@@ -1,0 +1,137 @@
+"""Importa las tres mesas del diseño de Illustrator al lienzo web."""
+import argparse
+import base64
+import hashlib
+from io import BytesIO
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+from PIL import Image
+
+
+SVG = "http://www.w3.org/2000/svg"
+XLINK = "{http://www.w3.org/1999/xlink}href"
+ET.register_namespace("", SVG)
+
+# Índices de capa y objetos del SVG. Los duplicados ilustran el estado
+# de una misma portada en páginas sucesivas de la maqueta.
+PORTADAS = {
+    1: [
+        (2160, 4570, [4, 95, 96, 97, 98], [3, 30, 31, 32, 33, 86, 87, 88, 89]),
+        (4570, 11050, [103, 104, 105, 106], [
+            46, 47, 48, 49, 52, 53, 54, 55, 60, 61, 62, 63, 64, 66, 67,
+            68, 69, 70, 99, 100, 101, 102, 107, 108, 109, 110, 112, 113,
+            114, 115, 73,
+        ]),
+    ],
+    2: [
+        (0, 3240, [24, 30, 31, 32, 33], [13, 14, 15, 16, 17, 18, 19, 21, 22, 23, 34, 35, 37, 38, 39]),
+        (3240, 4605, [12, 46, 47, 48, 49], []),
+        (10366, 12831.69, [94, 95, 96, 97], [79, 80, 81, 82, 83, 85, 86, 87, 88]),
+    ],
+    3: [
+        (0, 1806, [14, 15, 16, 17, 18], []),
+        (1806, 3655, [25, 26, 27], []),
+        (3655, 5200, [34, 35, 36, 37, 38], []),
+        (9350, 11027, [67, 68, 75, 76], []),
+        (12113, 14226, [5, 6, 78, 79, 80, 81], [82, 83, 84, 85, 86, 87]),
+    ],
+}
+
+FUENTES = {
+    "Amplitude-Bold, Amplitude": "var(--f-titulo); font-weight: 700",
+    "Amplitude-Medium, Amplitude": "var(--f-titulo); font-weight: 500",
+    "Amplitude-Regular, Amplitude": "var(--f-titulo); font-weight: 400",
+    "Karmina-Bold, Karmina": "var(--f-serif); font-weight: 700",
+    "Karmina-Regular, Karmina": "var(--f-serif); font-weight: 400",
+    "KarminaSans, 'Karmina Sans'": "var(--f-sans); font-weight: 400",
+    "KarminaSans-SemiBold, 'Karmina Sans'": "var(--f-sans); font-weight: 600",
+    "KarminaSans-Italic, 'Karmina Sans'": "var(--f-sans); font-style: italic",
+}
+
+
+def exportar_imagen(referencia, destino, imagenes):
+    tipo, datos = referencia.split(",", 1)
+    contenido = base64.b64decode(datos)
+    clave = hashlib.sha256(contenido).hexdigest()[:16]
+    if clave in imagenes:
+        return imagenes[clave]
+
+    extension = tipo.removeprefix("data:image/").removesuffix(";base64")
+    if extension == "png":
+        with Image.open(BytesIO(contenido)) as imagen:
+            salida = BytesIO()
+            imagen.convert("RGBA").save(salida, format="WEBP", lossless=True, exact=True, method=4)
+        if salida.tell() < len(contenido):
+            extension, contenido = "webp", salida.getvalue()
+
+    nombre = f"{clave}.{extension}"
+    (destino / nombre).write_bytes(contenido)
+    imagenes[clave] = nombre
+    return nombre
+
+
+def exportar_mesa(origen, destino, numero, imagenes):
+    raiz = ET.parse(origen).getroot()
+    prefijo = f"mesa-{numero}-"
+    ids = {n.attrib["id"]: prefijo + n.attrib["id"] for n in raiz.iter() if "id" in n.attrib}
+    objetos = list(raiz[2])
+
+    for inicio, fin, fijos, duplicados in PORTADAS[numero]:
+        for indice in duplicados:
+            raiz[2].remove(objetos[indice])
+        for indice in fijos:
+            objeto = objetos[indice]
+            envoltorio = ET.Element(f"{{{SVG}}}g", {"data-fija": f"{inicio} {fin}"})
+            posicion = list(raiz[2]).index(objeto)
+            raiz[2].remove(objeto)
+            envoltorio.append(objeto)
+            raiz[2].insert(posicion, envoltorio)
+
+    # El segundo encabezado de ubicación repite el primero.
+    if numero == 3:
+        objetos[76].attrib.update({
+            "data-reproducir": "", "role": "button", "tabindex": "0",
+            "aria-label": "Escuchar la grabación de la última llamada", "aria-pressed": "false",
+        })
+        for indice in range(50, 55):
+            raiz[2].remove(objetos[indice])
+
+    for nodo in raiz.iter():
+        if "id" in nodo.attrib:
+            nodo.set("id", ids[nodo.get("id")])
+        referencia = nodo.attrib.pop(XLINK, "")
+        if referencia.startswith("data:image/"):
+            nodo.set("data-imagen", exportar_imagen(referencia, destino, imagenes))
+        elif referencia.startswith("#"):
+            nodo.set("href", f"#{ids[referencia[1:]]}")
+        for atributo, valor in nodo.attrib.items():
+            if "url(#" in valor:
+                nodo.set(atributo, re.sub(r"url\(#([^\)]+)\)", lambda m: f"url(#{ids[m[1]]})", valor))
+        if nodo.tag == f"{{{SVG}}}style":
+            css = re.sub(r"\.cls-(\d+)", rf".{prefijo}cls-\1", nodo.text)
+            css = re.sub(r"url\(#([^\)]+)\)", lambda m: f"url(#{ids[m[1]]})", css)
+            for original, fuente in FUENTES.items():
+                css = css.replace(original, fuente)
+            nodo.text = css
+        if "class" in nodo.attrib:
+            nodo.set("class", " ".join(prefijo + clase for clase in nodo.get("class").split()))
+
+    raiz.set("class", "mesa-diseno")
+    ET.ElementTree(raiz).write(destino / f"mesa-{numero}.svg", encoding="unicode")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("referencias", type=Path, help="Carpeta con 1.svg, 2.svg y 3.svg")
+    args = parser.parse_args()
+    destino = Path(__file__).resolve().parents[1] / "public" / "lienzo"
+    destino.mkdir(parents=True, exist_ok=True)
+    imagenes = {}
+    for numero in range(1, 4):
+        exportar_mesa(args.referencias / f"{numero}.svg", destino, numero, imagenes)
+
+
+if __name__ == "__main__":
+    main()

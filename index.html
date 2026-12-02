@@ -18,17 +18,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/cvo6lyf.css" />
   </head>
   <body>
-    <header class="cabecera">
-      <div class="cabecera__rojo"></div>
-      <div class="cabecera__in">
-        <button class="menu-btn" type="button" aria-label="Abrir índice" aria-expanded="false" aria-controls="indice">
-          <i></i><i></i><i></i>
-        </button>
-        <img class="logo" src="/svg/logo.svg" alt="Granma" width="292" height="75" />
-      </div>
-    </header>
+    <button class="boton-indice-lienzo" id="boton-indice" type="button"
+      aria-label="Abrir índice" aria-expanded="false" aria-controls="indice"></button>
 
-    <nav class="indice" id="indice" aria-label="Índice de núcleos" data-lenis-prevent hidden>
+    <nav class="indice" id="indice" aria-label="Índice de núcleos" inert>
       <ol class="indice__lista"></ol>
     </nav>
 

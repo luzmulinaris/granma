@@ -1,0 +1,123 @@
+html {
+  background: #464647;
+}
+
+#historia {
+  container-type: inline-size;
+  position: relative;
+  background: #464647;
+}
+
+#historia::before,
+#historia::after {
+  content: none;
+}
+
+.tramo-lienzo,
+.boton-indice-lienzo {
+  --unidad-lienzo: calc(100cqw / 1920);
+}
+
+.tramo-lienzo {
+  height: calc(var(--alto-mesa) * var(--unidad-lienzo));
+  position: relative;
+  background: #5b5b5f;
+}
+
+.tramo-lienzo:first-of-type {
+  background: #464647;
+}
+
+.mesa-diseno {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ancla-lienzo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.boton-indice-lienzo {
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: calc(72 * var(--unidad-lienzo));
+  width: max(44px, calc(130 * var(--unidad-lienzo)));
+  height: max(44px, calc(173 * var(--unidad-lienzo)));
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.boton-indice-lienzo[aria-expanded='true'] {
+  position: fixed;
+  background: #aa160d;
+  color: white;
+}
+
+.boton-indice-lienzo[aria-expanded='true']::after {
+  content: '×';
+  font: 2rem / 1 var(--f-sans);
+}
+
+.boton-indice-lienzo:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+.indice {
+  inset: 0;
+}
+
+.indice__lista {
+  padding-top: max(56px, 9vw);
+}
+
+.reconstruccion-lienzo,
+.error-lienzo {
+  position: absolute;
+}
+
+[data-reproducir] {
+  cursor: pointer;
+  pointer-events: bounding-box;
+}
+
+[data-reproducir]:focus-visible {
+  outline: 3px solid currentColor;
+}
+
+.reconstruccion-lienzo {
+  padding: 0.12em 0.5em;
+  border: 1px solid currentColor;
+  background: #d8d9dd;
+  color: #211915;
+  font: 500 clamp(11px, 1.04vw, 22px) / 1.25 var(--f-sans);
+  cursor: pointer;
+}
+
+.reconstruccion-lienzo:hover,
+.reconstruccion-lienzo:focus-visible {
+  color: white;
+  background: #aa160d;
+}
+
+.error-lienzo {
+  padding: 1rem;
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indice,
+  .indice.abierto {
+    transition: none;
+  }
+}
