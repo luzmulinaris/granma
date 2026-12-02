@@ -5,6 +5,7 @@ import { animarDespiece, prepararDespiece } from './lib/animar-despiece.js';
 import './styles/main.css';
 import './styles/lienzo.css';
 import { animarUbicacion, FIN_AUDIO_SENAL, INICIO_AUDIO_SENAL, prepararUbicacion } from './lib/animar-ubicacion.js';
+import { prepararReconstrucciones } from './lib/visor-reconstruccion.js';
 import { animarTequendama, prepararTequendama } from './lib/animar-tequendama.js';
 import { animarPrision, prepararPrision } from './lib/animar-prision.js';
 import { animarLineas, contenidoDelHito, limitesDelTexto, prepararLineas } from './lib/lineas-lienzo.js';
@@ -379,20 +380,13 @@ function colocarReconstrucciones(svg, parte) {
   }
 }
 
-async function iniciarVisor(evento) {
+let abrirReconstruccion;
+historia.addEventListener('click', (evento) => {
   const control = evento.target.closest('[data-reconstruccion]');
   if (!control) return;
-  historia.removeEventListener('click', iniciarVisor);
-  try {
-    const { prepararReconstrucciones } = await import('./lib/visor-reconstruccion.js');
-    prepararReconstrucciones(historia, movimientoReducido.matches);
-    control.click();
-  } catch (error) {
-    historia.addEventListener('click', iniciarVisor);
-    console.error(error);
-  }
-}
-historia.addEventListener('click', iniciarVisor);
+  abrirReconstruccion ??= prepararReconstrucciones(movimientoReducido);
+  abrirReconstruccion(control.dataset.reconstruccion);
+});
 
 document.documentElement.classList.add('listo');
 if (location.hash) {

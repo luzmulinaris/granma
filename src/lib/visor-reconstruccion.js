@@ -6,7 +6,7 @@ import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(DrawSVGPlugin, SplitText);
 
-export function prepararReconstrucciones(historia, reducido) {
+export function prepararReconstrucciones(preferenciaMovimiento) {
   const visor = document.createElement('dialog');
   visor.className = 'visor-reconstruccion';
   visor.setAttribute('aria-label', 'Reconstrucción ilustrada');
@@ -42,7 +42,7 @@ export function prepararReconstrucciones(historia, reducido) {
 
   function cerrarReconstruccion() {
     if (!visor.open || fundidoVisor) return;
-    if (reducido) {
+    if (preferenciaMovimiento.matches) {
       visor.close();
       return;
     }
@@ -67,10 +67,8 @@ export function prepararReconstrucciones(historia, reducido) {
 
   scrollVisor.addEventListener('scroll', actualizarReconstruccion, { passive: true });
 
-  historia.addEventListener('click', (e) => {
-    const boton = e.target.closest('[data-reconstruccion]');
-    if (!boton || visor.open) return;
-    const nombre = boton.dataset.reconstruccion;
+  function abrirReconstruccion(nombre) {
+    if (visor.open) return;
     escenaVisor.innerHTML = htmlSecuenciaV03(nombre);
     animacionVisor = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
     animaSecuenciaV03(crearKit(animacionVisor, escenaVisor), nombre);
@@ -78,7 +76,7 @@ export function prepararReconstrucciones(historia, reducido) {
     encuadrarReconstruccion();
     scrollVisor.scrollTop = 0;
     actualizarReconstruccion();
-  });
+  }
   visor.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
     cerrarReconstruccion();
@@ -92,4 +90,5 @@ export function prepararReconstrucciones(historia, reducido) {
     animacionVisor = null;
     escenaVisor.replaceChildren();
   });
+  return abrirReconstruccion;
 }
