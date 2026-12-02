@@ -54,6 +54,7 @@ html {
   z-index: 100;
   inset: 0 0 auto;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   height: var(--alto-cabecera-lienzo);
   background: #ba1b08;
@@ -68,7 +69,7 @@ html {
 
 .logo-lienzo {
   width: clamp(153px, 26vw, 600px);
-  max-height: 95%;
+  height: calc(var(--alto-cabecera-lienzo) * 0.84);
   object-fit: contain;
 }
 
