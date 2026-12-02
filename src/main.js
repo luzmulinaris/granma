@@ -157,7 +157,7 @@ async function cargarMesa(mesa, numero) {
   if (camino) {
     const { y, height } = camino.getBBox();
     const longitud = camino.getTotalLength();
-    mesa.ruta = { camino, inicio: y, alto: height, longitud, avance: 0 };
+    mesa.ruta = { camino, inicio: y, alto: height, longitud };
     camino.style.strokeDasharray = longitud;
     camino.style.strokeDashoffset = longitud;
     camino.style.visibility = 'hidden';
@@ -179,21 +179,23 @@ function actualizarLienzo() {
   actualizarCabecera();
   for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
-    const entrada = posicion + window.innerHeight * 0.78 / escala;
+    const altoVentana = window.innerHeight / escala;
+    const entrada = posicion + altoVentana * 0.78;
     if (retrato) moverRetrato(retrato, posicion);
     if (consecuencias) animarConsecuencias(consecuencias, entrada, movimientoReducido.matches);
     for (const titulo of titulos) {
-      if (titulo.visible || (!movimientoReducido.matches && entrada < titulo.inicio - 40)) continue;
-      titulo.visible = true;
-      for (const nodo of titulo.elementos) nodo.classList.add('titulo-entrada-visible');
+      const visible = movimientoReducido.matches || entrada >= titulo.inicio - 40;
+      if (titulo.visible === visible) continue;
+      titulo.visible = visible;
+      for (const nodo of titulo.elementos) nodo.classList.toggle('titulo-entrada-visible', visible);
     }
     animarLineas(lineas, entrada, movimientoReducido.matches);
-    if (ruta) actualizarRuta(ruta, entrada);
+    if (ruta) actualizarRuta(ruta, posicion, altoVentana);
     if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
     if (ubicacion) animarUbicacion(ubicacion, entrada, movimientoReducido.matches);
-    if (graficosCierre) animarGraficosCierre(graficosCierre, posicion, window.innerHeight / escala, movimientoReducido.matches);
-    if (despiece) animarDespiece(despiece, entrada, movimientoReducido.matches, window.innerHeight / escala);
+    if (graficosCierre) animarGraficosCierre(graficosCierre, posicion, altoVentana, movimientoReducido.matches);
+    if (despiece) animarDespiece(despiece, entrada, movimientoReducido.matches, altoVentana);
     for (const version of versiones) {
       const avance = movimientoReducido.matches ? 1
         : Math.max(0, Math.min(1, (entrada - version.inicio) / 105));
@@ -229,9 +231,12 @@ function moverRetrato(retrato, posicion) {
   introduccion.setAttribute('transform', `translate(${x} ${y}) scale(${fin.a})`);
 }
 
-function actualizarRuta(ruta, entrada) {
-  ruta.avance = Math.min(1, Math.max(ruta.avance, (entrada - ruta.inicio) / ruta.alto));
-  const visible = movimientoReducido.matches ? 1 : ruta.avance;
+function actualizarRuta(ruta, posicion, altoVentana) {
+  // El recorrido arranca cuando Envigado ya está dentro de la ventana.
+  const inicio = ruta.inicio - altoVentana * 0.38;
+  const recorrido = Math.max(ruta.alto, altoVentana * 0.42);
+  const visible = movimientoReducido.matches ? 1
+    : Math.min(1, Math.max(0, (posicion - inicio) / recorrido));
   if (ruta.anterior === visible) return;
   ruta.anterior = visible;
   ruta.camino.style.visibility = visible > 0 ? '' : 'hidden';

@@ -37,7 +37,7 @@ export function prepararLineas(svg, parte) {
 
   for (const nodo of svg.querySelectorAll('[data-hito]')) {
     const [clave, posicion] = nodo.dataset.hito.split(' ');
-    if (!lineas.has(clave)) lineas.set(clave, { hitos: [], alcance: -Infinity });
+    if (!lineas.has(clave)) lineas.set(clave, { hitos: [] });
     if (nodo.hasAttribute('data-linea-ubicacion')) lineas.get(clave).sigueScroll = true;
     const boton = nodo.dataset.evento
       ? parte.querySelector(`[data-reconstruccion="${nodo.dataset.evento}"]`)
@@ -86,10 +86,8 @@ export function prepararLineas(svg, parte) {
 export function animarLineas(lineas, entrada, reducido) {
   for (const linea of lineas) {
     const { inicio, ventana, hitos } = linea;
-    const alcance = linea.sigueScroll ? entrada : Math.max(linea.alcance, entrada);
-    const posicion = reducido ? linea.fin : Math.min(alcance, linea.fin);
+    const posicion = reducido ? linea.fin : Math.min(entrada, linea.fin);
     if (linea.anterior === posicion) continue;
-    linea.alcance = alcance;
     linea.anterior = posicion;
 
     // El primer segmento entra hacia arriba. A partir del primer punto

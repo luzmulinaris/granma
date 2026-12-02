@@ -38,12 +38,11 @@ export function prepararPrision(svg) {
   }));
 
   const reclusos = [...svg.querySelectorAll('[data-recluso]')];
-  return { giro, zoom, circulo, origen, centro, carteles, reclusos, avance: 4900 };
+  return { giro, zoom, circulo, origen, centro, carteles, reclusos };
 }
 
 export function animarPrision(prision, entrada, reducido) {
-  prision.avance = Math.max(prision.avance, Math.min(10320, entrada));
-  const posicion = reducido ? 10320 : prision.avance;
+  const posicion = reducido ? 10320 : Math.max(4900, Math.min(10320, entrada));
   if (posicion === prision.anterior && reducido === prision.reducido) return;
   prision.anterior = posicion;
   prision.reducido = reducido;

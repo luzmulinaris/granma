@@ -34,7 +34,7 @@ export function prepararTequendama(svg) {
   });
 
   return {
-    zoom, detalle, carteles, avance: 0,
+    zoom, detalle, carteles,
     conector: prepararTrazo(svg.querySelector('[data-conector-hotel]')),
   };
 }
@@ -46,8 +46,7 @@ function dibujar({ linea, longitud }, progreso) {
 }
 
 export function animarTequendama(hotel, entrada, reducido) {
-  hotel.avance = Math.max(hotel.avance, Math.min(6830, entrada));
-  const y = reducido ? 6830 : hotel.avance;
+  const y = reducido ? 6830 : Math.max(0, Math.min(6830, entrada));
   if (hotel.anterior === y && hotel.reducido === reducido) return;
   hotel.anterior = y;
   hotel.reducido = reducido;
