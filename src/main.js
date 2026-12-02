@@ -86,7 +86,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -106,6 +106,9 @@ async function cargarMesa(mesa, numero) {
   mesa.hotel = prepararTequendama(svg);
   mesa.ubicacion = prepararUbicacion(svg);
   mesa.despiece = prepararDespiece(svg);
+  mesa.versiones = [...svg.querySelectorAll('[data-entrada-version]')].map((texto) => ({
+    texto, inicio: Number(texto.dataset.entradaVersion), avance: -1,
+  }));
   const camino = svg.querySelector('[data-ruta-catedral]');
   if (camino) {
     const { y, height } = camino.getBBox();
@@ -129,7 +132,7 @@ let cuadro = 0;
 
 function actualizarLienzo() {
   cuadro = 0;
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
     animarLineas(lineas, entrada, movimientoReducido.matches);
@@ -138,6 +141,15 @@ function actualizarLienzo() {
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
     if (ubicacion) animarUbicacion(ubicacion, entrada, movimientoReducido.matches);
     if (despiece) animarDespiece(despiece, entrada, movimientoReducido.matches, window.innerHeight / escala);
+    for (const version of versiones) {
+      const avance = movimientoReducido.matches ? 1
+        : Math.max(0, Math.min(1, (entrada - version.inicio) / 105));
+      if (version.avance === avance) continue;
+      version.avance = avance;
+      version.texto.style.opacity = avance;
+      version.texto.style.visibility = avance > 0 ? '' : 'hidden';
+      version.texto.style.translate = `0 ${(1 - avance) * 28}px`;
+    }
     for (const portada of portadas) {
       const { grupo, inicio, fin, boton } = portada;
       const recorrido = Math.max(0, fin - inicio - 1080);

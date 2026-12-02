@@ -152,6 +152,16 @@ def marcar_ubicacion(objetos):
         objetos[indice].set("data-plano-ubicacion", fase)
 
 
+def marcar_versiones(objetos):
+    for umbral, indices in (
+        (13275, [88]), (13385, [89]), (13440, range(92, 96)),
+        (13675, [90]), (13730, range(96, 98)),
+        (13900, [91]), (13955, range(98, 101)),
+    ):
+        for indice in indices:
+            objetos[indice].set("data-entrada-version", str(umbral))
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
@@ -185,6 +195,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
     if numero == 3:
         marcar_tequendama(objetos)
         marcar_ubicacion(objetos)
+        marcar_versiones(objetos)
         objetos[66].set("data-despiece-radio", "")
         objetos[76].attrib.update({
             "data-reproducir": "", "role": "button", "tabindex": "0",
