@@ -219,3 +219,19 @@ html {
     transition: none;
   }
 }
+
+@font-face {
+  font-family: 'Karmina Sans Semibold local';
+  src: local('Karmina Sans Semibold'), local('KarminaSans-SemiBold');
+}
+
+text[data-rotulo-consecuencias],
+text[data-eje-consecuencias] {
+  font-family: 'Karmina Sans Semibold local', 'karmina-sans', 'Alegreya Sans', sans-serif;
+  font-weight: 400;
+}
+
+[data-eje-consecuencias] text {
+  font-family: 'karmina-sans', 'Alegreya Sans', sans-serif;
+  font-weight: 400;
+}

@@ -20,7 +20,7 @@ PORTADAS = {
     1: [
         (2160, 4570, [4, 95, 96, 97, 98], [3, 30, 31, 32, 33, 86, 87, 88, 89]),
         (4570, 11050, [103, 104, 105, 106], [
-            46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 60, 61, 62, 63, 64, 66, 67,
+            46, 47, 48, 49, 50, 52, 53, 54, 55, 56, 58, 60, 61, 62, 63, 64, 66, 67,
             68, 69, 70, 99, 100, 101, 102, 107, 108, 109, 110, 112, 113,
             114, 115, 73,
         ]),
@@ -212,6 +212,18 @@ def marcar_titulos(numero, objetos):
                 nodo.set("data-titulo-entrada", f"{clave} {orden}")
 
 
+def marcar_grafico_consecuencias(objetos):
+    grafico = objetos[79]
+    for nodo in list(grafico)[5:14]:
+        nodo.set("data-eje-consecuencias", "")
+    limites = [14, 27, 37, 49, 75, 95, len(grafico)]
+    for orden, (inicio, fin) in enumerate(zip(limites, limites[1:])):
+        for nodo in list(grafico)[inicio:inicio + 2]:
+            nodo.set("data-sector-consecuencias", str(orden))
+        for nodo in list(grafico)[inicio + 2:fin]:
+            nodo.set("data-rotulo-consecuencias", str(orden))
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
@@ -232,6 +244,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
             raiz[2].insert(posicion, envoltorio)
 
     if numero == 1:
+        marcar_grafico_consecuencias(objetos)
         objetos[12].set("data-retrato-portada", "")
         objetos[14].set("data-retrato-introduccion", "")
         raiz[2].remove(objetos[90])

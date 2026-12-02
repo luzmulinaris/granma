@@ -1,3 +1,4 @@
+import { animarConsecuencias, prepararConsecuencias } from './lib/animar-consecuencias.js';
 import { animarGraficosCierre, prepararGraficosCierre } from './lib/animar-graficos-cierre.js';
 import { animarDespiece, prepararDespiece } from './lib/animar-despiece.js';
 import './styles/main.css';
@@ -104,7 +105,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -125,6 +126,7 @@ async function cargarMesa(mesa, numero) {
   mesa.ubicacion = prepararUbicacion(svg);
   mesa.despiece = prepararDespiece(svg);
   mesa.graficosCierre = prepararGraficosCierre(svg);
+  mesa.consecuencias = prepararConsecuencias(svg);
   const titulos = new Map();
   const marco = svg.getBoundingClientRect();
   for (const nodo of svg.querySelectorAll('[data-titulo-entrada]')) {
@@ -175,10 +177,11 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
     if (retrato) moverRetrato(retrato, posicion);
+    if (consecuencias) animarConsecuencias(consecuencias, entrada, movimientoReducido.matches);
     for (const titulo of titulos) {
       if (titulo.visible || (!movimientoReducido.matches && entrada < titulo.inicio - 40)) continue;
       titulo.visible = true;
