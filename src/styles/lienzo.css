@@ -67,6 +67,10 @@ rect[data-fondo-lienzo] {
   inset: 0;
 }
 
+.escena-interior-prision {
+  overflow: visible;
+}
+
 .recorrido-manzanas {
   position: absolute;
   inset: calc(var(--inicio-manzanas) * var(--unidad-lienzo)) 0 auto;

@@ -77,6 +77,15 @@ export function prepararPrision(svg) {
   modelo.append(habitacion);
 
   const interior = crear('g');
+  // El corte del paisaje puede quedar por encima de los carteles inferiores.
+  const recorridoInterior = fondo.cloneNode(false);
+  const superficieInterior = superficie.cloneNode(false);
+  const escenaInterior = escena.cloneNode(false);
+  escenaInterior.classList.add('escena-interior-prision');
+  escenaInterior.append(interior);
+  superficieInterior.append(escenaInterior);
+  recorridoInterior.append(superficieInterior);
+  svg.after(recorridoInterior);
   const planta = crear('g');
   planta.setAttribute('transform', `translate(0 ${-FIN})`);
   const piezasInterior = [...svg.querySelectorAll('[data-interior-prision]')];
@@ -100,14 +109,14 @@ export function prepararPrision(svg) {
   ];
   interior.append(planta);
 
-  marco.append(modelo, interior);
+  marco.append(modelo);
   for (const nodo of [paisaje, giro, carteles, circulo, ...svg.querySelectorAll('[data-fotograma-prision]')]) {
     original(nodo);
   }
 
   const { x, width } = giro.getBBox();
   const reclusos = [...svg.querySelectorAll('[data-recluso]')];
-  return { fondo, bases, escena, ventana, modelo, exterior, etiquetas, habitacion, interior,
+  return { fondo, bases, escena, recorridoInterior, escenaInterior, ventana, modelo, exterior, etiquetas, habitacion, interior,
     tituloInterior, cartelesInterior,
     centroX, centroY, ejeGiro: x + width / 2, fuentes, reclusos };
 }
@@ -118,6 +127,7 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
     prision.avance = undefined;
     for (const fuente of prision.fuentes) fuente.style.opacity = reducido ? 1 : 0;
     prision.fondo.hidden = reducido;
+    prision.recorridoInterior.hidden = reducido;
     for (const base of prision.bases) base.style.visibility = reducido ? '' : 'hidden';
     if (reducido) {
       for (const pieza of prision.cartelesInterior.flat()) pieza.style.removeProperty('opacity');
@@ -129,6 +139,7 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
     const avance = Math.max(4600, Math.min(FIN, posicion));
     if (prision.alto !== altoEscena) {
       prision.escena.setAttribute('viewBox', `0 0 1920 ${altoEscena}`);
+      prision.escenaInterior.setAttribute('viewBox', `0 0 1920 ${altoEscena}`);
       prision.ventana.setAttribute('height', String(altoEscena));
     }
     if (prision.avance !== avance || prision.alto !== altoEscena) {
