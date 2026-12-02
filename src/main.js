@@ -111,9 +111,12 @@ async function cargarMesa(mesa, numero) {
     camino.style.strokeDashoffset = longitud;
     camino.style.visibility = 'hidden';
   }
+  const icono = svg.querySelector('[data-reproducir]');
+  const botonAudio = icono ? colocarAudio(mesa.parte, icono) : null;
+  const portadaAudio = icono?.closest('[data-fija]');
   mesa.portadas = [...svg.querySelectorAll('[data-fija]')].map((grupo) => {
     const [inicio, fin] = grupo.dataset.fija.split(' ').map(Number);
-    return { grupo, inicio, fin, anterior: 0 };
+    return { grupo, inicio, fin, anterior: 0, boton: grupo === portadaAudio ? botonAudio : null };
   });
 }
 
@@ -130,11 +133,12 @@ function actualizarLienzo() {
     if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
     for (const portada of portadas) {
-      const { grupo, inicio, fin } = portada;
+      const { grupo, inicio, fin, boton } = portada;
       const recorrido = Math.max(0, fin - inicio - 1080);
       const avance = movimientoReducido.matches ? 0 : Math.max(0, Math.min(posicion - inicio, recorrido));
       if (avance === portada.anterior) continue;
       grupo.setAttribute('transform', `translate(0 ${avance})`);
+      if (boton) boton.style.translate = `0 calc(var(--unidad-lienzo) * ${avance})`;
       portada.anterior = avance;
     }
   }
@@ -185,35 +189,44 @@ const cargarAlAcercarse = new IntersectionObserver((entradas, observador) => {
 }, { rootMargin: '2000px 0px' });
 partes.forEach(({ parte }) => cargarAlAcercarse.observe(parte));
 
-const audio = document.createElement('audio');
-audio.preload = 'none';
-audio.src = `${import.meta.env.BASE_URL}audio/ubicacion-exacta.mp3`;
+function colocarAudio(parte, icono) {
+  const { x, y, width, height } = icono.getBBox();
+  const lado = Math.max(width, height) + 60;
+  const boton = ubicar(document.createElement('button'), x + (width - lado) / 2, y + (height - lado) / 2);
+  boton.type = 'button';
+  boton.className = 'audio-senal';
+  boton.style.setProperty('--lado-audio', lado);
+  boton.setAttribute('aria-label', 'Escuchar la grabación de la última llamada');
+  boton.setAttribute('aria-pressed', 'false');
+  icono.setAttribute('aria-hidden', 'true');
+  icono.removeAttribute('tabindex');
 
-function alternarAudio() {
-  if (audio.paused) {
-    audio.play().catch(console.error);
-  } else {
-    audio.pause();
-  }
-}
+  const audio = document.createElement('audio');
+  audio.preload = 'metadata';
+  audio.src = `${import.meta.env.BASE_URL}audio/ubicacion-exacta.mp3`;
+  const aviso = document.createElement('span');
+  aviso.className = 'aviso-audio';
+  aviso.setAttribute('role', 'status');
+  boton.append(aviso);
+  parte.append(audio, boton);
 
-for (const evento of ['play', 'pause', 'ended']) {
-  audio.addEventListener(evento, () => {
-    historia.querySelector('[data-reproducir]')?.setAttribute('aria-pressed', String(!audio.paused));
+  boton.addEventListener('click', () => {
+    aviso.textContent = '';
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    audio.play().catch((error) => {
+      if (error.name !== 'AbortError') aviso.textContent = 'El audio no se pudo reproducir. Volvé a intentar.';
+    });
   });
+  for (const evento of ['playing', 'pause', 'ended']) {
+    audio.addEventListener(evento, () => {
+      boton.setAttribute('aria-pressed', String(!audio.paused));
+    });
+  }
+  return boton;
 }
-
-historia.addEventListener('click', (evento) => {
-  const control = evento.target.closest('[data-reproducir]');
-  if (control) alternarAudio();
-});
-historia.addEventListener('keydown', (evento) => {
-  if (evento.key !== 'Enter' && evento.key !== ' ') return;
-  const control = evento.target.closest('[data-reproducir]');
-  if (!control) return;
-  evento.preventDefault();
-  alternarAudio();
-});
 
 function colocarReconstrucciones(svg, parte) {
   const eventos = [...svg.querySelectorAll('[data-evento]')];
