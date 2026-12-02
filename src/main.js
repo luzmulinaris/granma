@@ -104,7 +104,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -125,6 +125,20 @@ async function cargarMesa(mesa, numero) {
   mesa.ubicacion = prepararUbicacion(svg);
   mesa.despiece = prepararDespiece(svg);
   mesa.graficosCierre = prepararGraficosCierre(svg);
+  const titulos = new Map();
+  const marco = svg.getBoundingClientRect();
+  for (const nodo of svg.querySelectorAll('[data-titulo-entrada]')) {
+    const [clave, etapa] = nodo.dataset.tituloEntrada.split(' ').map(Number);
+    if (!titulos.has(clave)) titulos.set(clave, { elementos: [], inicio: Infinity });
+    const titulo = titulos.get(clave);
+    titulo.elementos.push(nodo);
+    if (etapa === 0) {
+      const y = (nodo.getBoundingClientRect().top - marco.top) * 1920 / marco.width;
+      titulo.inicio = Math.min(titulo.inicio, y);
+    }
+    nodo.style.setProperty('--demora-titulo', `${etapa * 340}ms`);
+  }
+  mesa.titulos = [...titulos.values()];
   const portada = svg.querySelector('[data-retrato-portada]');
   if (portada) {
     const introduccion = svg.querySelector('[data-retrato-introduccion]');
@@ -161,10 +175,15 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
     if (retrato) moverRetrato(retrato, posicion);
+    for (const titulo of titulos) {
+      if (titulo.visible || (!movimientoReducido.matches && entrada < titulo.inicio - 40)) continue;
+      titulo.visible = true;
+      for (const nodo of titulo.elementos) nodo.classList.add('titulo-entrada-visible');
+    }
     animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, entrada);
     if (prision) animarPrision(prision, entrada, movimientoReducido.matches);

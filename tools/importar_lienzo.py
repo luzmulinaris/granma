@@ -171,12 +171,52 @@ def marcar_graficos_cierre(objetos):
         objetos[valor].set("data-valor-operativo", str(orden))
 
 
+def marcar_titulos(numero, objetos):
+    escenas = {
+        1: [
+            ([], [8, 9], [10]),
+            ([15, 16], [], range(17, 29)),
+            ([93], [91, 92], [94]),
+            ([45], [42, 43, 44], [111]),
+        ],
+        2: [
+            ([28], [25, 26, 27], [29]),
+            ([44], [41, 42, 43], [45]),
+            ([54], [51, 52, 53], []),
+            ([77], [74, 75, 76], []),
+            ([92], [89, 90, 91], [93]),
+            ([], [98], []),
+            ([], [99], []),
+        ],
+        3: [
+            ([12], [9, 10, 11], [13]),
+            ([23], [20, 21, 22], [24]),
+            ([], [133], []),
+            ([32], [29, 30, 31], [33]),
+            ([48], [45, 46, 47], [49]),
+            ([71], [69, 70], [72]),
+            ([], [65], []),
+            ([42], [39, 40, 41], [43]),
+        ],
+    }
+    grupos = [[list(objetos[i] for i in etapa) for etapa in escena] for escena in escenas[numero]]
+    if numero == 1:
+        consecuencias = objetos[79]
+        grupos.append([[consecuencias[3]], list(consecuencias)[:3], [consecuencias[4]]])
+    for clave, grupo in enumerate(grupos):
+        etapas = [etapa for etapa in grupo if etapa]
+        for orden, etapa in enumerate(etapas):
+            for nodo in etapa:
+                nodo.set("data-titulo-entrada", f"{clave} {orden}")
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
     ids = {n.attrib["id"]: prefijo + n.attrib["id"] for n in raiz.iter() if "id" in n.attrib}
     objetos = list(raiz[2])
     marcar_lineas(numero, objetos)
+    marcar_titulos(numero, objetos)
 
     for inicio, fin, fijos, duplicados in PORTADAS[numero]:
         for indice in duplicados:
