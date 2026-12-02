@@ -138,6 +138,8 @@ def exportar_mesa(origen, destino, numero, imagenes):
 
     if numero == 2:
         objetos[55].set("data-ruta-catedral", "")
+        # Deja espacio entre la foto fija y el encabezado del mapa.
+        objetos[47].set("transform", "translate(108.2744 3729.755) scale(.8048)")
 
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
