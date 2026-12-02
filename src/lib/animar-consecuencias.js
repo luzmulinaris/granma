@@ -1,3 +1,6 @@
+const SVG = 'http://www.w3.org/2000/svg';
+const CENTRO_X = 1446.93;
+const CENTRO_Y = 11603.95;
 const tramo = (y, inicio, fin) => Math.min(1, Math.max(0, (y - inicio) / (fin - inicio)));
 
 export function prepararConsecuencias(svg) {
@@ -14,26 +17,45 @@ export function prepararConsecuencias(svg) {
     }
   }
 
-  const rotulos = [...svg.querySelectorAll('[data-rotulo-consecuencias]')].map((pieza) => ({
-    pieza, orden: Number(pieza.dataset.rotuloConsecuencias),
-  }));
+  const rotulos = [];
+  for (const orden of new Set(sectores.map((sector) => sector.orden))) {
+    const letras = [...svg.querySelectorAll(`text[data-rotulo-consecuencias="${orden}"]`)];
+    const [primera] = letras;
+    const ultima = letras.at(-1);
+    const inicio = primera.transform.baseVal.consolidate().matrix;
+    const fin = ultima.transform.baseVal.consolidate().matrix;
+    const radio = Math.hypot(inicio.e - CENTRO_X, inicio.f - CENTRO_Y);
+    const arco = document.createElementNS(SVG, 'path');
+    arco.id = `arco-consecuencias-${orden}`;
+    arco.setAttribute('d', `M ${inicio.e} ${inicio.f} A ${radio} ${radio} 0 0 1 ${fin.e} ${fin.f}`);
+    svg.querySelector('defs').append(arco);
 
-  function ajustarCurvas() {
-    for (const { pieza, orden } of rotulos) {
-      if (pieza.localName !== 'text') continue;
-      const siguiente = pieza.nextElementSibling;
-      if (siguiente?.localName !== 'text' || Number(siguiente.dataset.rotuloConsecuencias) !== orden) continue;
-      const a = pieza.transform.baseVal.consolidate().matrix;
-      const b = siguiente.transform.baseVal.consolidate().matrix;
-      const espacio = Math.hypot(b.e - a.e, b.f - a.f) / Math.hypot(a.a, a.b);
-      if (espacio > 1 && pieza.textContent.trim() && pieza.getComputedTextLength() > espacio) {
-        pieza.setAttribute('textLength', String(espacio * 0.94));
-        pieza.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    const etiqueta = letras.map((letra) => letra.textContent).join('').trim()
+      .replace(/\s+/g, ' ').toLocaleLowerCase('es').replace(/(^|[ “])\p{L}/gu,
+        (inicioPalabra) => inicioPalabra.toLocaleUpperCase('es'));
+    const pieza = primera.cloneNode(false);
+    pieza.removeAttribute('transform');
+    pieza.setAttribute('text-anchor', 'middle');
+    const textoCurvo = document.createElementNS(SVG, 'textPath');
+    textoCurvo.setAttribute('href', `#${arco.id}`);
+    textoCurvo.setAttribute('startOffset', '50%');
+    textoCurvo.textContent = etiqueta;
+    pieza.append(textoCurvo);
+    primera.replaceWith(pieza);
+    letras.slice(1).forEach((letra) => letra.remove());
+
+    document.fonts.ready.then(() => {
+      pieza.textContent = etiqueta;
+      const ancho = pieza.getComputedTextLength();
+      const espacio = arco.getTotalLength() * 0.97;
+      if (ancho > espacio) {
+        pieza.style.fontSize = `${parseFloat(getComputedStyle(pieza).fontSize) * espacio / ancho}px`;
       }
-    }
+      pieza.replaceChildren(textoCurvo);
+    });
+    rotulos.push({ pieza, orden });
   }
 
-  document.fonts.ready.then(ajustarCurvas);
   return { sectores, ejes, rotulos };
 }
 
@@ -46,7 +68,7 @@ export function animarConsecuencias(grafico, entrada, reducido) {
     const avance = tramo(y, 11240 + orden * 78, 11415 + orden * 78);
     const escala = avance * (2 - avance);
     pieza.style.opacity = avance;
-    pieza.setAttribute('transform', `translate(1446.93 11603.95) scale(${escala}) translate(-1446.93 -11603.95)`);
+    pieza.setAttribute('transform', `translate(${CENTRO_X} ${CENTRO_Y}) scale(${escala}) translate(${-CENTRO_X} ${-CENTRO_Y})`);
   }
   for (const { pieza, orden } of grafico.rotulos) {
     pieza.style.opacity = tramo(y, 11380 + orden * 78, 11455 + orden * 78);

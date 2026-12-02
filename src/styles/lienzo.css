@@ -226,10 +226,15 @@ rect[data-fondo-lienzo] {
   src: local('Karmina Sans Semibold'), local('KarminaSans-SemiBold');
 }
 
-text[data-rotulo-consecuencias],
 text[data-eje-consecuencias] {
   font-family: 'Karmina Sans Semibold local', 'karmina-sans', 'Alegreya Sans', sans-serif;
   font-weight: 400;
+}
+
+text[data-rotulo-consecuencias] {
+  font-family: var(--f-sans);
+  font-weight: 600;
+  font-variant-caps: small-caps;
 }
 
 [data-eje-consecuencias] text {
