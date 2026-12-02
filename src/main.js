@@ -274,7 +274,7 @@ function moverRetrato(retrato, posicion) {
 
 function actualizarRuta(ruta, posicion, altoVentana) {
   const inicio = ruta.inicio - altoVentana * 0.38;
-  const recorrido = Math.max(ruta.alto, altoVentana * 0.416);
+  const recorrido = Math.max(ruta.alto, altoVentana * 0.416) * 0.85;
   const fase = (valor) => Math.min(1, Math.max(0, valor));
   const avance = movimientoReducido.matches ? 1 : fase((posicion - inicio) / recorrido);
   if (ruta.anterior === avance) return;
