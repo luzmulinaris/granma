@@ -244,6 +244,13 @@ def marcar_fuga(objetos):
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     raiz[1].set("data-fondo-lienzo", "")
+    texturas = raiz[3]
+    referencias_texturas = {n.get(XLINK) for n in texturas.iter(f"{{{SVG}}}use")}
+    raiz.remove(texturas)
+    referencias_contenido = {n.get(XLINK) for n in raiz.iter(f"{{{SVG}}}use")}
+    for imagen in raiz[0].findall(f"{{{SVG}}}image"):
+        if f"#{imagen.get('id')}" in referencias_texturas - referencias_contenido:
+            raiz[0].remove(imagen)
     prefijo = f"mesa-{numero}-"
     ids = {n.attrib["id"]: prefijo + n.attrib["id"] for n in raiz.iter() if "id" in n.attrib}
     objetos = list(raiz[2])
@@ -262,9 +269,6 @@ def exportar_mesa(origen, destino, numero, imagenes):
             raiz[2].insert(posicion, envoltorio)
 
     if numero == 1:
-        for capa in raiz[3]:
-            if capa.get("transform") == "translate(-73.9405 3202.506) scale(1.2034 1.4293)":
-                capa.set("transform", "translate(-73.9405 3202.506) scale(1.2034 1.4553)")
         marcar_grafico_consecuencias(objetos)
         objetos[12].set("data-retrato-portada", "")
         objetos[14].set("data-retrato-introduccion", "")

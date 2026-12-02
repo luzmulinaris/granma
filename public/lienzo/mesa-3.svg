@@ -1321,8 +1321,6 @@
       <ns0:circle class="mesa-3-cls-105" cx="1090.71" cy="6326.78" r="601.96" />
     </ns0:clipPath>
     <ns0:image id="mesa-3-image" width="1085" height="1449" data-imagen="1685e0600f15e713.webp" />
-    <ns0:image id="mesa-3-image-2" width="3000" height="1690" data-imagen="cbf6e402844b0122.webp" />
-    <ns0:image id="mesa-3-image-3" width="1672" height="941" data-imagen="5f510bfb844b6ddd.webp" />
     <ns0:image id="mesa-3-image-4" width="576" height="324" data-imagen="f8d54a76fb889cc9.jpeg" />
     <ns0:image id="mesa-3-image-5" width="900" height="484" data-imagen="c35107ad69b74c69.jpeg" />
   </ns0:defs>
@@ -3995,36 +3993,4 @@
     </ns0:g>
     <ns0:line class="mesa-3-cls-2" x1="1066.21" y1="10285.19" x2="1066.21" y2="8754.53" data-trazo="3-1" />
   </ns0:g>
-  <ns0:g id="mesa-3-Capa_2" data-name="Capa 2">
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.0082 2769.8042) scale(1.2034 .9339)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 2763.7531) scale(.64 .5236)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.0082 11027.5228) scale(1.2034 1.1469)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 11026.7228) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.0082 14226.2587) scale(1.2034)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 14254.9256) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(1919.9999 13204.7637) scale(-1.2034 1.153)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 13177.6527) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(2247.3475 9953.6672) scale(-1.3991 1.1477)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 9972.7461) scale(.64 .6233)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(1991.2864 8891.6411) scale(-1.3461 1.1486)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 8887.8138) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-259.4215 7810.5362) scale(1.3035 1.1486)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 7809.7362) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.0082 12113.2513) scale(1.2034 1.1477)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 12112.4513) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(2110.0135 7811.2237) rotate(-180) scale(1.317 1.0622)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 6816.5776) scale(.64 .5885)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(2516.7333 6818.7989) rotate(-180) scale(1.5656 1.0794)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 5815.1609) scale(.64 .5884)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.0082 4733.9105) scale(1.2034 1.1503)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 4733.1105) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.0082 3655.4793) scale(1.2034 1.1469)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 3654.6793) scale(.64)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-201.6598 1892.8451) scale(1.2689 .9255)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 1806.7849) scale(.64 .5663)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.01 959.93) scale(1.2 .91)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 958.73) scale(.64 .51)" href="#mesa-3-image-2" />
-    <ns0:use class="mesa-3-cls-148" transform="translate(-92.01) scale(1.2 1.02)" href="#mesa-3-image-3" />
-    <ns0:use class="mesa-3-cls-149" transform="translate(0 -129.9) scale(.64)" href="#mesa-3-image-2" />
-  </ns0:g>
-</ns0:svg>
+  </ns0:svg>

@@ -728,10 +728,8 @@
     <clipPath id="mesa-2-clippath-45">
       <circle class="mesa-2-cls-1" cx="572.83" cy="10925.9" r="276.55" />
     </clipPath>
-    <image id="mesa-2-image" width="3000" height="1690" data-imagen="cbf6e402844b0122.webp" />
     <image id="mesa-2-image-2" width="1536" height="1024" data-imagen="39d2eaf72dd37076.webp" />
     <image id="mesa-2-image-3" width="447" height="686" data-imagen="54cabbaa072c487a.jpeg" />
-    <image id="mesa-2-image-4" width="1672" height="941" data-imagen="5f510bfb844b6ddd.webp" />
     <image id="mesa-2-image-5" width="960" height="540" data-imagen="fca71aacadb854fd.jpeg" />
     <image id="mesa-2-image-6" width="800" height="464" data-imagen="73ffbe9f72de4df4.jpeg" />
     <image id="mesa-2-image-7" width="340" height="675" data-imagen="f5c6de050264e95d.webp" />
@@ -19322,24 +19320,4 @@
     <rect class="mesa-2-cls-106" x="1225.47" y="9012.73" width="12" height="12" transform="translate(-6887.6259 4903.5978) rotate(-55.3466)" data-interior-prision="" />
     <rect class="mesa-2-cls-106" x="1059.73" y="9105.16" width="12" height="12" transform="translate(-5228.7358 2438.1738) rotate(-36.6565)" data-interior-prision="" />
   </g>
-  <g id="mesa-2-Capa_2" data-name="Capa 2">
-    <use class="mesa-2-cls-113" transform="translate(-92.0082 12540.7201) scale(1.2034 1.1596)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 12539.9201) scale(.64)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(1920 12593.0763) rotate(-180) scale(1.2034)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 11459.9201) scale(.64)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(1920 11500.583) rotate(-180) scale(1.2034)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 10378.8815) scale(.64)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(-92.0082 9643.3322) scale(1.2034 .7686)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 9510.4973) scale(.64 .5066)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(-92.0082 4320) scale(1.2034 .7127)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 4319.2) scale(.64 .4129)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(-92.0082 3240) scale(1.2034 1.1491)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 3239.2) scale(.64)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(2031.2307 3240.8001) rotate(-180) scale(1.2699 1.1486)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 2159.2) scale(.64)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(-92.0082 1080) scale(1.2034 1.1477)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 1079.2) scale(.64)" href="#mesa-2-image" />
-    <use class="mesa-2-cls-113" transform="translate(-92.01) scale(1.2 1.15)" href="#mesa-2-image-4" />
-    <use class="mesa-2-cls-115" transform="translate(0 -.8) scale(.64)" href="#mesa-2-image" />
-  </g>
-</svg>
+  </svg>
