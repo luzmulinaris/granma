@@ -162,6 +162,15 @@ def marcar_versiones(objetos):
             objetos[indice].set("data-entrada-version", str(umbral))
 
 
+def marcar_graficos_cierre(objetos):
+    objetos[101].set("data-linea-cierre", "")
+    for indice in (102, 103, 104):
+        objetos[indice].set("data-total-operativo", "")
+    for orden, (barra, valor) in enumerate(((130, 131), (114, 116), (115, 117))):
+        objetos[barra].set("data-barra-operativo", str(orden))
+        objetos[valor].set("data-valor-operativo", str(orden))
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
@@ -196,6 +205,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
         marcar_tequendama(objetos)
         marcar_ubicacion(objetos)
         marcar_versiones(objetos)
+        marcar_graficos_cierre(objetos)
         objetos[66].set("data-despiece-radio", "")
         objetos[76].attrib.update({
             "data-reproducir": "", "role": "button", "tabindex": "0",
