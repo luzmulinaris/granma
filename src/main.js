@@ -1,5 +1,6 @@
 import './styles/main.css';
 import './styles/lienzo.css';
+import { animarLineas, prepararLineas } from './lib/lineas-lienzo.js';
 
 const mesas = [
   { alto: 12173.84, capitulos: [
@@ -81,7 +82,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], origen: 0 };
+  return { parte, portadas: [], lineas: [], origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -96,6 +97,7 @@ async function cargarMesa(mesa, numero) {
   });
   mesa.parte.prepend(svg);
   colocarReconstrucciones(svg, mesa.parte);
+  mesa.lineas = prepararLineas(svg, mesa.parte);
   mesa.portadas = [...svg.querySelectorAll('[data-fija]')].map((grupo) => {
     const [inicio, fin] = grupo.dataset.fija.split(' ').map(Number);
     return { grupo, inicio, fin, anterior: 0 };
@@ -105,10 +107,12 @@ async function cargarMesa(mesa, numero) {
 let escala = 1;
 let cuadro = 0;
 
-function actualizarPortadas() {
+function actualizarLienzo() {
   cuadro = 0;
-  for (const { portadas, origen } of partes) {
+  for (const { lineas, portadas, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
+    const entrada = posicion + window.innerHeight * 0.78 / escala;
+    animarLineas(lineas, entrada, movimientoReducido.matches);
     for (const portada of portadas) {
       const { grupo, inicio, fin } = portada;
       const recorrido = Math.max(0, fin - inicio - 1080);
@@ -121,7 +125,7 @@ function actualizarPortadas() {
 }
 
 function programarActualizacion() {
-  if (!cuadro) cuadro = requestAnimationFrame(actualizarPortadas);
+  if (!cuadro) cuadro = requestAnimationFrame(actualizarLienzo);
 }
 
 function medirLienzo() {

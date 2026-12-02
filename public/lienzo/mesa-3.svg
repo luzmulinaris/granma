@@ -2964,11 +2964,11 @@
       <path class="mesa-3-cls-55" d="M1297.36,12689.05v-1.51c0-1.48-.5-2.57-2.35-2.57-1.34,0-2.74.39-4.33.95l-.39-1.98c1.31-.56,2.91-1.15,4.89-1.15,3.35,0,4.72,1.65,4.72,5.64v6.87c0,.78.28.98.89.98h.59l.08,1.26c-.28.22-.84.48-1.62.48-.45,0-.92-.06-1.31-.2l-1.03-1.62-1.23,1.42c-.56.25-1.4.48-2.43.48-2.26,0-4.19-1.12-4.19-4.22s1.56-4.11,5.31-4.55l2.4-.28ZM1297.36,12695.06v-4.44l-2.24.28c-2.12.25-2.99.87-2.99,2.77v.22c0,1.68.84,2.37,2.49,2.37,1.4,0,2.21-.59,2.74-1.2Z" />
       <path class="mesa-3-cls-55" d="M1305.94,12698.02c-1.12,0-2.07-.84-2.07-2.04s.95-2.07,2.07-2.07,2.04.84,2.04,2.07-.92,2.04-2.04,2.04Z" />
     </g>
-    <g>
+    <g data-hito="3-2 12817">
       <text class="mesa-3-cls-53" transform="translate(1099.7117 12870.8278)"><tspan x="0" y="0">Muerte de Pablo Escobar</tspan></text>
       <g class="mesa-3-cls-83">
-        <line class="mesa-3-cls-2" x1="1066.21" y1="12817.4" x2="1066.21" y2="13555.44" />
-        <path class="mesa-3-cls-120" d="M1066.21,12825.4c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" />
+        <line class="mesa-3-cls-2" x1="1066.21" y1="12817.4" x2="1066.21" y2="13555.44" data-trazo="3-2" />
+        <path class="mesa-3-cls-120" d="M1066.21,12825.4c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" data-trazo="3-2" />
       </g>
       <text class="mesa-3-cls-69" transform="translate(1100.5476 12820.8019)"><tspan x="0" y="0">2 de diciembre 1992</tspan></text>
     </g>
@@ -3383,11 +3383,11 @@
       <path class="mesa-3-cls-55" d="M1382.06,7510.14c-2.01,0-3.41-.5-4.25-.92l.31-1.9c.95.42,2.23.87,3.69.87,1.79,0,2.77-.59,2.77-2.29s-.61-1.84-3.3-2.54c-2.07-.56-3.55-1.51-3.55-4.22,0-2.93,1.9-4.3,4.81-4.3,1.79,0,3.1.39,3.97.84l-.39,1.87c-1.09-.36-1.98-.64-3.41-.64-1.73,0-2.6.45-2.6,2.09,0,1.54.81,1.76,3.07,2.35,2.51.67,3.86,1.68,3.86,4.44,0,2.57-1.65,4.36-4.97,4.36Z" />
       <path class="mesa-3-cls-55" d="M1391.59,7510.06c-1.12,0-2.07-.84-2.07-2.04s.95-2.07,2.07-2.07,2.04.84,2.04,2.07-.92,2.04-2.04,2.04Z" />
     </g>
-    <g>
+    <g data-hito="3-1 8590">
       <text class="mesa-3-cls-53" transform="translate(1099.711 8644.974)"><tspan x="0" y="0">Ubicación reducida a 8 manzanas</tspan></text>
       <g class="mesa-3-cls-80">
-        <line class="mesa-3-cls-2" x1="1066.21" y1="8590.73" x2="1066.21" y2="9253.52" />
-        <path class="mesa-3-cls-120" d="M1066.21,8597.92c4.42,0,8-3.22,8-7.18s-3.58-7.18-8-7.18-8,3.22-8,7.18,3.58,7.18,8,7.18" />
+        <line class="mesa-3-cls-2" x1="1066.21" y1="8590.73" x2="1066.21" y2="9253.52" data-trazo="3-1" />
+        <path class="mesa-3-cls-120" d="M1066.21,8597.92c4.42,0,8-3.22,8-7.18s-3.58-7.18-8-7.18-8,3.22-8,7.18,3.58,7.18,8,7.18" data-trazo="3-1" />
       </g>
       <text class="mesa-3-cls-69" transform="translate(1100.547 8594.9476)"><tspan x="0" y="0">1 de diciembre 1992</tspan></text>
     </g>
@@ -3560,9 +3560,9 @@
       <polygon class="mesa-3-cls-18" points="699.35 8408.16 787.68 8402.56 796.14 8482 705.93 8489.48 699.35 8408.16" />
       <path class="mesa-3-cls-26" d="M703.39,8447.41l88.69-6.5M764.08,8406.56l7.47,78.9M742.6,8406.56l7.47,78.9M721.13,8406.56l7.47,78.9" />
     </g>
-    <g>
+    <g data-hito="3-1 8857">
       <text class="mesa-3-cls-53" transform="translate(1099.7111 8910.3407)"><tspan x="0" y="0">Ubicación reducida a 12 sitios posibles</tspan></text>
-      <path class="mesa-3-cls-120" d="M1066.21,8864.92c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" />
+      <path class="mesa-3-cls-120" d="M1066.21,8864.92c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" data-trazo="3-1" />
       <text class="mesa-3-cls-69" transform="translate(1100.547 8860.3148)"><tspan x="0" y="0">1 de diciembre 1992</tspan></text>
     </g>
     <g class="mesa-3-cls-77">
@@ -3795,11 +3795,11 @@
     <text class="mesa-3-cls-67" transform="translate(896.2009 9647.5713)"><tspan x="0" y="0">Ubi</tspan><tspan class="mesa-3-cls-285" x="125.87" y="0">c</tspan><tspan class="mesa-3-cls-228" x="164.33" y="0">a</tspan><tspan x="208.54" y="0">ción </tspan><tspan class="mesa-3-cls-258" x="380.49" y="0">e</tspan><tspan x="422.08" y="0">x</tspan><tspan class="mesa-3-cls-228" x="464.51" y="0">a</tspan><tspan x="508.73" y="0">cta</tspan></text>
     <text class="mesa-3-cls-235" transform="translate(885.6503 9556.5218)"><tspan class="mesa-3-cls-120" x="0" y="0">| </tspan><tspan class="mesa-3-cls-55" x="28.19" y="0">La última señal</tspan></text>
     <text class="mesa-3-cls-46" transform="translate(896.2004 9724.5917)"><tspan class="mesa-3-cls-152" x="0" y="0">T</tspan><tspan class="mesa-3-cls-239" x="11.98" y="0">a</tspan><tspan x="25.39" y="0">l </tspan><tspan class="mesa-3-cls-186" x="38.83" y="0">c</tspan><tspan class="mesa-3-cls-238" x="50.28" y="0">om</tspan><tspan x="85.73" y="0">o </tspan><tspan class="mesa-3-cls-239" x="106.23" y="0">l</tspan><tspan x="113.02" y="0">o </tspan><tspan class="mesa-3-cls-239" x="133.53" y="0">espe</tspan><tspan class="mesa-3-cls-185" x="185.31" y="0">r</tspan><tspan class="mesa-3-cls-239" x="195.23" y="0">aban</tspan><tspan x="250.53" y="0">, </tspan><tspan class="mesa-3-cls-186" x="263.97" y="0">E</tspan><tspan class="mesa-3-cls-239" x="277.68" y="0">s</tspan><tspan class="mesa-3-cls-189" x="288.83" y="0">c</tspan><tspan class="mesa-3-cls-239" x="300.28" y="0">oba</tspan><tspan x="341.78" y="0">r </tspan><tspan class="mesa-3-cls-239" x="358.63" y="0">s</tspan><tspan x="369.78" y="0">e </tspan><tspan class="mesa-3-cls-187" x="389.64" y="0">c</tspan><tspan class="mesa-3-cls-239" x="401.09" y="0">omunic</tspan><tspan x="483.21" y="0">ó </tspan><tspan class="mesa-3-cls-239" x="503.72" y="0">nu</tspan><tspan class="mesa-3-cls-186" x="532.15" y="0">e</tspan><tspan class="mesa-3-cls-185" x="545.23" y="0">v</tspan><tspan class="mesa-3-cls-239" x="557.54" y="0">ame</tspan><tspan class="mesa-3-cls-186" x="605.76" y="0">n</tspan><tspan class="mesa-3-cls-241" x="619.86" y="0">t</tspan><tspan x="628.85" y="0">e </tspan><tspan class="mesa-3-cls-189" x="648.72" y="0">c</tspan><tspan class="mesa-3-cls-239" x="660.17" y="0">o</tspan><tspan x="674.02" y="0">n </tspan><tspan class="mesa-3-cls-239" x="694.92" y="0">s</tspan><tspan x="706.07" y="0">u </tspan><tspan class="mesa-3-cls-239" x="726.91" y="0">famili</tspan><tspan x="790.42" y="0">a </tspan><tspan class="mesa-3-cls-239" x="810.48" y="0">e</tspan><tspan x="823.69" y="0">l 2 </tspan><tspan class="mesa-3-cls-239" x="0" y="33.53">d</tspan><tspan x="14.19" y="33.53">e </tspan><tspan class="mesa-3-cls-239" x="34.05" y="33.53">diciemb</tspan><tspan class="mesa-3-cls-185" x="122.18" y="33.53">r</tspan><tspan class="mesa-3-cls-186" x="132.09" y="33.53">e</tspan><tspan x="145.16" y="33.53">, </tspan><tspan class="mesa-3-cls-239" x="158.6" y="33.53">ma</tspan><tspan class="mesa-3-cls-189" x="193.6" y="33.53">n</tspan><tspan class="mesa-3-cls-239" x="207.71" y="33.53">teniend</tspan><tspan x="292.45" y="33.53">o </tspan><tspan class="mesa-3-cls-239" x="312.96" y="33.53">un</tspan><tspan x="341.39" y="33.53">a </tspan><tspan class="mesa-3-cls-241" x="361.45" y="33.53">llamad</tspan><tspan x="437.62" y="33.53">a </tspan><tspan class="mesa-3-cls-239" x="457.68" y="33.53">d</tspan><tspan x="471.87" y="33.53">e </tspan><tspan class="mesa-3-cls-239" x="491.74" y="33.53">má</tspan><tspan x="526.74" y="33.53">s </tspan><tspan class="mesa-3-cls-239" x="544.54" y="33.53">d</tspan><tspan x="558.73" y="33.53">e </tspan><tspan class="mesa-3-cls-239" x="578.59" y="33.53">do</tspan><tspan x="606.64" y="33.53">s </tspan><tspan class="mesa-3-cls-239" x="624.43" y="33.53">minutos</tspan><tspan x="715.1" y="33.53">, </tspan><tspan class="mesa-3-cls-239" x="728.53" y="33.53">facilitand</tspan><tspan x="832.88" y="33.53">o </tspan><tspan class="mesa-3-cls-239" x="0" y="67.06">l</tspan><tspan x="6.79" y="67.06">a </tspan><tspan class="mesa-3-cls-239" x="26.85" y="67.06">lo</tspan><tspan class="mesa-3-cls-234" x="47.49" y="67.06">c</tspan><tspan class="mesa-3-cls-239" x="59.21" y="67.06">alizació</tspan><tspan x="143.09" y="67.06">n </tspan><tspan class="mesa-3-cls-239" x="163.98" y="67.06">d</tspan><tspan x="178.17" y="67.06">e </tspan><tspan class="mesa-3-cls-239" x="198.04" y="67.06">s</tspan><tspan x="209.18" y="67.06">u </tspan><tspan class="mesa-3-cls-239" x="230.03" y="67.06">ubi</tspan><tspan class="mesa-3-cls-234" x="265.11" y="67.06">c</tspan><tspan class="mesa-3-cls-240" x="276.84" y="67.06">ación</tspan><tspan class="mesa-3-cls-142" x="336.58" y="67.06" xml:space="preserve">.  </tspan></text>
-    <g>
+    <g data-hito="3-1 10381">
       <text class="mesa-3-cls-53" transform="translate(1099.7112 10440.0919)"><tspan x="0" y="0">Ubicación exacta</tspan></text>
       <g class="mesa-3-cls-101">
-        <line class="mesa-3-cls-2" x1="1066.21" y1="10380.64" x2="1066.21" y2="10285.19" />
-        <path class="mesa-3-cls-120" d="M1066.21,10372.64c-4.42,0-8,3.58-8,8s3.58,8,8,8,8-3.58,8-8-3.58-8-8-8" />
+        <line class="mesa-3-cls-2" x1="1066.21" y1="10380.64" x2="1066.21" y2="10285.19" data-trazo="3-1" />
+        <path class="mesa-3-cls-120" d="M1066.21,10372.64c-4.42,0-8,3.58-8,8s3.58,8,8,8,8-3.58,8-8-3.58-8-8-8" data-trazo="3-1" />
       </g>
       <text class="mesa-3-cls-69" transform="translate(1100.5471 10390.066)"><tspan x="0" y="0">1 de diciembre 1992</tspan></text>
     </g>
@@ -3993,7 +3993,7 @@
         <text class="mesa-3-cls-52" transform="translate(328.7756 6563.1307)"><tspan x="0" y="0">La polícia intervino</tspan><tspan x="0" y="38.55">sus líneas telefónicas</tspan></text>
       </g>
     </g>
-    <line class="mesa-3-cls-2" x1="1066.21" y1="10285.19" x2="1066.21" y2="8754.53" />
+    <line class="mesa-3-cls-2" x1="1066.21" y1="10285.19" x2="1066.21" y2="8754.53" data-trazo="3-1" />
   </g>
   <g id="mesa-3-Capa_2" data-name="Capa 2">
     <use class="mesa-3-cls-148" transform="translate(-92.0082 2769.8042) scale(1.2034 .9339)" href="#mesa-3-image-3" />

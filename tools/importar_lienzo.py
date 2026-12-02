@@ -48,6 +48,38 @@ RECONSTRUCCIONES = {
     77: ("das", "atentado"),
 }
 
+# Cada hito usa la coordenada del punto de la línea de tiempo.
+LINEAS_DE_TIEMPO = {
+    1: [
+        ([(3788, [35, 36, 37]), (4133, [39, 40])], [34, 121]),
+        ([(7524, [51]), (8103, [71]), (8679, [65]), (9265, [59]),
+          (9852, [57]), (10447, [77])], [51, 71, 117, 118, 119, 120]),
+    ],
+    2: [
+        ([(1875, [20]), (2198, [36]), (2486, [40])], [20, 36, 40]),
+        ([(12252, [84]), (12544, [78])], [84, 78]),
+    ],
+    3: [
+        ([(8590, [55]), (8857, [58]), (10381, [73])], [55, 58, 73, 137]),
+        ([(12817, [44])], [44]),
+    ],
+}
+
+
+def marcar_lineas(numero, objetos):
+    for indice, (hitos, trazos) in enumerate(LINEAS_DE_TIEMPO[numero], 1):
+        clave = f"{numero}-{indice}"
+        for y, grupo in hitos:
+            for objeto in grupo:
+                objetos[objeto].set("data-hito", f"{clave} {y}")
+        for grupo in trazos:
+            for nodo in objetos[grupo].iter():
+                linea = nodo.get("x1") in ("1061.74", "1066.21")
+                punto = nodo.get("d", "").startswith(("M1061.74,", "M1066.21,"))
+                if linea or punto:
+                    nodo.set("data-trazo", clave)
+
+
 FUENTES = {
     "Amplitude-Bold, Amplitude": "var(--f-titulo); font-weight: 700",
     "Amplitude-Medium, Amplitude": "var(--f-titulo); font-weight: 500",
@@ -86,6 +118,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
     prefijo = f"mesa-{numero}-"
     ids = {n.attrib["id"]: prefijo + n.attrib["id"] for n in raiz.iter() if "id" in n.attrib}
     objetos = list(raiz[2])
+    marcar_lineas(numero, objetos)
 
     for inicio, fin, fijos, duplicados in PORTADAS[numero]:
         for indice in duplicados:

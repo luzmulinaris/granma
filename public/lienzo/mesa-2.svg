@@ -1977,7 +1977,7 @@
     <g data-fija="3240 4605"><g class="mesa-2-cls-149">
       <image width="900" height="600" transform="translate(-80.7229 3287.596)" data-imagen="1f7e7458705ed1ed.webp" />
     </g>
-    </g><g>
+    </g><g data-hito="2-1 1875">
       <text class="mesa-2-cls-56" transform="translate(1099.7102 1926.7168)"><tspan x="0" y="0">La posibilidad de entregarse</tspan></text>
       <g>
         <path class="mesa-2-cls-57" d="M1106.12,1956.88c-.08.53-.13,1.12-.15,1.7v3.39h2.57c.55-.02.72-.08.89-.19.3-.47.47-.89.61-1.48h.76c-.08,1.42-.06,2.99,0,4.43h-.76c-.11-.49-.28-1.04-.49-1.44-.36-.13-.7-.17-1.34-.19h-2.25v3.12c.04.72.08,1.46.19,2.16h4.41c.32-.55.85-1.97.98-2.61l1.12.15c-.19.91-.47,2.69-.49,3.58h-7.21c-.93,0-1.49.02-2.42.04v-.76c.49-.11.83-.21,1.23-.47.17-.68.21-1.27.28-2.35v-7.3c-.02-.57-.08-1.04-.19-1.55-.47-.28-.85-.45-1.44-.59v-.74h9.4c-.06.74-.15,2.18-.11,3.14h-.4l-.87-.13c-.02-.53-.13-1.38-.32-1.91h-4.01Z" />
@@ -2159,8 +2159,8 @@
         <path class="mesa-2-cls-57" d="M1462.94,2069.04c.85,0,1.31.51,1.31,1.21,0,.66-.42,1.23-1.27,1.23-.89,0-1.32-.53-1.32-1.21s.49-1.23,1.27-1.23Z" />
       </g>
       <g class="mesa-2-cls-95">
-        <line class="mesa-2-cls-3" x1="1066.21" y1="1874.32" x2="1066.21" y2="2706.44" />
-        <path class="mesa-2-cls-106" d="M1066.21,1883.34c4.42,0,8-4.04,8-9.02s-3.58-9.02-8-9.02-8,4.04-8,9.02,3.58,9.02,8,9.02" />
+        <line class="mesa-2-cls-3" x1="1066.21" y1="1874.32" x2="1066.21" y2="2706.44" data-trazo="2-1" />
+        <path class="mesa-2-cls-106" d="M1066.21,1883.34c4.42,0,8-4.04,8-9.02s-3.58-9.02-8-9.02-8,4.04-8,9.02,3.58,9.02,8,9.02" data-trazo="2-1" />
       </g>
       <text class="mesa-2-cls-62" transform="translate(1100.5471 1876.6904)"><tspan x="0" y="0">1990</tspan></text>
     </g>
@@ -2552,19 +2552,19 @@
       <use transform="translate(133.66 503.14) scale(.72)" href="#mesa-2-image-3" />
       <use transform="translate(142.18 488.35) scale(.13)" href="#mesa-2-image-7" />
     </g>
-    </g><g>
+    </g><g data-hito="2-1 2198">
       <text class="mesa-2-cls-56" transform="translate(1099.7102 2251.8965)"><tspan x="0" y="0">La prohibición de la extradición</tspan></text>
       <text class="mesa-2-cls-54" transform="translate(1101.7122 2294.6787)"><tspan x="0" y="0">La Asamblea Constituyente vota para la </tspan><tspan x="0" y="25.46">prohibición de extraditar a los colombianos </tspan><tspan x="0" y="50.92">por nacimiento.</tspan></text>
       <g class="mesa-2-cls-102">
-        <line class="mesa-2-cls-3" x1="1066.21" y1="2198.47" x2="1066.21" y2="2936.51" />
-        <path class="mesa-2-cls-106" d="M1066.21,2206.47c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" />
+        <line class="mesa-2-cls-3" x1="1066.21" y1="2198.47" x2="1066.21" y2="2936.51" data-trazo="2-1" />
+        <path class="mesa-2-cls-106" d="M1066.21,2206.47c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" data-trazo="2-1" />
       </g>
       <text class="mesa-2-cls-62" transform="translate(1100.5471 2201.8711)"><tspan x="0" y="0">Junio de 1991</tspan></text>
     </g>
-    <g>
+    <g data-hito="2-1 2486">
       <text class="mesa-2-cls-56" transform="translate(1100.7104 2497.4004)"><tspan x="0" y="0">La entrega</tspan></text>
       <text class="mesa-2-cls-54" transform="translate(1102.7124 2540.1826)"><tspan x="0" y="0">Pablo Escobar se entrega y es trasladado </tspan><tspan x="0" y="25.46">a Envigado, a la prisión "La Catedral".</tspan></text>
-      <path class="mesa-2-cls-106" d="M1066.21,2493.96c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" />
+      <path class="mesa-2-cls-106" d="M1066.21,2493.96c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" data-trazo="2-1" />
     </g>
     <rect class="mesa-2-cls-64" x="880.37" y="3467.23" width="768.95" height="95.09" />
     <rect class="mesa-2-cls-64" x="880.37" y="3564.9" width="429.95" height="95.09" />
@@ -18723,7 +18723,7 @@
     <rect class="mesa-2-cls-64" x="65.42" y="9571.92" width="429.95" height="95.09" />
     <text class="mesa-2-cls-60" transform="translate(75.9683 9544.722)"><tspan x="0" y="0">Su prisión a medida:</tspan><tspan x="0" y="98">La </tspan><tspan class="mesa-2-cls-152" x="104.52" y="98">c</tspan><tspan class="mesa-2-cls-134" x="142.98" y="98">a</tspan><tspan x="187.19" y="98">ted</tspan><tspan class="mesa-2-cls-144" x="309.42" y="98">r</tspan><tspan x="343.64" y="98">al</tspan></text>
     <text class="mesa-2-cls-151" transform="translate(65.418 9453.7404)"><tspan class="mesa-2-cls-106" x="0" y="0">| </tspan><tspan class="mesa-2-cls-57" x="28.19" y="0">La reclusión</tspan></text>
-    <g>
+    <g data-hito="2-2 12544">
       <text class="mesa-2-cls-56" transform="translate(1099.71 12597.6234)"><tspan x="0" y="0">Intervenir y trasladar</tspan></text>
       <g>
         <path class="mesa-2-cls-57" d="M1106.12,12622.39c-.08.53-.13,1.12-.15,1.7v3.39h2.57c.55-.02.72-.08.89-.19.3-.47.47-.89.61-1.48h.76c-.08,1.42-.06,2.99,0,4.43h-.76c-.11-.49-.28-1.04-.49-1.44-.36-.13-.7-.17-1.34-.19h-2.25v3.12c.04.72.08,1.46.19,2.16h4.41c.32-.55.85-1.97.98-2.61l1.12.15c-.19.91-.47,2.69-.49,3.58h-7.21c-.93,0-1.49.02-2.42.04v-.76c.49-.11.83-.21,1.23-.47.17-.68.21-1.27.28-2.35v-7.3c-.02-.57-.08-1.04-.19-1.55-.47-.28-.85-.45-1.44-.59v-.74h9.4c-.06.74-.15,2.18-.11,3.14h-.4l-.87-.13c-.02-.53-.13-1.38-.32-1.91h-4.01Z" />
@@ -18894,16 +18894,16 @@
         <path class="mesa-2-cls-57" d="M1176.11,12734.55c.85,0,1.31.51,1.31,1.21,0,.66-.42,1.23-1.27,1.23-.89,0-1.32-.53-1.32-1.21s.49-1.23,1.27-1.23Z" />
       </g>
       <g class="mesa-2-cls-78">
-        <path class="mesa-2-cls-106" d="M1066.21,12552.2c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" />
+        <path class="mesa-2-cls-106" d="M1066.21,12552.2c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" data-trazo="2-2" />
       </g>
       <text class="mesa-2-cls-62" transform="translate(1100.5469 12547.5975)"><tspan x="0" y="0">Julio de 1992</tspan></text>
     </g>
-    <g>
+    <g data-hito="2-2 12252">
       <text class="mesa-2-cls-56" transform="translate(1099.7097 12305.3682)"><tspan x="0" y="0">Asesinatos dentro de la prisión</tspan></text>
       <text class="mesa-2-cls-54" transform="translate(1101.7117 12342.7529)"><tspan x="0" y="0">Fernando Galeano y Gerardo «Kiko» Moncada </tspan><tspan x="0" y="25.46">son asesinados dentro de La Catedral.</tspan></text>
       <g class="mesa-2-cls-79">
-        <line class="mesa-2-cls-3" x1="1066.21" y1="12251.94" x2="1066.21" y2="12989.98" />
-        <path class="mesa-2-cls-106" d="M1066.21,12259.94c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" />
+        <line class="mesa-2-cls-3" x1="1066.21" y1="12251.94" x2="1066.21" y2="12989.98" data-trazo="2-2" />
+        <path class="mesa-2-cls-106" d="M1066.21,12259.94c4.42,0,8-3.58,8-8s-3.58-8-8-8-8,3.58-8,8,3.58,8,8,8" data-trazo="2-2" />
       </g>
       <text class="mesa-2-cls-62" transform="translate(1100.5466 12255.3425)"><tspan x="0" y="0">Julio de 1992</tspan></text>
     </g>
