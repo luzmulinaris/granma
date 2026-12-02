@@ -1,3 +1,5 @@
+const formatoTotal = new Intl.NumberFormat('es-AR', { useGrouping: true });
+
 const tramo = (y, inicio, fin) => Math.max(0, Math.min(1, (y - inicio) / (fin - inicio)));
 
 export function prepararGraficosCierre(svg) {
@@ -14,11 +16,24 @@ export function prepararGraficosCierre(svg) {
     };
   });
 
+  const [cifra, ...total] = svg.querySelectorAll('[data-total-operativo]');
+  const { x, y, height } = cifra.getBBox();
+  const contador = document.createElementNS(svg.namespaceURI, 'text');
+  contador.setAttribute('x', String(x));
+  contador.setAttribute('y', String(y + height));
+  contador.setAttribute('font-size', String(height * 1.4));
+  contador.setAttribute('class', cifra.getAttribute('class'));
+  contador.setAttribute('data-contador-operativo', '');
+  contador.setAttribute('aria-hidden', 'true');
+  contador.style.fontFamily = 'var(--f-sans)';
+  contador.style.fontVariantNumeric = 'tabular-nums';
+  cifra.after(contador);
+
   return {
+    contador, cifra, total,
     barras, linea, inicio: Math.min(...barras.map(({ y }) => y)),
     inicioLinea: Number(linea.getAttribute('x1')),
     finLinea: Number(linea.getAttribute('x2')),
-    total: [...svg.querySelectorAll('[data-total-operativo]')],
   };
 }
 
@@ -47,6 +62,14 @@ export function animarGraficosCierre(graficos, posicion, altoVentana, reducido) 
 
 function dibujar(graficos, tiempo) {
   const total = tramo(tiempo, 0, 420);
+  const cuenta = tramo(tiempo, 0, 1020);
+  const valor = Math.round(15000 * (1 - (1 - cuenta) ** 2));
+  const { contador, cifra } = graficos;
+  const numero = formatoTotal.format(valor);
+  if (contador.textContent !== numero) contador.textContent = numero;
+  contador.style.opacity = cuenta === 1 ? 0 : total;
+  contador.style.translate = `0 ${(1 - total) * 22}px`;
+  cifra.style.opacity = cuenta === 1 ? 1 : 0;
   for (const pieza of graficos.total) {
     pieza.style.opacity = total;
     pieza.style.translate = `0 ${(1 - total) * 22}px`;
