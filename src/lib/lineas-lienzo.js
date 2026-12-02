@@ -81,7 +81,11 @@ export function prepararLineas(svg, parte) {
       entrada.removeAttribute('data-trazo');
       entrada.setAttribute('y1', String(linea.inicio));
       entrada.setAttribute('y2', String(primerHito));
-      segmento.before(entrada);
+      // El recorte de Illustrator alrededor del primer punto no cubre
+      // la extensión hacia la portada. Dibujala en la capa del relato.
+      let capa = segmento;
+      while (capa.parentElement.parentElement !== svg) capa = capa.parentElement;
+      capa.before(entrada);
       linea.trazos.push(entrada);
     }
     linea.fin = Math.max(...linea.hitos.map(({ y, boton }) => y + (boton ? 175 : 42)));
