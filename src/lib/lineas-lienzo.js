@@ -1,14 +1,4 @@
 const SVG = 'http://www.w3.org/2000/svg';
-// Punto de entrada de cada línea, justo debajo de la bajada de su portada.
-const INICIOS_TRAS_PORTADA = {
-  '1-1': 2690,
-  '1-2': 5200,
-  '2-1': 685,
-  '2-2': 10960,
-  '3-1': 7510,
-  '3-2': 12720,
-};
-
 const limitar = (valor) => Math.max(0, Math.min(1, valor));
 
 export function contenidoDelHito(nodo) {
@@ -53,8 +43,7 @@ export function prepararLineas(svg, parte) {
   }
 
   for (const [clave, linea] of lineas) {
-    const primerHito = Math.min(...linea.hitos.map(({ y }) => y));
-    linea.inicio = INICIOS_TRAS_PORTADA[clave] ?? primerHito;
+    linea.inicio = Math.min(...linea.hitos.map(({ y }) => y));
     const recorte = document.createElementNS(SVG, 'clipPath');
     recorte.id = `recorrido-linea-${clave}`;
     linea.ventana = document.createElementNS(SVG, 'rect');
@@ -73,20 +62,6 @@ export function prepararLineas(svg, parte) {
         tramo.after(salida);
         linea.trazos.push(salida);
       }
-    }
-    // Extendemos el trazo hacia la portada en la misma columna de los hitos.
-    const segmento = linea.trazos.find((trazo) => trazo.localName === 'line');
-    if (segmento && linea.inicio < primerHito) {
-      const entrada = segmento.cloneNode(false);
-      entrada.removeAttribute('data-trazo');
-      entrada.setAttribute('y1', String(linea.inicio));
-      entrada.setAttribute('y2', String(primerHito));
-      // El recorte de Illustrator alrededor del primer punto no cubre
-      // la extensión hacia la portada. Dibujala en la capa del relato.
-      let capa = segmento;
-      while (capa.parentElement.parentElement !== svg) capa = capa.parentElement;
-      capa.before(entrada);
-      linea.trazos.push(entrada);
     }
     linea.fin = Math.max(...linea.hitos.map(({ y, boton }) => y + (boton ? 175 : 42)));
     for (const trazo of linea.trazos) {
@@ -108,7 +83,7 @@ export function animarLineas(lineas, entrada, reducido) {
 
     // El primer segmento entra hacia arriba. A partir del primer punto
     // el extremo inferior acompaña el avance por los hitos.
-    const apareciendo = limitar((posicion - inicio + 96) / 96);
+    const apareciendo = limitar((posicion - inicio + 62) / 104);
     const borde = inicio + 35 - apareciendo * 49;
     const extremo = Math.max(inicio + 35, posicion + (linea.sigueScroll ? 0 : 24));
     ventana.setAttribute('y', String(borde));
