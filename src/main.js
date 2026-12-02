@@ -1,5 +1,6 @@
 import './styles/main.css';
 import './styles/lienzo.css';
+import { animarUbicacion, prepararUbicacion } from './lib/animar-ubicacion.js';
 import { animarTequendama, prepararTequendama } from './lib/animar-tequendama.js';
 import { animarPrision, prepararPrision } from './lib/animar-prision.js';
 import { animarLineas, prepararLineas } from './lib/lineas-lienzo.js';
@@ -84,7 +85,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -102,6 +103,7 @@ async function cargarMesa(mesa, numero) {
   mesa.lineas = prepararLineas(svg, mesa.parte);
   mesa.prision = prepararPrision(svg);
   mesa.hotel = prepararTequendama(svg);
+  mesa.ubicacion = prepararUbicacion(svg);
   const camino = svg.querySelector('[data-ruta-catedral]');
   if (camino) {
     const { y, height } = camino.getBBox();
@@ -125,13 +127,14 @@ let cuadro = 0;
 
 function actualizarLienzo() {
   cuadro = 0;
-  for (const { lineas, portadas, ruta, prision, hotel, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
     animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, entrada);
     if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
+    if (ubicacion) animarUbicacion(ubicacion, entrada, movimientoReducido.matches);
     for (const portada of portadas) {
       const { grupo, inicio, fin, boton } = portada;
       const recorrido = Math.max(0, fin - inicio - 1080);

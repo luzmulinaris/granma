@@ -13,6 +13,7 @@ export function prepararLineas(svg, parte) {
   for (const nodo of svg.querySelectorAll('[data-hito]')) {
     const [clave, posicion] = nodo.dataset.hito.split(' ');
     if (!lineas.has(clave)) lineas.set(clave, { hitos: [], alcance: -Infinity });
+    if (nodo.hasAttribute('data-linea-ubicacion')) lineas.get(clave).sigueScroll = true;
     const boton = nodo.dataset.evento
       ? parte.querySelector(`[data-reconstruccion="${nodo.dataset.evento}"]`)
       : null;
@@ -46,7 +47,7 @@ export function prepararLineas(svg, parte) {
 export function animarLineas(lineas, entrada, reducido) {
   for (const linea of lineas) {
     const { inicio, ventana, hitos } = linea;
-    const alcance = Math.max(linea.alcance, entrada);
+    const alcance = linea.sigueScroll ? entrada : Math.max(linea.alcance, entrada);
     const posicion = reducido ? linea.fin : Math.min(alcance, linea.fin);
     if (linea.anterior === posicion) continue;
     linea.alcance = alcance;
@@ -56,7 +57,7 @@ export function animarLineas(lineas, entrada, reducido) {
     // el extremo inferior acompaña el avance por los hitos.
     const apareciendo = limitar((posicion - inicio + 96) / 96);
     const borde = inicio + 35 - apareciendo * 49;
-    const extremo = Math.max(inicio + 35, posicion + 24);
+    const extremo = Math.max(inicio + 35, posicion + (linea.sigueScroll ? 0 : 24));
     ventana.setAttribute('y', String(borde));
     ventana.setAttribute('height', String(apareciendo * (extremo - borde)));
 

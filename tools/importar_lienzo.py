@@ -146,6 +146,12 @@ def marcar_tequendama(objetos):
     objetos[136].set("data-detalle-hotel", "")
 
 
+def marcar_ubicacion(objetos):
+    objetos[55].set("data-linea-ubicacion", "")
+    for indice, fase in ((56, "base"), (57, "manzanas"), (59, "sitios"), (132, "exacta")):
+        objetos[indice].set("data-plano-ubicacion", fase)
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
@@ -178,6 +184,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
         marcar_tequendama(objetos)
+        marcar_ubicacion(objetos)
         objetos[76].attrib.update({
             "data-reproducir": "", "role": "button", "tabindex": "0",
             "aria-label": "Escuchar la grabación de la última llamada", "aria-pressed": "false",
