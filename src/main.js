@@ -1,5 +1,6 @@
 import './styles/main.css';
 import './styles/lienzo.css';
+import { animarPrision, prepararPrision } from './lib/animar-prision.js';
 import { animarLineas, prepararLineas } from './lib/lineas-lienzo.js';
 
 const mesas = [
@@ -82,7 +83,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -98,6 +99,7 @@ async function cargarMesa(mesa, numero) {
   mesa.parte.prepend(svg);
   colocarReconstrucciones(svg, mesa.parte);
   mesa.lineas = prepararLineas(svg, mesa.parte);
+  mesa.prision = prepararPrision(svg);
   const camino = svg.querySelector('[data-ruta-catedral]');
   if (camino) {
     const { y, height } = camino.getBBox();
@@ -118,11 +120,12 @@ let cuadro = 0;
 
 function actualizarLienzo() {
   cuadro = 0;
-  for (const { lineas, portadas, ruta, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
     animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, entrada);
+    if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
     for (const portada of portadas) {
       const { grupo, inicio, fin } = portada;
       const recorrido = Math.max(0, fin - inicio - 1080);

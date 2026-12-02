@@ -113,6 +113,19 @@ def exportar_imagen(referencia, destino, imagenes):
     return nombre
 
 
+def marcar_prision(objetos):
+    objetos[70].set("data-giro-prision", "")
+    objetos[8].set("data-zoom-prision", "")
+    objetos[71].set("data-circulo-prision", "")
+    for escena in (69, 9):
+        objetos[escena].set("data-carteles-prision", "")
+        carteles = ([0, 1, 8, 9, 10], [2, 3, 11, 12, 13],
+                    [4, 5, 14, 15, 16, 17], [6, 7, 18, 19, 20, 21])
+        for orden, piezas in enumerate(carteles):
+            for pieza in piezas:
+                objetos[escena][pieza].set("data-cartel", str(orden))
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
@@ -137,6 +150,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
             objetos[indice].set("data-tipo", tipo)
 
     if numero == 2:
+        marcar_prision(objetos)
         objetos[55].set("data-ruta-catedral", "")
         # Deja espacio entre la foto fija y el encabezado del mapa.
         objetos[47].set("transform", "translate(108.2744 3729.755) scale(.8048)")
