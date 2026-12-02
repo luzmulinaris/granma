@@ -79,10 +79,25 @@ export function prepararPrision(svg) {
   const interior = crear('g');
   const planta = crear('g');
   planta.setAttribute('transform', `translate(0 ${-FIN})`);
-  for (const nodo of svg.querySelectorAll('[data-interior-prision]')) {
-    planta.append(referenciar(nodo));
+  const piezasInterior = [...svg.querySelectorAll('[data-interior-prision]')];
+  const [, anotaciones, tituloOriginal, ...marcas] = piezasInterior;
+  const tituloInterior = tituloOriginal.cloneNode(true);
+  tituloInterior.removeAttribute('data-interior-prision');
+  tituloInterior.removeAttribute('data-titulo-entrada');
+  tituloInterior.removeAttribute('data-barrido-titulo');
+  for (const nodo of piezasInterior) {
+    planta.append(nodo === tituloOriginal ? tituloInterior : referenciar(nodo));
     original(nodo);
   }
+  const [bordeJacuzzi, detalle, fondoJuegos, bordeJuegos, textoJuegos, fondoJacuzzi, textoJacuzzi] = anotaciones.children;
+  const piezas = [...detalle.children];
+  const cartelesInterior = [
+    [piezas[0], ...piezas.slice(5, 8), marcas[0]],
+    [piezas[1], ...piezas.slice(8, 11), marcas[1]],
+    [piezas[2], ...piezas.slice(11, 14), marcas[2]],
+    [piezas[3], fondoJacuzzi, bordeJacuzzi, textoJacuzzi, marcas[3]],
+    [piezas[4], fondoJuegos, bordeJuegos, textoJuegos, marcas[4]],
+  ];
   interior.append(planta);
 
   marco.append(modelo, interior);
@@ -93,15 +108,20 @@ export function prepararPrision(svg) {
   const { x, width } = giro.getBBox();
   const reclusos = [...svg.querySelectorAll('[data-recluso]')];
   return { fondo, bases, escena, ventana, modelo, exterior, etiquetas, habitacion, interior,
+    tituloInterior, cartelesInterior,
     centroX, centroY, ejeGiro: x + width / 2, fuentes, reclusos };
 }
 
 export function animarPrision(prision, posicion, altoVentana, reducido) {
   if (prision.reducido !== reducido) {
     prision.reducido = reducido;
+    prision.avance = undefined;
     for (const fuente of prision.fuentes) fuente.style.opacity = reducido ? 1 : 0;
     prision.fondo.hidden = reducido;
     for (const base of prision.bases) base.style.visibility = reducido ? '' : 'hidden';
+    if (reducido) {
+      for (const pieza of prision.cartelesInterior.flat()) pieza.style.removeProperty('opacity');
+    }
   }
 
   if (!reducido) {
@@ -147,6 +167,14 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
       prision.interior.setAttribute('transform',
         `translate(960 480) scale(${escalaInterior}) translate(-960 -480)`);
       prision.interior.style.opacity = fundido;
+      const barrido = tramo(avance, 7740, 7900);
+      prision.tituloInterior.style.clipPath = barrido === 1 ? '' :
+        `inset(-2px ${(1 - barrido) * 100}% -2px -2px) fill-box`;
+      for (const [indice, cartel] of prision.cartelesInterior.entries()) {
+        const inicio = 7900 + indice * 82;
+        const aparicion = tramo(avance, inicio, inicio + 115);
+        for (const pieza of cartel) pieza.style.opacity = aparicion;
+      }
     }
   }
 
