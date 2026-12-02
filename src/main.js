@@ -32,6 +32,7 @@ const mesas = [
 const historia = document.querySelector('#historia');
 const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)');
 const baseLienzo = new URL(`${import.meta.env.BASE_URL}lienzo/`, document.baseURI);
+const cabecera = document.querySelector('.cabecera-lienzo');
 const botonIndice = document.querySelector('#boton-indice');
 const indice = document.querySelector('#indice');
 const lista = indice.querySelector('ol');
@@ -42,7 +43,23 @@ function ubicar(elemento, x, y) {
   return elemento;
 }
 
+let referenciaCabecera = Math.max(0, window.scrollY);
+
+function actualizarCabecera() {
+  const y = Math.max(0, window.scrollY);
+  const cambio = y - referenciaCabecera;
+  if (y <= 8 || !indice.inert) {
+    cabecera.classList.remove('oculta');
+  } else if (Math.abs(cambio) >= 8) {
+    cabecera.classList.toggle('oculta', cambio > 0);
+  } else {
+    return;
+  }
+  referenciaCabecera = y;
+}
+
 function abrirIndice(abrir) {
+  if (abrir) cabecera.classList.remove('oculta');
   indice.classList.toggle('abierto', abrir);
   indice.inert = !abrir;
   botonIndice.setAttribute('aria-expanded', String(abrir));
@@ -134,6 +151,7 @@ let cuadro = 0;
 
 function actualizarLienzo() {
   cuadro = 0;
+  actualizarCabecera();
   for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
@@ -289,4 +307,5 @@ historia.addEventListener('click', iniciarVisor);
 document.documentElement.classList.add('listo');
 if (location.hash) {
   document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  referenciaCabecera = Math.max(0, window.scrollY);
 }

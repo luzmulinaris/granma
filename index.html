@@ -18,8 +18,13 @@
     <link rel="stylesheet" href="https://use.typekit.net/cvo6lyf.css" />
   </head>
   <body>
-    <button class="boton-indice-lienzo" id="boton-indice" type="button"
-      aria-label="Abrir índice" aria-expanded="false" aria-controls="indice"></button>
+    <header class="cabecera-lienzo">
+      <button class="boton-indice-lienzo" id="boton-indice" type="button"
+        aria-label="Abrir índice" aria-expanded="false" aria-controls="indice">
+        <span aria-hidden="true"></span>
+      </button>
+      <img class="logo-lienzo" src="/svg/granma-cabecera.svg" alt="Granma" width="500" height="145" />
+    </header>
 
     <nav class="indice" id="indice" aria-label="Índice de núcleos" inert>
       <ol class="indice__lista"></ol>
