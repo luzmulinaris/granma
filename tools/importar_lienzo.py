@@ -252,6 +252,9 @@ def exportar_mesa(origen, destino, numero, imagenes):
             raiz[2].insert(posicion, envoltorio)
 
     if numero == 1:
+        for capa in raiz[3]:
+            if capa.get("transform") == "translate(-73.9405 3202.506) scale(1.2034 1.4293)":
+                capa.set("transform", "translate(-73.9405 3202.506) scale(1.2034 1.4553)")
         marcar_grafico_consecuencias(objetos)
         objetos[12].set("data-retrato-portada", "")
         objetos[14].set("data-retrato-introduccion", "")
