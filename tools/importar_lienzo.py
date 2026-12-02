@@ -135,6 +135,17 @@ def marcar_prision(objetos):
         reclusos.append(ficha)
 
 
+def marcar_tequendama(objetos):
+    for orden, (trazo, cartel) in enumerate(((objetos[61], objetos[63]),
+                                             (objetos[62], objetos[64]),
+                                             tuple(objetos[136]))):
+        trazo.set("data-linea-hotel", str(orden))
+        cartel.set("data-cartel-hotel", str(orden))
+    objetos[134].set("data-conector-hotel", "")
+    objetos[135].set("data-zoom-hotel", "")
+    objetos[136].set("data-detalle-hotel", "")
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     prefijo = f"mesa-{numero}-"
@@ -166,6 +177,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
 
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
+        marcar_tequendama(objetos)
         objetos[76].attrib.update({
             "data-reproducir": "", "role": "button", "tabindex": "0",
             "aria-label": "Escuchar la grabación de la última llamada", "aria-pressed": "false",

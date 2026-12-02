@@ -3682,20 +3682,20 @@
       </g>
     </g>
     <image width="1024" height="1536" transform="translate(818.368 4236.8177) scale(1.24)" data-imagen="d0c6bea7593502a5.webp" />
-    <g>
+    <g data-linea-hotel="0">
       <polyline class="mesa-3-cls-3" points="960 4859.84 1009.89 4798.78 1438.73 4798.78" />
       <rect class="mesa-3-cls-120" x="1424.19" y="4784.24" width="29.08" height="29.08" />
     </g>
-    <g>
+    <g data-linea-hotel="1">
       <polyline class="mesa-3-cls-3" points="977 4991.88 1076.91 4859.84 1438.73 4859.84" />
       <rect class="mesa-3-cls-120" x="1424.19" y="4845.3" width="29.08" height="29.08" />
     </g>
-    <g>
+    <g data-cartel-hotel="0">
       <rect class="mesa-3-cls-150" x="756.57" y="4834.69" width="223.08" height="50.3" />
       <rect class="mesa-3-cls-17" x="756.57" y="4834.69" width="223.08" height="50.3" />
       <text class="mesa-3-cls-51" transform="translate(768.1339 4866.6933)"><tspan class="mesa-3-cls-197" x="0" y="0">F</tspan><tspan x="10.93" y="0">amilia de Es</tspan><tspan class="mesa-3-cls-171" x="136.93" y="0">c</tspan><tspan class="mesa-3-cls-140" x="148.59" y="0">obar</tspan></text>
     </g>
-    <g>
+    <g data-cartel-hotel="1">
       <rect class="mesa-3-cls-150" x="743.12" y="4966.73" width="249.98" height="50.3" />
       <rect class="mesa-3-cls-17" x="743.12" y="4966.73" width="249.98" height="50.3" />
       <text class="mesa-3-cls-51" transform="translate(754.6842 4998.7363)"><tspan class="mesa-3-cls-216" x="0" y="0">P</tspan><tspan x="12.83" y="0">olicía de </tspan><tspan class="mesa-3-cls-167" x="107.87" y="0">C</tspan><tspan x="123.18" y="0">olombia</tspan></text>
@@ -3975,19 +3975,19 @@
       </g>
     </g>
     <text class="mesa-3-cls-68" transform="translate(115.7621 2881.5843)"><tspan x="0" y="0">Quiénes iban detrás de </tspan><tspan class="mesa-3-cls-259" x="406.55" y="0">E</tspan><tspan x="427.75" y="0">s</tspan><tspan class="mesa-3-cls-231" x="445.55" y="0">c</tspan><tspan x="463.11" y="0">obar</tspan></text>
-    <polyline class="mesa-3-cls-12" points="1477.85 5896.71 1443.65 4869.22 952.67 5770.36" />
-    <g>
+    <polyline class="mesa-3-cls-12" points="1477.85 5896.71 1443.65 4869.22 952.67 5770.36" data-conector-hotel="" />
+    <g data-zoom-hotel="">
       <circle class="mesa-3-cls-105" cx="1090.71" cy="6326.78" r="601.96" />
       <g class="mesa-3-cls-90">
         <image width="1024" height="1536" transform="translate(624.0977 5612.3294) scale(.9654)" data-imagen="244d5f5565fd7f81.webp" />
       </g>
     </g>
-    <g>
-      <g>
+    <g data-detalle-hotel="">
+      <g data-linea-hotel="2">
         <polyline class="mesa-3-cls-3" points="553.78 6546.36 671.86 6390.32 897.2 6390.32" />
         <rect class="mesa-3-cls-120" x="880.02" y="6373.14" width="34.37" height="34.37" />
       </g>
-      <g>
+      <g data-cartel-hotel="2">
         <rect class="mesa-3-cls-150" x="315.11" y="6525.31" width="295.4" height="100.28" />
         <rect class="mesa-3-cls-17" x="315.11" y="6525.31" width="295.4" height="100.28" />
         <text class="mesa-3-cls-52" transform="translate(328.7756 6563.1307)"><tspan x="0" y="0">La polícia intervino</tspan><tspan x="0" y="38.55">sus líneas telefónicas</tspan></text>
