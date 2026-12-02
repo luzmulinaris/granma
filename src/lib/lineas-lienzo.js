@@ -1,5 +1,50 @@
 const SVG = 'http://www.w3.org/2000/svg';
 const limitar = (valor) => Math.max(0, Math.min(1, valor));
+// Coordenadas del primer hito, con margen para la bajada de cada portada.
+const PRIMEROS_HITOS = {
+  '1-1': 2745,
+  '1-2': 5360,
+  '2-1': 800,
+  '2-2': 11115,
+  '3-1': 8260,
+};
+
+function adelantarPrimerHito(svg, linea, inicio) {
+  const posicionOriginal = linea.inicio;
+  const desplazamiento = inicio - posicionOriginal;
+  const segmento = linea.trazos.find((trazo) => trazo.localName === 'line');
+  if (!segmento || desplazamiento >= 0) return;
+  for (const hito of linea.hitos.filter(({ y }) => y === posicionOriginal)) {
+    hito.y = inicio;
+    for (const pieza of [...hito.contenido, hito.foto].filter(Boolean)) {
+      const grupo = document.createElementNS(SVG, 'g');
+      grupo.setAttribute('transform', `translate(0 ${desplazamiento})`);
+      svg.append(grupo);
+      grupo.append(pieza);
+    }
+    if (hito.boton) {
+      hito.boton.style.marginTop = `calc(var(--unidad-lienzo) * ${desplazamiento})`;
+    }
+  }
+  const punto = linea.trazos.find((trazo) => {
+    if (trazo.localName !== 'path') return false;
+    const { y, height } = trazo.getBBox();
+    return Math.abs(y + height / 2 - posicionOriginal) < 4;
+  });
+  if (punto) {
+    const marco = document.createElementNS(SVG, 'g');
+    svg.append(marco);
+    marco.append(punto);
+    punto.setAttribute('transform', `translate(0 ${desplazamiento})`);
+    linea.trazos[linea.trazos.indexOf(punto)] = marco;
+  }
+  const extension = segmento.cloneNode(false);
+  extension.setAttribute('y1', String(inicio));
+  extension.setAttribute('y2', String(posicionOriginal + 2));
+  svg.append(extension);
+  linea.trazos.push(extension);
+  linea.inicio = inicio;
+}
 
 export function contenidoDelHito(nodo) {
   if (nodo.hasAttribute('data-trazo')) return [];
@@ -51,6 +96,7 @@ export function prepararLineas(svg, parte) {
     recorte.append(linea.ventana);
     svg.querySelector('defs').append(recorte);
     linea.trazos = [...svg.querySelectorAll(`[data-trazo="${clave}"]`)];
+    if (clave in PRIMEROS_HITOS) adelantarPrimerHito(svg, linea, PRIMEROS_HITOS[clave]);
     if (linea.sigueScroll) {
       // La línea continúa debajo de la bajada de «La última señal».
       const tramo = linea.trazos.find((nodo) => nodo.localName === 'line'

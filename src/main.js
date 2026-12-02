@@ -107,7 +107,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
+  return { parte, lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -120,6 +120,7 @@ async function cargarMesa(mesa, numero) {
   svg.querySelectorAll('[data-imagen]').forEach((imagen) => {
     imagen.setAttribute('href', new URL(imagen.dataset.imagen, baseLienzo).href);
   });
+  svg.dataset.mesa = `mesa-${numero}`;
   mesa.parte.prepend(svg);
   colocarReconstrucciones(svg, mesa.parte);
   mesa.lineas = prepararLineas(svg, mesa.parte);
@@ -173,10 +174,42 @@ async function cargarMesa(mesa, numero) {
   mesa.audio = icono ? colocarAudio(mesa.parte, icono) : null;
   const botonAudio = mesa.audio?.boton;
   const portadaAudio = icono?.closest('[data-fija]');
-  mesa.portadas = [...svg.querySelectorAll('[data-fija]')].map((grupo) => {
-    const [inicio, fin] = grupo.dataset.fija.split(' ').map(Number);
-    return { grupo, inicio, fin, anterior: 0, boton: grupo === portadaAudio ? botonAudio : null };
-  });
+  fijarPortadas(svg, portadaAudio, botonAudio);
+}
+
+function fijarPortadas(svg, portadaAudio, botonAudio) {
+  const espacioSVG = svg.namespaceURI;
+  const capas = new Map();
+  const definiciones = svg.querySelector('defs');
+  for (const [indice, grupo] of [...svg.querySelectorAll('[data-fija]')].entries()) {
+    const rango = grupo.dataset.fija;
+    const [inicio, fin] = rango.split(' ').map(Number);
+    if (!capas.has(rango)) {
+      const recorrido = document.createElement('div');
+      recorrido.className = 'recorrido-portada';
+      recorrido.style.setProperty('--inicio-portada', inicio);
+      recorrido.style.setProperty('--duracion-portada', fin - inicio);
+      const fija = document.createElement('div');
+      fija.className = 'portada-fija';
+      const ilustracion = document.createElementNS(espacioSVG, 'svg');
+      ilustracion.setAttribute('viewBox', `0 ${inicio} 1920 1080`);
+      ilustracion.setAttribute('aria-hidden', 'true');
+      fija.append(ilustracion);
+      recorrido.append(fija);
+      svg.parentElement.append(recorrido);
+      capas.set(rango, { fija, ilustracion });
+    }
+    const { fija, ilustracion } = capas.get(rango);
+    grupo.id = `${svg.dataset.mesa}-portada-${indice}`;
+    const copia = document.createElementNS(espacioSVG, 'use');
+    copia.setAttribute('href', `#${grupo.id}`);
+    definiciones.append(grupo);
+    ilustracion.append(copia);
+    if (grupo === portadaAudio && botonAudio) {
+      botonAudio.style.marginTop = `calc(var(--unidad-lienzo) * ${-inicio})`;
+      fija.append(botonAudio);
+    }
+  }
 }
 
 let escala = 1;
@@ -185,7 +218,7 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, fuga, origen } of partes) {
+  for (const { lineas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, fuga, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const altoVentana = window.innerHeight / escala;
     const entrada = posicion + altoVentana * 0.78;
@@ -221,15 +254,6 @@ function actualizarLienzo() {
         version.texto.style.opacity = avance;
         version.texto.style.translate = `0 ${(1 - avance) * 28}px`;
       }
-    }
-    for (const portada of portadas) {
-      const { grupo, inicio, fin, boton } = portada;
-      const recorrido = Math.max(0, fin - inicio - 1080);
-      const avance = movimientoReducido.matches ? 0 : Math.max(0, Math.min(posicion - inicio, recorrido));
-      if (avance === portada.anterior) continue;
-      grupo.setAttribute('transform', `translate(0 ${avance})`);
-      if (boton) boton.style.translate = `0 calc(var(--unidad-lienzo) * ${avance})`;
-      portada.anterior = avance;
     }
   }
 }
