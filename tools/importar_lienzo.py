@@ -39,6 +39,8 @@ PORTADAS = {
     ],
 }
 
+FOTOS_HITOS = {116: "lara", 72: "cano", 74: "galan", 75: "espectador", 76: "avianca", 78: "das"}
+
 RECONSTRUCCIONES = {
     51: ("lara", "asesinato"),
     71: ("cano", "asesinato"),
@@ -236,6 +238,8 @@ def exportar_mesa(origen, destino, numero, imagenes):
         raiz[2].insert(list(raiz[2]).index(objetos[14]), objetos[90])
         for indice in range(80, 86):
             raiz[2].remove(objetos[indice])
+        for indice, nombre in FOTOS_HITOS.items():
+            objetos[indice].set("data-foto-hito", nombre)
         for indice, (nombre, tipo) in RECONSTRUCCIONES.items():
             objetos[indice].set("data-evento", nombre)
             objetos[indice].set("data-tipo", tipo)

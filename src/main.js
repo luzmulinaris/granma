@@ -5,7 +5,7 @@ import './styles/lienzo.css';
 import { animarUbicacion, prepararUbicacion } from './lib/animar-ubicacion.js';
 import { animarTequendama, prepararTequendama } from './lib/animar-tequendama.js';
 import { animarPrision, prepararPrision } from './lib/animar-prision.js';
-import { animarLineas, prepararLineas } from './lib/lineas-lienzo.js';
+import { animarLineas, contenidoDelHito, limitesDelTexto, prepararLineas } from './lib/lineas-lienzo.js';
 
 const mesas = [
   { alto: 12173.84, capitulos: [
@@ -321,9 +321,10 @@ function colocarReconstrucciones(svg, parte) {
     control.setAttribute('aria-haspopup', 'dialog');
     control.textContent = `Ver cómo ocurrió el ${texto.dataset.tipo}`;
 
+    const contenido = contenidoDelHito(texto);
     function ubicarDebajoDelTexto() {
-      const { y, height } = texto.getBBox();
-      ubicar(control, 1100, y + height + 14);
+      const fin = Math.max(...contenido.map((pieza) => limitesDelTexto(pieza).fin));
+      ubicar(control, 1100, fin + 26);
     }
 
     ubicarDebajoDelTexto();

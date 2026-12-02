@@ -11,10 +11,25 @@ const INICIOS_TRAS_PORTADA = {
 
 const limitar = (valor) => Math.max(0, Math.min(1, valor));
 
-function contenidoDelHito(nodo) {
+export function contenidoDelHito(nodo) {
   if (nodo.hasAttribute('data-trazo')) return [];
   if (!nodo.querySelector('[data-trazo]')) return [nodo];
   return [...nodo.children].flatMap(contenidoDelHito);
+}
+
+export function limitesDelTexto(pieza) {
+  const { y, height } = pieza.getBBox();
+  const matriz = pieza.transform.baseVal.consolidate()?.matrix;
+  return {
+    inicio: matriz ? y * matriz.d + matriz.f : y,
+    fin: matriz ? (y + height) * matriz.d + matriz.f : y + height,
+  };
+}
+
+function revelar(pieza, avance, desplazamiento) {
+  pieza.style.opacity = avance;
+  pieza.style.visibility = avance > 0 ? '' : 'hidden';
+  pieza.style.translate = desplazamiento;
 }
 
 export function prepararLineas(svg, parte) {
@@ -27,10 +42,13 @@ export function prepararLineas(svg, parte) {
     const boton = nodo.dataset.evento
       ? parte.querySelector(`[data-reconstruccion="${nodo.dataset.evento}"]`)
       : null;
+    const contenido = contenidoDelHito(nodo);
+    const foto = boton ? svg.querySelector(`[data-foto-hito="${nodo.dataset.evento}"]`) : null;
+    if (boton) contenido.sort((a, b) => limitesDelTexto(a).inicio - limitesDelTexto(b).inicio);
     lineas.get(clave).hitos.push({
       y: Number(posicion),
-      contenido: contenidoDelHito(nodo),
-      boton,
+      contenido,
+      boton, foto,
     });
   }
 
@@ -54,7 +72,7 @@ export function prepararLineas(svg, parte) {
       segmento.before(entrada);
       linea.trazos.push(entrada);
     }
-    linea.fin = Math.max(...linea.hitos.map(({ y }) => y + 42));
+    linea.fin = Math.max(...linea.hitos.map(({ y, boton }) => y + (boton ? 175 : 42)));
     for (const trazo of linea.trazos) {
       const { y, height } = trazo.getBBox();
       linea.fin = Math.max(linea.fin, y + height + 4);
@@ -82,19 +100,19 @@ export function animarLineas(lineas, entrada, reducido) {
     ventana.setAttribute('y', String(borde));
     ventana.setAttribute('height', String(apareciendo * (extremo - borde)));
 
-    for (const { y, contenido, boton } of hitos) {
+    for (const { y, contenido, boton, foto } of hitos) {
       const progreso = limitar((posicion - y + 62) / 104);
-      const visible = progreso > 0 ? '' : 'hidden';
-      const subida = (1 - progreso) * 44;
-      for (const pieza of contenido) {
-        pieza.style.opacity = progreso;
-        pieza.style.visibility = visible;
-        pieza.style.translate = `0 ${subida}px`;
-      }
+      contenido.forEach((pieza, indice) => {
+        const avance = boton ? limitar((posicion - y + 62 - indice * 42) / 104) : progreso;
+        revelar(pieza, avance, `0 ${(1 - avance) * 44}px`);
+      });
       if (boton) {
-        boton.style.opacity = progreso;
-        boton.style.visibility = visible;
-        boton.style.translate = `0 calc(var(--unidad-lienzo) * ${subida})`;
+        const avance = limitar((posicion - y + 62 - contenido.length * 42) / 80);
+        revelar(boton, avance, `0 calc(var(--unidad-lienzo) * ${(1 - avance) * 24})`);
+      }
+      if (foto) {
+        const avance = limitar((posicion - y + 15) / 155);
+        revelar(foto, avance, `${(1 - avance) * 72}px 0`);
       }
     }
   }
