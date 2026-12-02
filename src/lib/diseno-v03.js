@@ -1,7 +1,7 @@
 import datos from '../data/v03.json';
 import { ROJO, url } from './ui.js';
 import { plano } from './plano.js';
-import { PIEZAS } from '../nucleos/11-senal.js';
+import { PIEZAS } from '../data/piezas-radio.js';
 import { animaCapasV03, capasSecuenciaV03, fotogramasV03 } from './movimientos-v03.js';
 
 const escapar = (texto) => texto.replaceAll('&', '&amp;').replaceAll('<', '&lt;')

@@ -185,6 +185,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
     if numero == 3:
         marcar_tequendama(objetos)
         marcar_ubicacion(objetos)
+        objetos[66].set("data-despiece-radio", "")
         objetos[76].attrib.update({
             "data-reproducir": "", "role": "button", "tabindex": "0",
             "aria-label": "Escuchar la grabación de la última llamada", "aria-pressed": "false",

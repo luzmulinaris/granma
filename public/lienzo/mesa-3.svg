@@ -3701,7 +3701,7 @@
       <text class="mesa-3-cls-51" transform="translate(754.6842 4998.7363)"><tspan class="mesa-3-cls-216" x="0" y="0">P</tspan><tspan x="12.83" y="0">olicía de </tspan><tspan class="mesa-3-cls-167" x="107.87" y="0">C</tspan><tspan x="123.18" y="0">olombia</tspan></text>
     </g>
     <text class="mesa-3-cls-68" transform="translate(150.3166 11115.4852)"><tspan x="0" y="0">La cl</tspan><tspan class="mesa-3-cls-169" x="78.72" y="0">a</tspan><tspan class="mesa-3-cls-173" x="99" y="0">v</tspan><tspan x="118.4" y="0">e: el equipo de </tspan><tspan class="mesa-3-cls-259" x="377.79" y="0">r</tspan><tspan x="393.95" y="0">adiolo</tspan><tspan class="mesa-3-cls-286" x="502.67" y="0">c</tspan><tspan x="520.83" y="0">aliz</tspan><tspan class="mesa-3-cls-227" x="583.19" y="0">a</tspan><tspan x="604.07" y="0">ción</tspan></text>
-    <g>
+    <g data-despiece-radio="">
       <g class="mesa-3-cls-96">
         <g class="mesa-3-cls-97">
           <image width="1009" height="1402" transform="translate(1010.3875 11002.7387) scale(.7245)" data-imagen="93f4b2509d371fa4.webp" />

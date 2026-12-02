@@ -2,28 +2,10 @@
 import geo from '../data/geo.json';
 import { linea, punto, titulo, texto, svg, llamadas, url } from '../lib/ui.js';
 import { plano } from '../lib/plano.js';
+import { PIEZAS } from '../data/piezas-radio.js';
 
 const CITA = "\"A la 1:35 cometió el error que todos estábamos esperando. Su conversación telefónica duró cerca de cuatro minutos y por primera vez en los 7 meses de persecución violó su seguridad personal, ese tiempo nos permitió ubicar con exactitud el sitio donde se encontraba\"";
 
-// Recorte (en % de la ilustración) de cada pieza del receptor, de arriba
-// hacia abajo, y la llamada de texto que le corresponde.
-export const PIEZAS = [
-  ['Antena receptora', [[5, 0], [58, 0], [58, 6], [46, 7.5], [44, 13], [5, 16]]],
-  ['Soporte de antena', [[45.5, 7.8], [57, 7.8], [57, 16.3], [45.5, 16.3]]],
-  ['Cable coaxial', [[60.2, 8], [84, 8], [84, 16.8], [60.2, 16.8]]],
-  ['Cubierta superior', [[18, 17], [57.3, 17], [57.3, 15], [60.2, 15], [60.2, 17], [71, 17], [71, 28.7], [33, 33.3], [18, 33.3]]],
-  ['Indicador de dirección', [[13, 33.4], [32.1, 33.4], [32.1, 45], [13, 45]]],
-  ['Panel frontal', [[32.2, 33.4], [33, 33.3], [70, 28.9], [70, 39.9], [51.5, 42.6], [44, 44.3], [32.2, 44.6]]],
-  ['Perilla de control', [[70.2, 34], [79, 34], [79, 40.5], [70.2, 40.5]]],
-  ['Botonera', [[51.5, 42.7], [70.3, 40], [70.3, 45.5], [54, 47.6], [51.5, 47]]],
-  ['Placa de control', [[24, 44.6], [51.4, 44.6], [51.4, 47.2], [52.8, 48], [52.8, 50.2], [40, 52.8], [24, 53.2]]],
-  ['Blindaje metálico', [[52.9, 50.3], [52.9, 48], [66, 48], [71.2, 50.5], [71.2, 53.8], [58, 56.6], [52.3, 54.6]]],
-  ['Módulo receptor', [[23, 53.4], [40, 53], [52.2, 54.8], [58, 56.8], [69, 54.5], [69, 61.3], [33, 65.3], [23, 62]]],
-  ['Placa de procesamiento', [[25, 65.6], [33, 65.4], [69, 61.4], [69, 68], [46, 71.6], [33.5, 72.3], [25, 69.5]]],
-  ['Fuente de alimentación', [[44.3, 72.6], [46, 71.7], [69.2, 68.2], [72.5, 71], [72.5, 77.3], [52, 80.2], [44.3, 77.5]]],
-  ['Conectores posteriores', [[8, 70.5], [28, 70.5], [28, 77.4], [16, 80], [8, 80]]],
-  ['Chasis inferior', [[16, 80.1], [28, 77.5], [44.3, 77.6], [52, 80.3], [72.6, 77.4], [76, 79], [76, 100], [16, 100]]],
-];
 
 const R = geo.fotos.radio.p51;
 const DESPLAZAMIENTO_RADIO_X = 28;
