@@ -38,14 +38,24 @@ export function prepararUbicacion(svg) {
   const marcas = superponer(sitios, escala, 102.04 - 96.74 * escala, 7145.18 - 8685.61 * escala,
     '.mesa-3-cls-76, .mesa-3-cls-9, .mesa-3-cls-4, .mesa-3-cls-120');
   for (const marca of marcas.slice(-12)) marca.setAttribute('data-sitio-posible', '');
-  exacta.querySelector('.mesa-3-cls-120').setAttribute('data-sitio-exacto', '');
+  const punto = exacta.querySelector('.mesa-3-cls-120');
+  punto.setAttribute('data-sitio-exacto', '');
+  const pulso = punto.cloneNode(false);
+  pulso.removeAttribute('data-sitio-exacto');
+  pulso.classList.add('pulso-sitio-exacto');
+  pulso.setAttribute('aria-hidden', 'true');
+  punto.before(pulso);
+  const { y: inicioPunto, height: altoPunto } = punto.getBBox();
   manzanas.remove();
   sitios.remove();
-  return { plano, resaltados, marcas, exacta };
+  return { plano, resaltados, marcas, exacta, pulso, centroPunto: inicioPunto + altoPunto / 2 };
 }
 
 export function animarUbicacion(ubicacion, posicion, altoVentana, reducido) {
   const centro = posicion + altoVentana * 0.5;
+  ubicacion.pulso.classList.toggle('pulso-sitio-exacto-visible', !reducido
+    && centro >= FIN_AUDIO_SENAL + 60
+    && posicion + altoVentana * 0.85 >= ubicacion.centroPunto);
   const y = Math.max(7100, Math.min(FIN_AUDIO_SENAL + 100, centro));
   if (ubicacion.anterior === y && ubicacion.reducido === reducido && ubicacion.alto === altoVentana) return;
   ubicacion.alto = altoVentana;

@@ -285,6 +285,26 @@ text[data-leyenda-consecuencias] {
   pointer-events: none;
 }
 
+.pulso-sitio-exacto {
+  fill: none;
+  stroke: #b81b08;
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulso-sitio-exacto-visible {
+    animation: pulso-sitio-exacto 850ms ease-out 2;
+  }
+}
+
+@keyframes pulso-sitio-exacto {
+  from { transform: scale(1); opacity: 0.85; }
+  to { transform: scale(3.6); opacity: 0; }
+}
+
 .portada-fija {
   position: sticky;
   top: 0;
