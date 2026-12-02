@@ -115,7 +115,7 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
       prision.avance = avance;
       prision.alto = altoEscena;
 
-      const vuelta = tramo(avance, 4940, 5630);
+      const vuelta = tramo(avance, 4940, 5525);
       const angulo = vuelta * 2 * Math.PI;
       const ancho = Math.cos(angulo);
       const inclinacion = Math.sin(angulo) * 0.18;
