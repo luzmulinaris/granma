@@ -271,6 +271,9 @@ def exportar_mesa(origen, destino, numero, imagenes):
     if numero == 2:
         marcar_prision(objetos)
         objetos[55].set("data-ruta-catedral", "")
+        for lugar, indices in (("envigado", (56, 57, 59, 60)), ("catedral", (58, 61, 62, 63))):
+            for indice in indices:
+                objetos[indice].set("data-lugar-ruta", lugar)
         # Deja espacio entre la foto fija y el encabezado del mapa.
         objetos[47].set("transform", "translate(108.2744 3729.755) scale(.8048)")
 

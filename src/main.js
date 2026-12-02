@@ -157,7 +157,11 @@ async function cargarMesa(mesa, numero) {
   if (camino) {
     const { y, height } = camino.getBBox();
     const longitud = camino.getTotalLength();
-    mesa.ruta = { camino, inicio: y, alto: height, longitud };
+    mesa.ruta = {
+      camino, inicio: y, alto: height, longitud,
+      salida: svg.querySelectorAll('[data-lugar-ruta="envigado"]'),
+      llegada: svg.querySelectorAll('[data-lugar-ruta="catedral"]'),
+    };
     camino.style.strokeDasharray = longitud;
     camino.style.strokeDashoffset = longitud;
     camino.style.visibility = 'hidden';
@@ -241,15 +245,18 @@ function moverRetrato(retrato, posicion) {
 }
 
 function actualizarRuta(ruta, posicion, altoVentana) {
-  // El recorrido arranca cuando Envigado ya está dentro de la ventana.
   const inicio = ruta.inicio - altoVentana * 0.38;
-  const recorrido = Math.max(ruta.alto, altoVentana * 0.42);
-  const visible = movimientoReducido.matches ? 1
-    : Math.min(1, Math.max(0, (posicion - inicio) / recorrido));
-  if (ruta.anterior === visible) return;
-  ruta.anterior = visible;
-  ruta.camino.style.visibility = visible > 0 ? '' : 'hidden';
-  ruta.camino.style.strokeDashoffset = (1 - visible) * ruta.longitud;
+  const recorrido = Math.max(ruta.alto * 1.25, altoVentana * 0.52);
+  const fase = (valor) => Math.min(1, Math.max(0, valor));
+  const avance = movimientoReducido.matches ? 1 : fase((posicion - inicio) / recorrido);
+  if (ruta.anterior === avance) return;
+  ruta.anterior = avance;
+
+  const trazo = fase((avance - 0.19) / 0.62);
+  ruta.camino.style.visibility = trazo > 0 ? '' : 'hidden';
+  ruta.camino.style.strokeDashoffset = (1 - trazo) * ruta.longitud;
+  for (const nodo of ruta.salida) nodo.style.opacity = fase(avance / 0.15);
+  for (const nodo of ruta.llegada) nodo.style.opacity = fase((avance - 0.84) / 0.16);
 }
 
 function programarActualizacion() {
