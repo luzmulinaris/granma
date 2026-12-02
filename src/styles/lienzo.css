@@ -45,13 +45,48 @@ rect[data-fondo-lienzo] {
   pointer-events: none;
 }
 
-.recorrido-paisaje-prision img {
+.superficie-prision {
   position: sticky;
   top: 0;
-  width: 100%;
   height: var(--alto-paisaje);
+}
+
+.superficie-prision img,
+.superficie-prision svg {
+  width: 100%;
+  height: 100%;
+}
+
+.superficie-prision img {
   object-fit: cover;
   opacity: 0.7;
+}
+
+.superficie-prision svg {
+  position: absolute;
+  inset: 0;
+}
+
+.recorrido-manzanas {
+  position: absolute;
+  inset: calc(var(--inicio-manzanas) * var(--unidad-lienzo)) 0 auto;
+  height: calc((var(--fin-manzanas) - var(--inicio-manzanas)) * var(--unidad-lienzo));
+  pointer-events: none;
+}
+
+.recorrido-manzanas svg {
+  display: block;
+  position: sticky;
+  top: 14dvh;
+  width: 100%;
+  height: calc(510 * var(--unidad-lienzo));
+  overflow: visible;
+}
+
+.portada-fija,
+.superficie-prision,
+.recorrido-manzanas svg {
+  transform: translateZ(0);
 }
 
 .ancla-lienzo {
