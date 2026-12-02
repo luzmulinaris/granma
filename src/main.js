@@ -4,7 +4,7 @@ import { animarGraficosCierre, prepararGraficosCierre } from './lib/animar-grafi
 import { animarDespiece, prepararDespiece } from './lib/animar-despiece.js';
 import './styles/main.css';
 import './styles/lienzo.css';
-import { animarUbicacion, prepararUbicacion } from './lib/animar-ubicacion.js';
+import { animarUbicacion, FIN_AUDIO_SENAL, INICIO_AUDIO_SENAL, prepararUbicacion } from './lib/animar-ubicacion.js';
 import { animarTequendama, prepararTequendama } from './lib/animar-tequendama.js';
 import { animarPrision, prepararPrision } from './lib/animar-prision.js';
 import { animarLineas, contenidoDelHito, limitesDelTexto, prepararLineas } from './lib/lineas-lienzo.js';
@@ -204,7 +204,7 @@ function actualizarLienzo() {
     if (ubicacion) animarUbicacion(ubicacion, posicion, altoVentana, movimientoReducido.matches);
     if (audio) {
       const centro = posicion + altoVentana * 0.5;
-      audio.actualizar(centro >= 9470 && centro < 10410);
+      audio.actualizar(centro >= INICIO_AUDIO_SENAL && centro < FIN_AUDIO_SENAL);
     }
     if (graficosCierre) animarGraficosCierre(graficosCierre, posicion, altoVentana, movimientoReducido.matches);
     if (despiece) animarDespiece(despiece, posicion, movimientoReducido.matches, altoVentana);
