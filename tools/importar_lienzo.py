@@ -226,6 +226,7 @@ def marcar_grafico_consecuencias(objetos):
 
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
+    raiz[1].set("data-fondo-lienzo", "")
     prefijo = f"mesa-{numero}-"
     ids = {n.attrib["id"]: prefijo + n.attrib["id"] for n in raiz.iter() if "id" in n.attrib}
     objetos = list(raiz[2])

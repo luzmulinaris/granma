@@ -768,7 +768,7 @@
     <image id="mesa-1-image-11" width="340" height="675" data-imagen="e46e18a84c6e61e4.webp" />
     <image id="mesa-1-image-12" width="700" height="370" data-imagen="d02bd3ce033d3d81.jpeg" />
   </defs>
-  <rect class="mesa-1-cls-73" width="1920" height="12173.84" />
+  <rect class="mesa-1-cls-73" width="1920" height="12173.84" data-fondo-lienzo="" />
   <g id="mesa-1-Capa_1" data-name="Capa 1">
     <rect class="mesa-1-cls-36" y="5665.85" width="1920" height="6574.37" />
     <rect class="mesa-1-cls-36" y="3243.71" width="1920" height="1303.78" />

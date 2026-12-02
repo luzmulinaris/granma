@@ -738,7 +738,7 @@
     <image id="mesa-2-image-8" width="700" height="500" data-imagen="454bbfd308ddd9d3.webp" />
     <image id="mesa-2-image-9" width="992" height="526" data-imagen="d1bf4e03da8fd600.webp" />
   </defs>
-  <rect class="mesa-2-cls-50" width="1920" height="12831.69" />
+  <rect class="mesa-2-cls-50" width="1920" height="12831.69" data-fondo-lienzo="" />
   <g id="mesa-2-Capa_1" data-name="Capa 1">
     <rect class="mesa-2-cls-59" x="-1.71" y="4324.42" width="1920" height="6042.2" />
     <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 4901.6816) scale(1.2745)" data-imagen="d913789eb325ddae.webp" />

@@ -1326,7 +1326,7 @@
     <image id="mesa-3-image-4" width="576" height="324" data-imagen="f8d54a76fb889cc9.jpeg" />
     <image id="mesa-3-image-5" width="900" height="484" data-imagen="c35107ad69b74c69.jpeg" />
   </defs>
-  <rect class="mesa-3-cls-44" width="1920" height="14830.24" />
+  <rect class="mesa-3-cls-44" width="1920" height="14830.24" data-fondo-lienzo="" />
   <g id="mesa-3-Capa_1" data-name="Capa 1">
     <rect class="mesa-3-cls-64" x=".36" y="13204.21" width="1920" height="1626.03" />
     <rect class="mesa-3-cls-64" x="0" y="957.43" width="1920" height="843.3" />

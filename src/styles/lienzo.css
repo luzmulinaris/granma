@@ -1,12 +1,13 @@
 html {
+  --fondo-lienzo: #d8d9dd;
   --alto-cabecera-lienzo: max(52px, 9.01vw);
-  background: #464647;
+  background: var(--fondo-lienzo);
 }
 
 #historia {
   container-type: inline-size;
   position: relative;
-  background: #464647;
+  background: var(--fondo-lienzo);
 }
 
 #historia::before,
@@ -21,11 +22,11 @@ html {
 .tramo-lienzo {
   height: calc(var(--alto-mesa) * var(--unidad-lienzo));
   position: relative;
-  background: #5b5b5f;
+  background: var(--fondo-lienzo);
 }
 
-.tramo-lienzo:first-of-type {
-  background: #464647;
+rect[data-fondo-lienzo] {
+  fill: var(--fondo-lienzo);
 }
 
 .mesa-diseno {
