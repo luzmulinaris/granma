@@ -1,21 +1,17 @@
 const SVG = 'http://www.w3.org/2000/svg';
 const limitar = (valor) => Math.max(0, Math.min(1, valor));
-// Coordenadas del primer hito, con margen para la bajada de cada portada.
-const PRIMEROS_HITOS = {
-  '1-1': 2745,
-  '1-2': 5360,
-  '2-1': 800,
-  '2-2': 11115,
-  '3-1': 8260,
+// Inicio bajo la bajada y distancia entre puntos, en unidades del lienzo.
+const RITMO_HITOS = {
+  '1-1': [2745, 345],
+  '1-2': [5360, 585],
+  '2-1': [800, 320],
+  '2-2': [11115, 300],
 };
 
-function adelantarPrimerHito(svg, linea, inicio) {
-  const posicionOriginal = linea.inicio;
-  const desplazamiento = inicio - posicionOriginal;
-  const segmento = linea.trazos.find((trazo) => trazo.localName === 'line');
-  if (!segmento || desplazamiento >= 0) return;
-  for (const hito of linea.hitos.filter(({ y }) => y === posicionOriginal)) {
-    hito.y = inicio;
+function trasladarHito(svg, linea, anterior, nuevo) {
+  const desplazamiento = nuevo - anterior;
+  for (const hito of linea.hitos.filter(({ y }) => y === anterior)) {
+    hito.y = nuevo;
     for (const pieza of [...hito.contenido, hito.foto].filter(Boolean)) {
       const grupo = document.createElementNS(SVG, 'g');
       grupo.setAttribute('transform', `translate(0 ${desplazamiento})`);
@@ -29,20 +25,30 @@ function adelantarPrimerHito(svg, linea, inicio) {
   const punto = linea.trazos.find((trazo) => {
     if (trazo.localName !== 'path') return false;
     const { y, height } = trazo.getBBox();
-    return Math.abs(y + height / 2 - posicionOriginal) < 4;
+    return Math.abs(y + height / 2 - anterior) < 4;
   });
   if (punto) {
+    const { y, height } = punto.getBBox();
     const marco = document.createElementNS(SVG, 'g');
     svg.append(marco);
     marco.append(punto);
-    punto.setAttribute('transform', `translate(0 ${desplazamiento})`);
+    punto.setAttribute('transform', `translate(0 ${nuevo - (y + height / 2)})`);
     linea.trazos[linea.trazos.indexOf(punto)] = marco;
   }
-  const extension = segmento.cloneNode(false);
-  extension.setAttribute('y1', String(inicio));
-  extension.setAttribute('y2', String(posicionOriginal + 2));
-  svg.append(extension);
-  linea.trazos.push(extension);
+}
+
+function distribuirHitos(svg, linea, inicio, distancia) {
+  const posiciones = [...new Set(linea.hitos.map(({ y }) => y))].sort((a, b) => a - b);
+  const segmentos = linea.trazos.filter((trazo) => trazo.localName === 'line');
+  if (!segmentos.length) return;
+  const eje = segmentos[0].cloneNode(false);
+  const fin = inicio + distancia * (posiciones.length - 1);
+  eje.setAttribute('y1', String(inicio));
+  eje.setAttribute('y2', String(fin));
+  svg.append(eje);
+  posiciones.forEach((y, indice) => trasladarHito(svg, linea, y, inicio + distancia * indice));
+  for (const segmento of segmentos) segmento.remove();
+  linea.trazos = [...linea.trazos.filter((trazo) => trazo.localName !== 'line'), eje];
   linea.inicio = inicio;
 }
 
@@ -96,8 +102,21 @@ export function prepararLineas(svg, parte) {
     recorte.append(linea.ventana);
     svg.querySelector('defs').append(recorte);
     linea.trazos = [...svg.querySelectorAll(`[data-trazo="${clave}"]`)];
-    if (clave in PRIMEROS_HITOS) adelantarPrimerHito(svg, linea, PRIMEROS_HITOS[clave]);
+    if (clave in RITMO_HITOS) distribuirHitos(svg, linea, ...RITMO_HITOS[clave]);
     if (linea.sigueScroll) {
+      // El cierre de las pistas conserva su ubicación después del audio.
+      const primero = linea.inicio;
+      const inicio = 8260;
+      const segmento = linea.trazos.find((nodo) => nodo.localName === 'line');
+      if (segmento) {
+        const extension = segmento.cloneNode(false);
+        extension.setAttribute('y1', String(inicio));
+        extension.setAttribute('y2', String(primero + 2));
+        svg.append(extension);
+        linea.trazos.push(extension);
+        trasladarHito(svg, linea, primero, inicio);
+        linea.inicio = inicio;
+      }
       // La línea continúa debajo de la bajada de «La última señal».
       const tramo = linea.trazos.find((nodo) => nodo.localName === 'line'
         && Number(nodo.getAttribute('y1')) > 9845 && Number(nodo.getAttribute('y2')) < 9450);
