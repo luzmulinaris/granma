@@ -37,12 +37,13 @@ export function prepararPrision(svg) {
     })),
   }));
 
-  return { giro, zoom, circulo, origen, centro, carteles, avance: 4900 };
+  const reclusos = [...svg.querySelectorAll('[data-recluso]')];
+  return { giro, zoom, circulo, origen, centro, carteles, reclusos, avance: 4900 };
 }
 
 export function animarPrision(prision, entrada, reducido) {
-  prision.avance = Math.max(prision.avance, Math.min(8355, entrada));
-  const posicion = reducido ? 8355 : prision.avance;
+  prision.avance = Math.max(prision.avance, Math.min(10320, entrada));
+  const posicion = reducido ? 10320 : prision.avance;
   if (posicion === prision.anterior && reducido === prision.reducido) return;
   prision.anterior = posicion;
   prision.reducido = reducido;
@@ -70,5 +71,13 @@ export function animarPrision(prision, entrada, reducido) {
       pieza.style.opacity = progreso;
       pieza.style.visibility = progreso > 0 ? '' : 'hidden';
     }
+  }
+
+  for (const [indice, ficha] of prision.reclusos.entries()) {
+    const inicio = 9800 + indice * 85;
+    const progreso = tramo(posicion, inicio, inicio + 120);
+    ficha.style.opacity = progreso;
+    ficha.style.visibility = progreso > 0 ? '' : 'hidden';
+    ficha.style.translate = `0 ${(1 - progreso) * 36}px`;
   }
 }

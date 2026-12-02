@@ -18658,7 +18658,7 @@
       <text class="mesa-2-cls-53" transform="translate(519.0908 9346.7808)"><tspan class="mesa-2-cls-141" x="0" y="0">J</tspan><tspan x="5.16" y="0">acuzzi</tspan></text>
     </g>
     <g>
-      <g class="mesa-2-cls-85">
+      <g data-recluso=""><g class="mesa-2-cls-85">
         <g class="mesa-2-cls-86">
           <image width="156" height="164" transform="translate(132.7755 9831.1492) scale(1.8466)" data-imagen="9eef2a90b7f1e361.webp" />
         </g>
@@ -18670,7 +18670,7 @@
       <rect class="mesa-2-cls-10" x="145.46" y="10133.19" width="264.47" height="68.38" />
       <text class="mesa-2-cls-55" transform="translate(156.0293 10162.4628)"><tspan class="mesa-2-cls-119" x="0" y="0">R</tspan><tspan x="12.66" y="0">ober</tspan><tspan class="mesa-2-cls-146" x="58.18" y="0">t</tspan><tspan x="66.33" y="0">o Es</tspan><tspan class="mesa-2-cls-120" x="106.11" y="0">c</tspan><tspan class="mesa-2-cls-111" x="116.78" y="0">obar G</tspan><tspan class="mesa-2-cls-122" x="182.19" y="0">a</tspan><tspan x="192.93" y="0">viria</tspan></text>
       <text class="mesa-2-cls-55" transform="translate(156.0293 10184.8387)"><tspan x="0" y="0">Ali</tspan><tspan class="mesa-2-cls-142" x="25.71" y="0">a</tspan><tspan x="36.7" y="0">s "El osi</tspan><tspan class="mesa-2-cls-139" x="112.82" y="0">t</tspan><tspan class="mesa-2-cls-140" x="120.98" y="0">o</tspan><tspan x="133.66" y="0">"</tspan></text>
-      <g class="mesa-2-cls-88">
+      </g><g data-recluso=""><g class="mesa-2-cls-88">
         <g class="mesa-2-cls-89">
           <image width="376" height="389" transform="translate(472.8955 9831.3907) scale(.7746)" data-imagen="7d3f5a2b7514f98a.webp" />
         </g>
@@ -18682,7 +18682,7 @@
       <rect class="mesa-2-cls-10" x="484.94" y="10133.19" width="264.47" height="68.38" />
       <text class="mesa-2-cls-55" transform="translate(495.5098 10162.4628)"><tspan class="mesa-2-cls-142" x="0" y="0">J</tspan><tspan x="6.17" y="0">ohn </tspan><tspan class="mesa-2-cls-142" x="49.58" y="0">J</tspan><tspan x="55.74" y="0">ai</tspan><tspan class="mesa-2-cls-131" x="72.82" y="0">r</tspan><tspan class="mesa-2-cls-111" x="80.28" y="0">o </tspan><tspan class="mesa-2-cls-128" x="98.03" y="0">V</tspan><tspan class="mesa-2-cls-111" x="110.44" y="0">el</tspan><tspan class="mesa-2-cls-142" x="127.89" y="0">á</tspan><tspan x="138.88" y="0">squez</tspan></text>
       <text class="mesa-2-cls-55" transform="translate(495.5098 10184.8387)"><tspan x="0" y="0">Ali</tspan><tspan class="mesa-2-cls-142" x="25.71" y="0">a</tspan><tspan x="36.7" y="0">s "</tspan><tspan class="mesa-2-cls-129" x="61.33" y="0">P</tspan><tspan x="73.04" y="0">op</tspan><tspan class="mesa-2-cls-146" x="98.75" y="0">e</tspan><tspan class="mesa-2-cls-123" x="110.12" y="0">y</tspan><tspan class="mesa-2-cls-111" x="121" y="0">e"</tspan></text>
-      <g class="mesa-2-cls-80">
+      </g><g data-recluso=""><g class="mesa-2-cls-80">
         <g class="mesa-2-cls-83">
           <image width="550" height="566" transform="translate(814.3444 9832.7671) scale(.5297)" data-imagen="8786b899e5d03f24.webp" />
         </g>
@@ -18694,7 +18694,7 @@
       <rect class="mesa-2-cls-10" x="827.77" y="10133.19" width="264.47" height="68.38" />
       <text class="mesa-2-cls-55" transform="translate(838.3359 10162.4628)"><tspan class="mesa-2-cls-122" x="0" y="0">L</tspan><tspan x="11.16" y="0">uis Carlos Aguilar</tspan></text>
       <text class="mesa-2-cls-55" transform="translate(838.3359 10184.8387)"><tspan x="0" y="0">Ali</tspan><tspan class="mesa-2-cls-142" x="25.71" y="0">a</tspan><tspan x="36.7" y="0">s "El mug</tspan><tspan class="mesa-2-cls-131" x="128.66" y="0">r</tspan><tspan class="mesa-2-cls-111" x="136.12" y="0">e"</tspan></text>
-      <g class="mesa-2-cls-77">
+      </g><g data-recluso=""><g class="mesa-2-cls-77">
         <g class="mesa-2-cls-72">
           <image width="86" height="89" transform="translate(1156.1082 9832.7671) scale(3.3834)" data-imagen="b940226df9c4dcf6.webp" />
         </g>
@@ -18706,7 +18706,7 @@
       <rect class="mesa-2-cls-10" x="1169.36" y="10133.19" width="264.47" height="68.38" />
       <text class="mesa-2-cls-55" transform="translate(1179.9297 10162.4628)"><tspan x="0" y="0">O</tspan><tspan class="mesa-2-cls-139" x="16.88" y="0">t</tspan><tspan class="mesa-2-cls-111" x="25.04" y="0">oniel González</tspan></text>
       <path class="mesa-2-cls-57" d="M1188.16,10168.75l5.52,16.09h-2.34l-1.62-4.75h-5.69l-1.62,4.75h-2.24l4.7-13.9.67-2.19h2.61ZM1184.51,10178.25h4.68l-2.21-7.01h-.17l-2.29,7.01ZM1197.91,10184.84h-1.99v-13.06c-.05-1.07-.07-2.31-.3-3.93.67-.05,1.54-.15,2.29-.3v17.28ZM1202.63,10168.08c.8,0,1.47.67,1.47,1.47s-.67,1.44-1.47,1.44-1.44-.67-1.44-1.44.67-1.47,1.44-1.47ZM1203.78,10184.84h-2.01v-7.49c-.02-1.14-.07-2.31-.3-3.93.67-.05,1.57-.15,2.31-.3v11.71ZM1213.05,10183.52c-1.17.94-2.01,1.62-3.33,1.62-1.49,0-3.03-.75-3.03-3.16,0-1.74.72-2.46,1.54-2.86.67-.32,2.21-.8,4.75-1.39v-.97c0-1.24-.22-2.16-1.72-2.16-1.14,0-2.66.6-3.48.92l-.5-1.54c1.27-.52,3.08-1.07,4.4-1.07,2.29,0,3.28,1.19,3.28,3.33v5.12c0,.7.35,3.03.52,3.48h-1.94c-.1-.5-.2-.87-.32-1.29l-.17-.02ZM1212.98,10179.14c-1.32.35-2.79.77-3.48,1.14-.45.25-.7.75-.7,1.57,0,.94.47,1.54,1.47,1.54s2.09-.8,2.71-1.47v-2.79ZM1221.38,10179.64c-1.64-.57-3.56-1.09-3.56-3.46s2.09-3.28,3.93-3.28c1.59,0,2.96.6,3.76,1.27l-.95,1.29c-.62-.45-1.59-.99-2.79-.99-1.37,0-1.96.65-1.96,1.49,0,1.32,1.12,1.59,2.61,2.14,1.42.52,3.08,1.17,3.08,3.41s-1.59,3.63-4.13,3.63c-1.84,0-3.38-.8-4.05-1.29l.8-1.44c.47.3,1.87,1.14,3.33,1.14,1.29,0,2.11-.6,2.11-1.84s-1.02-1.64-2.19-2.06ZM1233.19,10167.83h2.31l-.25,6.29h-1.94l-.12-6.29ZM1237.12,10167.83h2.31l-.25,6.29h-1.94l-.12-6.29ZM1241.91,10176.61c0-4.87,2.69-8.28,7.56-8.28,4.4,0,7.24,3.21,7.24,8.16,0,5.45-2.49,8.65-7.44,8.65s-7.36-3.61-7.36-8.53ZM1244.2,10176.36c0,2.98.9,6.94,5.3,6.94,3.36,0,4.92-2.49,4.92-6.34,0-4.15-1.57-6.76-5.32-6.76-3.13,0-4.9,2.34-4.9,6.17ZM1269.64,10185.14c-1.89,0-2.76-.9-2.76-2.86v-7.58h-5.1v7.19c0,1.07.35,1.59,1.29,1.59.6,0,1.29-.27,1.96-.65l.65,1.32c-.67.42-1.42.77-2.26.92-.27.05-.57.07-.87.07-1.89,0-2.76-.9-2.76-2.86v-7.63h-1.67v-1.47h1.67v-2.54c.67-.07,1.32-.2,1.99-.35v2.88h5.1v-2.54c.67-.07,1.32-.2,1.99-.35v2.88h3.03c-.07.4-.15,1.14-.17,1.52h-2.86v7.19c0,1.07.35,1.59,1.29,1.59.85,0,1.49-.37,2.36-.92l.72,1.27c-.99.7-2.16,1.32-3.61,1.32ZM1274.06,10178.97c0-3.85,2.34-6.07,5.55-6.07s5.22,2.06,5.22,5.67c0,4.3-1.99,6.57-5.45,6.57s-5.32-2.49-5.32-6.17ZM1282.74,10179.24c0-2.46-.92-4.65-3.31-4.65-2.16,0-3.26,1.77-3.26,4.13s.8,4.7,3.36,4.7c2.26,0,3.21-1.87,3.21-4.18ZM1287.46,10167.83h2.31l-.25,6.29h-1.94l-.12-6.29ZM1291.39,10167.83h2.31l-.25,6.29h-1.94l-.12-6.29Z" />
-      <g class="mesa-2-cls-74">
+      </g><g data-recluso=""><g class="mesa-2-cls-74">
         <g class="mesa-2-cls-75">
           <image width="143" height="146" transform="translate(1496.3715 9832.7671) scale(2.0534)" data-imagen="9c74004a0edd954f.webp" />
         </g>
@@ -18718,7 +18718,7 @@
       <rect class="mesa-2-cls-10" x="1510.95" y="10133.19" width="264.47" height="68.38" />
       <text class="mesa-2-cls-55" transform="translate(1521.5234 10162.4628)"><tspan class="mesa-2-cls-137" x="0" y="0">G</tspan><tspan x="15.34" y="0">ust</tspan><tspan class="mesa-2-cls-122" x="46.47" y="0">a</tspan><tspan class="mesa-2-cls-125" x="57.21" y="0">v</tspan><tspan x="68.3" y="0">o González</tspan></text>
       <text class="mesa-2-cls-55" transform="translate(1521.5234 10184.8387)"><tspan x="0" y="0">Ali</tspan><tspan class="mesa-2-cls-142" x="25.71" y="0">a</tspan><tspan x="36.7" y="0">s "</tspan><tspan class="mesa-2-cls-118" x="61.33" y="0">T</tspan><tspan class="mesa-2-cls-122" x="71.98" y="0">a</tspan><tspan class="mesa-2-cls-125" x="82.72" y="0">v</tspan><tspan class="mesa-2-cls-146" x="93.8" y="0">o</tspan><tspan x="106.46" y="0">"</tspan></text>
-    </g>
+    </g></g>
     <rect class="mesa-2-cls-64" x="65.42" y="9474.25" width="768.95" height="95.09" />
     <rect class="mesa-2-cls-64" x="65.42" y="9571.92" width="429.95" height="95.09" />
     <text class="mesa-2-cls-60" transform="translate(75.9683 9544.722)"><tspan x="0" y="0">Su prisión a medida:</tspan><tspan x="0" y="98">La </tspan><tspan class="mesa-2-cls-152" x="104.52" y="98">c</tspan><tspan class="mesa-2-cls-134" x="142.98" y="98">a</tspan><tspan x="187.19" y="98">ted</tspan><tspan class="mesa-2-cls-144" x="309.42" y="98">r</tspan><tspan x="343.64" y="98">al</tspan></text>

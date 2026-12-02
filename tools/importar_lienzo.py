@@ -125,6 +125,15 @@ def marcar_prision(objetos):
             for pieza in piezas:
                 objetos[escena][pieza].set("data-cartel", str(orden))
 
+    reclusos = objetos[73]
+    piezas = list(reclusos)
+    for inicio in range(0, len(piezas), 6):
+        ficha = ET.Element(f"{{{SVG}}}g", {"data-recluso": ""})
+        for pieza in piezas[inicio:inicio + 6]:
+            reclusos.remove(pieza)
+            ficha.append(pieza)
+        reclusos.append(ficha)
+
 
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
