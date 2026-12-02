@@ -104,7 +104,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -125,6 +125,15 @@ async function cargarMesa(mesa, numero) {
   mesa.ubicacion = prepararUbicacion(svg);
   mesa.despiece = prepararDespiece(svg);
   mesa.graficosCierre = prepararGraficosCierre(svg);
+  const portada = svg.querySelector('[data-retrato-portada]');
+  if (portada) {
+    const introduccion = svg.querySelector('[data-retrato-introduccion]');
+    mesa.retrato = {
+      portada, introduccion,
+      inicio: portada.transform.baseVal.consolidate().matrix,
+      fin: introduccion.transform.baseVal.consolidate().matrix,
+    };
+  }
   mesa.versiones = [...svg.querySelectorAll('[data-entrada-version]')].map((texto) => ({
     texto, inicio: Number(texto.dataset.entradaVersion), avance: -1,
   }));
@@ -152,9 +161,10 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const entrada = posicion + window.innerHeight * 0.78 / escala;
+    if (retrato) moverRetrato(retrato, posicion);
     animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, entrada);
     if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
@@ -181,6 +191,20 @@ function actualizarLienzo() {
       portada.anterior = avance;
     }
   }
+}
+
+function moverRetrato(retrato, posicion) {
+  const reducido = movimientoReducido.matches;
+  const avance = reducido ? 1 : Math.max(0, Math.min(1, posicion / 1080));
+  if (avance === retrato.avance && reducido === retrato.reducido) return;
+  retrato.avance = avance;
+  retrato.reducido = reducido;
+  const { portada, introduccion, inicio, fin } = retrato;
+  const lateral = avance * avance * (3 - 2 * avance);
+  const x = inicio.e + (fin.e - inicio.e) * lateral;
+  const y = inicio.f + (fin.f - inicio.f) * avance;
+  portada.style.visibility = reducido ? '' : 'hidden';
+  introduccion.setAttribute('transform', `translate(${x} ${y}) scale(${fin.a})`);
 }
 
 function actualizarRuta(ruta, entrada) {

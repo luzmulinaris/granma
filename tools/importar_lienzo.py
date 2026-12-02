@@ -190,6 +190,8 @@ def exportar_mesa(origen, destino, numero, imagenes):
             raiz[2].insert(posicion, envoltorio)
 
     if numero == 1:
+        objetos[12].set("data-retrato-portada", "")
+        objetos[14].set("data-retrato-introduccion", "")
         for indice in range(80, 86):
             raiz[2].remove(objetos[indice])
         for indice, (nombre, tipo) in RECONSTRUCCIONES.items():
