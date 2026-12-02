@@ -1,80 +1,152 @@
 const SVG = 'http://www.w3.org/2000/svg';
-const limitar = (valor) => Math.min(1, Math.max(0, valor));
-const tramo = (posicion, inicio, fin) => limitar((posicion - inicio) / (fin - inicio));
+const crear = (nombre) => document.createElementNS(SVG, nombre);
+const tramo = (y, inicio, fin) => Math.min(1, Math.max(0, (y - inicio) / (fin - inicio)));
+const suavizar = (t) => t * t * (3 - 2 * t);
+const INICIO = 4901.6816;
+const FIN = 8354.5569;
 
 export function prepararPrision(svg) {
+  const paisaje = svg.querySelector('[data-paisaje-prision]');
+  if (!paisaje) return null;
   const giro = svg.querySelector('[data-giro-prision]');
-  if (!giro) return null;
-
-  const zoom = svg.querySelector('[data-zoom-prision]');
   const circulo = svg.querySelector('[data-circulo-prision]');
-  const origen = [
-    Number(circulo.getAttribute('cx')),
-    Number(circulo.getAttribute('cy')),
-  ];
-  const { x, width } = giro.getBBox();
-  const centro = x + width / 2;
+  const carteles = [...svg.querySelectorAll('[data-carteles-prision]')].find(
+    (grupo) => !grupo.hasAttribute('data-fotograma-prision'),
+  );
 
-  // El plano ampliado queda en su tramo mientras entra el dibujo de la habitación.
-  const recorte = document.createElementNS(SVG, 'clipPath');
-  recorte.id = 'encuadre-zoom-prision';
-  const ventana = document.createElementNS(SVG, 'rect');
+  const fuentes = [];
+  function original(nodo) {
+    const marco = crear('g');
+    nodo.before(marco);
+    marco.append(nodo);
+    fuentes.push(marco);
+  }
+
+  let numero = 0;
+  function referenciar(nodo) {
+    if (!nodo.id) nodo.id = `catedral-capa-${++numero}`;
+    const uso = crear('use');
+    uso.setAttribute('href', `#${nodo.id}`);
+    return uso;
+  }
+
+  const fondo = paisaje.cloneNode(false);
+  fondo.removeAttribute('transform');
+  fondo.setAttribute('x', '0');
+  fondo.setAttribute('y', '0');
+  fondo.setAttribute('width', '1920');
+  fondo.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  paisaje.before(fondo);
+
+  const ventana = crear('rect');
   ventana.setAttribute('width', '1920');
-  ventana.setAttribute('y', '7199');
-  ventana.setAttribute('height', '1156');
+  const recorte = crear('clipPath');
+  recorte.id = 'encuadre-prision-fija';
   recorte.append(ventana);
   svg.querySelector('defs').append(recorte);
-  const marco = document.createElementNS(SVG, 'g');
+  const marco = crear('g');
   marco.setAttribute('clip-path', `url(#${recorte.id})`);
-  zoom.before(marco);
-  marco.append(zoom);
+  giro.before(marco);
 
-  const carteles = [...svg.querySelectorAll('[data-carteles-prision]')].map((grupo) => ({
-    grupo,
-    inicio: grupo.getBBox().y - 120,
-    piezas: [...grupo.querySelectorAll('[data-cartel]')].map((pieza) => ({
-      pieza, orden: Number(pieza.dataset.cartel),
-    })),
-  }));
+  const modelo = crear('g');
+  const exterior = referenciar(giro);
+  exterior.setAttribute('y', String(-INICIO));
+  modelo.append(exterior);
+  const rotulos = crear('g');
+  rotulos.setAttribute('transform', `translate(0 ${-5996.81})`);
+  const etiquetas = [...carteles.querySelectorAll('[data-cartel]')].map((pieza) => {
+    const copia = pieza.cloneNode(true);
+    rotulos.append(copia);
+    return copia;
+  });
+  modelo.append(rotulos);
 
+  const habitacion = circulo.cloneNode(false);
+  const centroX = Number(circulo.getAttribute('cx'));
+  const centroY = Number(circulo.getAttribute('cy')) - 2280.82 - INICIO;
+  habitacion.setAttribute('cy', String(centroY));
+  modelo.append(habitacion);
+
+  const interior = crear('g');
+  const planta = crear('g');
+  planta.setAttribute('transform', `translate(0 ${-FIN})`);
+  for (const nodo of svg.querySelectorAll('[data-interior-prision]')) {
+    planta.append(referenciar(nodo));
+    original(nodo);
+  }
+  interior.append(planta);
+
+  marco.append(modelo, interior);
+  for (const nodo of [paisaje, giro, carteles, circulo, ...svg.querySelectorAll('[data-fotograma-prision]')]) {
+    original(nodo);
+  }
+
+  const { x, width } = giro.getBBox();
   const reclusos = [...svg.querySelectorAll('[data-recluso]')];
-  return { giro, zoom, circulo, origen, centro, carteles, reclusos };
+  return { fondo, marco, ventana, modelo, exterior, etiquetas, habitacion, interior,
+    centroX, centroY, ejeGiro: x + width / 2, fuentes, reclusos };
 }
 
-export function animarPrision(prision, entrada, reducido) {
-  const posicion = reducido ? 10320 : Math.max(4900, Math.min(10320, entrada));
-  if (posicion === prision.anterior && reducido === prision.reducido) return;
-  prision.anterior = posicion;
-  prision.reducido = reducido;
+export function animarPrision(prision, posicion, altoVentana, reducido) {
+  if (prision.reducido !== reducido) {
+    prision.reducido = reducido;
+    for (const fuente of prision.fuentes) fuente.style.opacity = reducido ? 1 : 0;
+    prision.fondo.style.display = reducido ? 'none' : '';
+    prision.marco.style.display = reducido ? 'none' : '';
+  }
 
-  const { giro, zoom, circulo, origen: [cx, cy], centro: gx, carteles } = prision;
-  const vuelta = tramo(posicion, 5050, 5660);
-  const angulo = vuelta * 2 * Math.PI;
-  const ancho = Math.cos(angulo);
-  const inclinacion = Math.sin(angulo) * 0.25;
-  giro.setAttribute('transform',
-    `matrix(${ancho} ${inclinacion} 0 1 ${gx * (1 - ancho)} ${-gx * inclinacion})`);
-  giro.style.opacity = tramo(posicion, 4960, 5180);
+  if (!reducido) {
+    const altoEscena = Math.min(altoVentana, 1200);
+    const y = Math.max(INICIO, Math.min(FIN, posicion));
+    const avance = Math.max(4600, Math.min(FIN, posicion));
+    if (prision.avance !== avance || prision.alto !== altoEscena) {
+      prision.avance = avance;
+      prision.alto = altoEscena;
+      prision.fondo.setAttribute('height', String(altoEscena));
+      prision.ventana.setAttribute('height', String(altoEscena));
+      for (const nodo of [prision.fondo, prision.marco]) nodo.setAttribute('transform', `translate(0 ${y})`);
 
-  const acercamiento = reducido ? 0 : tramo(posicion, 8020, 8320);
-  const escala = 1 + 1.3 * acercamiento ** 2;
-  zoom.setAttribute('transform',
-    `translate(${cx} ${cy}) scale(${escala}) translate(${-cx} ${-cy})`);
-  circulo.style.opacity = reducido ? 1 : tramo(posicion, 7790, 7950) * (1 - acercamiento);
+      const vuelta = tramo(avance, 4940, 5630);
+      const angulo = vuelta * 2 * Math.PI;
+      const ancho = Math.cos(angulo);
+      const inclinacion = Math.sin(angulo) * 0.18;
+      const gx = prision.ejeGiro;
+      prision.exterior.setAttribute('transform',
+        `matrix(${ancho} ${inclinacion} 0 1 ${gx * (1 - ancho)} ${-gx * inclinacion})`);
+      prision.exterior.style.opacity = tramo(avance, 4790, 5140);
 
-  for (const [indice, { grupo, inicio, piezas }] of carteles.entries()) {
-    grupo.style.opacity = indice === 0 ? 1 - acercamiento : 1;
-    for (const { pieza, orden } of piezas) {
-      const desde = inicio + orden * 112;
-      const progreso = tramo(posicion, desde, desde + 96);
-      pieza.style.opacity = progreso;
-      pieza.style.visibility = progreso > 0 ? '' : 'hidden';
+      const zoom = suavizar(tramo(avance, 7120, 8150));
+      const fundido = suavizar(tramo(avance, 7650, 8190));
+      const escalaBase = Math.min(1, altoEscena / 1110);
+      const escala = escalaBase * (1 + zoom * 1.25);
+      const { centroX: cx, centroY: cy } = prision;
+      const focoX = cx + (960 - cx) * zoom;
+      const focoY = cy * escalaBase + (altoEscena * 0.44 - cy * escalaBase) * zoom;
+      prision.modelo.setAttribute('transform',
+        `translate(${focoX} ${focoY}) scale(${escala}) translate(${-cx} ${-cy})`);
+      prision.modelo.style.opacity = 1 - fundido;
+
+      prision.habitacion.style.opacity = tramo(avance, 6570, 6900) * (1 - fundido);
+      for (const etiqueta of prision.etiquetas) {
+        const inicio = 5710 + Number(etiqueta.dataset.cartel) * 170;
+        const aparicion = tramo(avance, inicio, inicio + 145);
+        etiqueta.style.opacity = aparicion * (1 - zoom);
+        etiqueta.style.translate = `0 ${(1 - aparicion) * 24}px`;
+      }
+
+      const escalaInterior = 1 - 0.13 * (1 - fundido);
+      prision.interior.setAttribute('transform',
+        `translate(960 480) scale(${escalaInterior}) translate(-960 -480)`);
+      prision.interior.style.opacity = fundido;
     }
   }
 
+  const entrada = reducido ? 10320 : Math.max(9750, Math.min(10320, posicion + altoVentana * 0.78));
+  if (entrada === prision.entradaReclusos) return;
+  prision.entradaReclusos = entrada;
   for (const [indice, ficha] of prision.reclusos.entries()) {
     const inicio = 9800 + indice * 85;
-    const progreso = tramo(posicion, inicio, inicio + 120);
+    const progreso = tramo(entrada, inicio, inicio + 120);
     ficha.style.opacity = progreso;
     ficha.style.visibility = progreso > 0 ? '' : 'hidden';
     ficha.style.translate = `0 ${(1 - progreso) * 36}px`;

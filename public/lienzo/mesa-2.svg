@@ -741,14 +741,14 @@
   <rect class="mesa-2-cls-50" width="1920" height="12831.69" data-fondo-lienzo="" />
   <g id="mesa-2-Capa_1" data-name="Capa 1">
     <rect class="mesa-2-cls-59" x="-1.71" y="4324.42" width="1920" height="6042.2" />
-    <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 4901.6816) scale(1.2745)" data-imagen="d913789eb325ddae.webp" />
+    <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 4901.6816) scale(1.2745)" data-imagen="d913789eb325ddae.webp" data-paisaje-prision="" />
     <rect class="mesa-2-cls-59" y="9334.53" width="1920" height="1032.08" />
     <rect class="mesa-2-cls-59" y="11462.05" width="1920" height="2167.72" />
     <rect class="mesa-2-cls-59" x="-10.25" y="1080.59" width="1920" height="2147.44" />
-    <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 6051.0309) scale(1.2745)" data-imagen="69760c5bba91fdd7.webp" />
-    <image class="mesa-2-cls-114" width="1536" height="907" transform="translate(-5.0788 8354.5569) scale(1.2745)" data-imagen="923a051f1214462a.webp" />
-    <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 7199.1575) scale(1.2745)" data-imagen="e71c75ab25b68938.webp" />
-    <g id="mesa-2-ilustracion" data-zoom-prision="">
+    <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 6051.0309) scale(1.2745)" data-imagen="69760c5bba91fdd7.webp" data-fotograma-prision="" />
+    <image class="mesa-2-cls-114" width="1536" height="907" transform="translate(-5.0788 8354.5569) scale(1.2745)" data-imagen="923a051f1214462a.webp" data-fotograma-prision="" />
+    <image class="mesa-2-cls-112" width="1536" height="907" transform="translate(-5.0788 7199.1575) scale(1.2745)" data-imagen="e71c75ab25b68938.webp" data-fotograma-prision="" />
+    <g id="mesa-2-ilustracion" data-zoom-prision="" data-fotograma-prision="">
       <g id="mesa-2-conjunto">
         <g>
           <polygon class="mesa-2-cls-46" points="998.47 7465.1 1865.9 7936.79 1225.83 8328.47 358.39 7856.79 998.47 7465.1" />
@@ -1132,7 +1132,7 @@
         </g>
       </g>
     </g>
-    <g data-carteles-prision="">
+    <g data-carteles-prision="" data-fotograma-prision="">
       <polyline class="mesa-2-cls-4" points="1558.9 7400.76 1222.6 7400.55 1117.71 7556.06" data-cartel="0" />
       <rect class="mesa-2-cls-106" x="1111.71" y="7550.06" width="12" height="12" transform="translate(-5771.5648 4257.3819) rotate(-56)" data-cartel="0" />
       <polyline class="mesa-2-cls-4" points="1595.7 7569.23 1428.29 7569.03 1323.4 7724.54" data-cartel="1" />
@@ -1156,7 +1156,7 @@
       <text class="mesa-2-cls-51" transform="translate(501.5295 8063.5771)" data-cartel="3"><tspan x="0" y="0">Cancha de fútbol </tspan></text>
       <text class="mesa-2-cls-51" transform="translate(501.5295 8081.5771)" data-cartel="3"><tspan x="0" y="0">y helipuer</tspan><tspan class="mesa-2-cls-138" x="78.66" y="0">t</tspan><tspan x="85.22" y="0">o</tspan></text>
     </g>
-    <g id="mesa-2-ilustracion-2" data-name="ilustracion">
+    <g id="mesa-2-ilustracion-2" data-name="ilustracion" data-interior-prision="">
       <g id="mesa-2-interior">
         <g>
           <g id="mesa-2-muros" data-layer="muros">
@@ -1590,7 +1590,7 @@
         </g>
       </g>
     </g>
-    <g id="mesa-2-ilustracion-3" data-name="ilustracion">
+    <g id="mesa-2-ilustracion-3" data-name="ilustracion" data-fotograma-prision="">
       <g id="mesa-2-conjunto-2" data-name="conjunto">
         <g>
           <polygon class="mesa-2-cls-46" points="998.47 6279.15 1865.9 6750.84 1225.83 7142.52 358.39 6670.84 998.47 6279.15" />
@@ -18633,7 +18633,7 @@
       </g>
     </g>
     <circle class="mesa-2-cls-105" cx="1062.17" cy="7562.82" r="221.43" data-circulo-prision="" />
-    <g>
+    <g data-interior-prision="">
       <rect class="mesa-2-cls-10" x="510.25" y="9322.29" width="78.33" height="38.49" />
       <g>
         <polyline class="mesa-2-cls-4" points="1290.98 8541.88 941.22 8541.67 832.14 8703.4" />
@@ -19315,12 +19315,12 @@
     </g>
     </g><g data-fija="10366 12831.69"><rect class="mesa-2-cls-104" x="99.49" y="10866.96" width="473.35" height="304.7" />
     </g><text class="mesa-2-cls-61" transform="translate(65.4158 9720.6948)" data-titulo-entrada="5 0" data-barrido-titulo=""><tspan x="0" y="0">Ot</tspan><tspan class="mesa-2-cls-133" x="41.28" y="0">r</tspan><tspan x="57.64" y="0">os </tspan><tspan class="mesa-2-cls-133" x="105.12" y="0">r</tspan><tspan class="mesa-2-cls-110" x="121.48" y="0">eclusos</tspan></text>
-    <text class="mesa-2-cls-61" transform="translate(65.4158 8476.7904)" data-titulo-entrada="6 0" data-barrido-titulo=""><tspan x="0" y="0">La habit</tspan><tspan class="mesa-2-cls-133" x="141.84" y="0">a</tspan><tspan x="162.72" y="0">ción de </tspan><tspan class="mesa-2-cls-145" x="294.8" y="0">E</tspan><tspan x="316" y="0">s</tspan><tspan class="mesa-2-cls-136" x="333.79" y="0">c</tspan><tspan x="351.35" y="0">obar</tspan></text>
-    <rect class="mesa-2-cls-106" x="579.84" y="8855.72" width="12" height="12" transform="translate(-6217.1466 3152.724) rotate(-46.2147)" />
-    <rect class="mesa-2-cls-106" x="823.08" y="8700.28" width="12" height="12" transform="translate(-6030.0003 3280.4468) rotate(-46.2147)" />
-    <rect class="mesa-2-cls-106" x="1033.58" y="8839.47" width="12" height="12" transform="translate(-6842.7213 4699.0911) rotate(-55.5509)" />
-    <rect class="mesa-2-cls-106" x="1225.47" y="9012.73" width="12" height="12" transform="translate(-6887.6259 4903.5978) rotate(-55.3466)" />
-    <rect class="mesa-2-cls-106" x="1059.73" y="9105.16" width="12" height="12" transform="translate(-5228.7358 2438.1738) rotate(-36.6565)" />
+    <text class="mesa-2-cls-61" transform="translate(65.4158 8476.7904)" data-titulo-entrada="6 0" data-barrido-titulo="" data-interior-prision=""><tspan x="0" y="0">La habit</tspan><tspan class="mesa-2-cls-133" x="141.84" y="0">a</tspan><tspan x="162.72" y="0">ción de </tspan><tspan class="mesa-2-cls-145" x="294.8" y="0">E</tspan><tspan x="316" y="0">s</tspan><tspan class="mesa-2-cls-136" x="333.79" y="0">c</tspan><tspan x="351.35" y="0">obar</tspan></text>
+    <rect class="mesa-2-cls-106" x="579.84" y="8855.72" width="12" height="12" transform="translate(-6217.1466 3152.724) rotate(-46.2147)" data-interior-prision="" />
+    <rect class="mesa-2-cls-106" x="823.08" y="8700.28" width="12" height="12" transform="translate(-6030.0003 3280.4468) rotate(-46.2147)" data-interior-prision="" />
+    <rect class="mesa-2-cls-106" x="1033.58" y="8839.47" width="12" height="12" transform="translate(-6842.7213 4699.0911) rotate(-55.5509)" data-interior-prision="" />
+    <rect class="mesa-2-cls-106" x="1225.47" y="9012.73" width="12" height="12" transform="translate(-6887.6259 4903.5978) rotate(-55.3466)" data-interior-prision="" />
+    <rect class="mesa-2-cls-106" x="1059.73" y="9105.16" width="12" height="12" transform="translate(-5228.7358 2438.1738) rotate(-36.6565)" data-interior-prision="" />
   </g>
   <g id="mesa-2-Capa_2" data-name="Capa 2">
     <use class="mesa-2-cls-113" transform="translate(-92.0082 12540.7201) scale(1.2034 1.1596)" href="#mesa-2-image-4" />

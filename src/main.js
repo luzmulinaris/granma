@@ -196,7 +196,7 @@ function actualizarLienzo() {
     }
     animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, posicion, altoVentana);
-    if (prision) animarPrision(prision, entrada, movimientoReducido.matches);
+    if (prision) animarPrision(prision, posicion, altoVentana, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
     if (ubicacion) animarUbicacion(ubicacion, posicion, altoVentana, movimientoReducido.matches);
     if (audio) {

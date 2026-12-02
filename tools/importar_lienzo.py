@@ -120,6 +120,11 @@ def exportar_imagen(referencia, destino, imagenes):
 
 
 def marcar_prision(objetos):
+    objetos[1].set("data-paisaje-prision", "")
+    for indice in (5, 6, 7, 8, 9, 11):
+        objetos[indice].set("data-fotograma-prision", "")
+    for indice in (10, 72, 99, *range(100, 105)):
+        objetos[indice].set("data-interior-prision", "")
     objetos[70].set("data-giro-prision", "")
     objetos[8].set("data-zoom-prision", "")
     objetos[71].set("data-circulo-prision", "")
