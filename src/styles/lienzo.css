@@ -248,7 +248,8 @@ text[data-eje-consecuencias] {
   font-weight: 400;
 }
 
-text[data-rotulo-consecuencias] {
+text[data-rotulo-consecuencias],
+text[data-leyenda-consecuencias] {
   font-family: var(--f-sans);
   font-weight: 600;
   font-variant-caps: small-caps;

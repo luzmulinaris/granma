@@ -226,6 +226,13 @@ def marcar_titulos(numero, objetos):
 
 def marcar_grafico_consecuencias(objetos):
     grafico = objetos[79]
+    leyenda = grafico[5]
+    for texto in leyenda.findall(f"{{{SVG}}}text"):
+        etiqueta = "".join(texto.itertext()).lower()
+        texto.set("data-leyenda-consecuencias", "")
+        for fragmento in list(texto):
+            texto.remove(fragmento)
+        ET.SubElement(texto, f"{{{SVG}}}tspan").text = etiqueta
     for nodo in list(grafico)[5:14]:
         nodo.set("data-eje-consecuencias", "")
     limites = [14, 27, 37, 49, 75, 95, len(grafico)]
