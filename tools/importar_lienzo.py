@@ -236,6 +236,11 @@ def marcar_grafico_consecuencias(objetos):
             nodo.set("data-rotulo-consecuencias", str(orden))
 
 
+def marcar_fuga(objetos):
+    objetos[7].set("data-escena-fuga", "")
+    objetos[8].set("data-circulo-fuga", "")
+
+
 def exportar_mesa(origen, destino, numero, imagenes):
     raiz = ET.parse(origen).getroot()
     raiz[1].set("data-fondo-lienzo", "")
@@ -284,6 +289,7 @@ def exportar_mesa(origen, destino, numero, imagenes):
 
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
+        marcar_fuga(objetos)
         marcar_tequendama(objetos)
         marcar_ubicacion(objetos)
         marcar_versiones(objetos)

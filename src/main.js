@@ -1,3 +1,4 @@
+import { animarFuga, prepararFuga } from './lib/animar-fuga.js';
 import { animarConsecuencias, prepararConsecuencias } from './lib/animar-consecuencias.js';
 import { animarGraficosCierre, prepararGraficosCierre } from './lib/animar-graficos-cierre.js';
 import { animarDespiece, prepararDespiece } from './lib/animar-despiece.js';
@@ -105,7 +106,7 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, origen: 0 };
+  return { parte, portadas: [], lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
 });
 
 async function cargarMesa(mesa, numero) {
@@ -122,6 +123,7 @@ async function cargarMesa(mesa, numero) {
   colocarReconstrucciones(svg, mesa.parte);
   mesa.lineas = prepararLineas(svg, mesa.parte);
   mesa.prision = prepararPrision(svg);
+  mesa.fuga = prepararFuga(svg);
   mesa.hotel = prepararTequendama(svg);
   mesa.ubicacion = prepararUbicacion(svg);
   mesa.despiece = prepararDespiece(svg);
@@ -182,7 +184,7 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, origen } of partes) {
+  for (const { lineas, portadas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, fuga, origen } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const altoVentana = window.innerHeight / escala;
     const entrada = posicion + altoVentana * 0.78;
@@ -196,6 +198,7 @@ function actualizarLienzo() {
     }
     animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, posicion, altoVentana);
+    if (fuga) animarFuga(fuga, entrada, movimientoReducido.matches);
     if (prision) animarPrision(prision, posicion, altoVentana, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
     if (ubicacion) animarUbicacion(ubicacion, posicion, altoVentana, movimientoReducido.matches);
