@@ -179,7 +179,7 @@ async function cargarMesa(mesa, numero) {
   if (portada) {
     const introduccion = svg.querySelector('[data-retrato-introduccion]');
     mesa.retrato = {
-      portada, introduccion,
+      portada, introduccion, imagen: svg.querySelector('[data-imagen-introduccion]'),
       inicio: portada.transform.baseVal.consolidate().matrix,
       fin: introduccion.transform.baseVal.consolidate().matrix,
     };
@@ -333,11 +333,14 @@ function moverRetrato(retrato, posicion) {
   if (avance === retrato.avance && reducido === retrato.reducido) return;
   retrato.avance = avance;
   retrato.reducido = reducido;
-  const { portada, introduccion, inicio, fin } = retrato;
+  const { portada, introduccion, imagen, inicio, fin } = retrato;
   const lateral = avance * avance * (3 - 2 * avance);
   const x = inicio.e + (fin.e - inicio.e) * lateral;
   const y = inicio.f + (fin.f - inicio.f) * avance;
+  const fundido = Math.max(0, Math.min(1, (avance - 0.72) / 0.28));
   portada.style.visibility = reducido ? '' : 'hidden';
+  imagen.style.opacity = fundido;
+  introduccion.style.opacity = 1 - fundido;
   introduccion.setAttribute('transform', `translate(${x} ${y}) scale(${fin.a})`);
 }
 

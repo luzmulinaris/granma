@@ -833,8 +833,7 @@
       <image width="358" height="383" transform="translate(1596.2091 662.6632) scale(.8353)" data-imagen="6b89b70348977f87.webp" />
     </g>
     <use data-retrato-portada="" transform="translate(1152.0941 184.1696) scale(.6318)" href="#mesa-1-image-10" />
-    <rect class="mesa-1-cls-22" x="143.8" y="1213.53" width="595.49" height="595.49" rx="278.38" ry="278.38" />
-    <circle class="mesa-1-cls-29" cx="672.34" cy="1871.03" r="337.72" />
+    <image x="105" y="1126" width="765" height="818.07" data-imagen="introduccion.svg" data-imagen-introduccion="" />
     <use data-retrato-introduccion="" transform="translate(104.7544 1126.0709) scale(.6318)" href="#mesa-1-image-10" />
     <text class="mesa-1-cls-27" transform="translate(851.789 1407.2798)" data-titulo-entrada="1 0"><tspan x="0" y="0"> </tspan></text>
     <text class="mesa-1-cls-33" transform="translate(886.9805 1407.2798)" data-titulo-entrada="1 0"><tspan class="mesa-1-cls-32" x="0" y="0">| </tspan><tspan class="mesa-1-cls-22" x="28.19" y="0">I</tspan><tspan class="mesa-1-cls-15" x="47.01" y="0">n</tspan><tspan class="mesa-1-cls-22" x="81.21" y="0">t</tspan><tspan class="mesa-1-cls-14" x="103.97" y="0">r</tspan><tspan class="mesa-1-cls-22" x="128.87" y="0">odu</tspan><tspan class="mesa-1-cls-13" x="230.97" y="0">c</tspan><tspan class="mesa-1-cls-20" x="258.64" y="0">ción</tspan></text>
