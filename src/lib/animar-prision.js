@@ -114,11 +114,10 @@ export function prepararPrision(svg) {
     original(nodo);
   }
 
-  const { x, width } = giro.getBBox();
   const reclusos = [...svg.querySelectorAll('[data-recluso]')];
   return { fondo, bases, escena, recorridoInterior, escenaInterior, ventana, modelo, exterior, etiquetas, habitacion, interior,
     tituloInterior, cartelesInterior,
-    centroX, centroY, ejeGiro: x + width / 2, fuentes, reclusos };
+    centroX, centroY, fuentes, reclusos };
 }
 
 export function animarPrision(prision, posicion, altoVentana, reducido) {
@@ -146,14 +145,7 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
       prision.avance = avance;
       prision.alto = altoEscena;
 
-      const vuelta = tramo(avance, 4940, 5360);
-      const angulo = vuelta * 2 * Math.PI;
-      const ancho = Math.cos(angulo);
-      const inclinacion = Math.sin(angulo) * 0.18;
-      const gx = prision.ejeGiro;
-      prision.exterior.setAttribute('transform',
-        `matrix(${ancho} ${inclinacion} 0 1 ${gx * (1 - ancho)} ${-gx * inclinacion})`);
-      prision.exterior.style.opacity = tramo(avance, 4790, 5140);
+      prision.exterior.style.opacity = suavizar(tramo(avance, 4790, 5140));
 
       const zoom = suavizar(tramo(avance, 7120, 8150));
       const fundido = suavizar(tramo(avance, 7650, 8190));
