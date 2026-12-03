@@ -315,6 +315,9 @@ def exportar_mesa(origen, destino, numero, imagenes):
 
     # El segundo encabezado de ubicación repite el primero.
     if numero == 3:
+        for grupo in objetos[44].iter():
+            for trazo in grupo.findall(f"{{{SVG}}}line[@data-trazo='3-2']"):
+                grupo.remove(trazo)
         marcar_fuga(objetos)
         marcar_grafico_busqueda(objetos[28])
         marcar_tequendama(objetos)
