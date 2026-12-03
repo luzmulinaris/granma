@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 12173.84" class="mesa-diseno">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 10023.84" class="mesa-diseno">
   <defs>
     <style>
       .mesa-1-cls-1, .mesa-1-cls-2, .mesa-1-cls-3, .mesa-1-cls-4, .mesa-1-cls-5, .mesa-1-cls-6, .mesa-1-cls-7, .mesa-1-cls-8, .mesa-1-cls-9, .mesa-1-cls-10 {
@@ -766,7 +766,7 @@
     <image id="mesa-1-image-11" width="340" height="675" data-imagen="e46e18a84c6e61e4.webp" />
     <image id="mesa-1-image-12" width="700" height="370" data-imagen="d02bd3ce033d3d81.jpeg" />
   </defs>
-  <rect class="mesa-1-cls-73" width="1920" height="12173.84" data-fondo-lienzo="" />
+  <rect class="mesa-1-cls-73" width="1920" height="10023.84" data-fondo-lienzo="" />
   <g id="mesa-1-Capa_1" data-name="Capa 1">
     <rect class="mesa-1-cls-36" y="5665.85" width="1920" height="6574.37" />
     <rect class="mesa-1-cls-36" y="3243.71" width="1920" height="1303.78" />
@@ -1714,7 +1714,7 @@
         <image width="640" height="426" transform="translate(1311.7545 10730.3327) scale(.8171)" data-imagen="2aa9d3a740e68164.webp" />
       </g>
     </g>
-    <g>
+    <g transform="translate(0 -2150)" data-desplazamiento-consecuencias="-2150">
       <rect class="mesa-1-cls-38" x="91.41" y="11159.92" width="803.26" height="95.09" data-titulo-entrada="4 1" data-barrido-titulo="" />
       <rect class="mesa-1-cls-38" x="91.41" y="11257.59" width="530.96" height="95.09" data-titulo-entrada="4 1" data-barrido-titulo="" />
       <text class="mesa-1-cls-23" transform="translate(101.959 11230.3141)" data-titulo-entrada="4 1" data-barrido-titulo=""><tspan x="0" y="0">Las </tspan><tspan class="mesa-1-cls-125" x="142.22" y="0">c</tspan><tspan x="179.4" y="0">onsecuencias de</tspan><tspan x="0" y="98">los </tspan><tspan class="mesa-1-cls-125" x="125.11" y="98">a</tspan><tspan x="169.32" y="98">te</tspan><tspan class="mesa-1-cls-125" x="244.37" y="98">n</tspan><tspan x="291.04" y="98">tados</tspan></text>
@@ -1847,9 +1847,9 @@
     </g><g data-fija="2160 4570"><use transform="translate(243.2323 2715.1712) scale(.9273)" href="#mesa-1-image-2" />
     </g><g data-fija="2160 4570"><use transform="translate(30.8212 2504.9481) scale(.3051)" href="#mesa-1-image-4" />
     </g><g data-fija="2160 4570"><use transform="translate(41.1061 2474.55) scale(.2056)" href="#mesa-1-image-8" />
-    </g><g data-fija="4570 11050"><use transform="translate(56.1233 5033.6255) scale(.3582)" href="#mesa-1-image-6" />
-    </g><g data-fija="4570 11050"><circle class="mesa-1-cls-30" cx="588.99" cy="5182.14" r="260.18" />
-    </g><g data-fija="4570 11050"><g>
+    </g><g data-fija="4570 8900"><use transform="translate(56.1233 5033.6255) scale(.3582)" href="#mesa-1-image-6" />
+    </g><g data-fija="4570 8900"><circle class="mesa-1-cls-30" cx="588.99" cy="5182.14" r="260.18" />
+    </g><g data-fija="4570 8900"><g>
       <circle class="mesa-1-cls-36" cx="289.69" cy="4841.56" r="244.12" />
       <g class="mesa-1-cls-48">
         <g>
@@ -1913,7 +1913,7 @@
         </g>
       </g>
     </g>
-    </g><g data-fija="4570 11050"><g>
+    </g><g data-fija="4570 8900"><g>
       <use transform="translate(448.3158 5343.4883) scale(.6704)" href="#mesa-1-image-12" />
       <image width="340" height="675" transform="translate(452.2204 5316.9748) scale(.172)" data-imagen="bdf575d11aae870f.webp" />
     </g>

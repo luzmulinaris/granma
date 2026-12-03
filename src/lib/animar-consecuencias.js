@@ -55,11 +55,12 @@ export function prepararConsecuencias(svg) {
     rotulos.push({ pieza, orden });
   }
 
-  return { sectores, ejes, rotulos };
+  const desplazamiento = Number(svg.querySelector('[data-desplazamiento-consecuencias]')?.dataset.desplazamientoConsecuencias ?? 0);
+  return { sectores, ejes, rotulos, desplazamiento };
 }
 
 export function animarConsecuencias(grafico, entrada, reducido) {
-  const y = reducido ? 11850 : Math.min(11850, entrada);
+  const y = reducido ? 11850 : Math.min(11850, entrada - grafico.desplazamiento);
   if (y === grafico.anterior) return;
   grafico.anterior = y;
   for (const eje of grafico.ejes) eje.style.opacity = tramo(y, 11155, 11330);

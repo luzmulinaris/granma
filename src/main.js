@@ -11,11 +11,11 @@ import { animarPrision, prepararPrision } from './lib/animar-prision.js';
 import { animarLineas, contenidoDelHito, limitesDelTexto, prepararLineas } from './lib/lineas-lienzo.js';
 
 const mesas = [
-  { alto: 12173.84, capitulos: [
+  { alto: 10023.84, capitulos: [
     ['portada', 'Portada', 0],
     ['poder', 'Escobar queda expuesto', 2160],
     ['confrontacion', 'Violencia para frenar la extradición', 4570],
-    ['consecuencias', 'Las consecuencias de los atentados', 11050],
+    ['consecuencias', 'Las consecuencias de los atentados', 8900],
   ] },
   { alto: 12831.69, capitulos: [
     ['entrega', 'Acuerdo de entrega con el gobierno', 0],
