@@ -94,6 +94,7 @@ export function prepararLineas(svg, parte) {
   }
 
   for (const [clave, linea] of lineas) {
+    if (clave === '1-1') linea.inicioBloque = 2160;
     linea.inicio = Math.min(...linea.hitos.map(({ y }) => y));
     const recorte = document.createElementNS(SVG, 'clipPath');
     recorte.id = `recorrido-linea-${clave}`;
@@ -141,10 +142,14 @@ export function prepararLineas(svg, parte) {
   return [...lineas.values()];
 }
 
-export function animarLineas(lineas, entrada, reducido) {
+export function animarLineas(lineas, entrada, reducido, bordeVentana) {
   for (const linea of lineas) {
     const { inicio, ventana, hitos } = linea;
-    const posicion = reducido ? linea.fin : Math.min(entrada, linea.fin);
+    if (linea.inicioBloque !== undefined) {
+      linea.bloqueCompleto = bordeVentana > linea.inicioBloque
+        && (linea.bloqueCompleto || entrada >= linea.fin);
+    }
+    const posicion = reducido || linea.bloqueCompleto ? linea.fin : Math.min(entrada, linea.fin);
     if (linea.anterior === posicion) continue;
     linea.anterior = posicion;
 

@@ -145,6 +145,8 @@ async function cargarMesa(mesa, numero) {
     nodo.style.setProperty('--demora-titulo', `${etapa * 340}ms`);
   }
   mesa.titulos = [...titulos.values()];
+  const bloqueAntecedentes = mesa.lineas.find((linea) => linea.inicioBloque !== undefined);
+  if (bloqueAntecedentes) titulos.get(2).linea = bloqueAntecedentes;
   const portada = svg.querySelector('[data-retrato-portada]');
   if (portada) {
     const introduccion = svg.querySelector('[data-retrato-introduccion]');
@@ -174,7 +176,7 @@ async function cargarMesa(mesa, numero) {
   mesa.audio = icono ? colocarAudio(mesa.parte, icono) : null;
   const botonAudio = mesa.audio?.boton;
   const portadaAudio = icono?.closest('[data-fija]');
-  fijarPortadas(svg, portadaAudio, botonAudio);
+  fijarPortadas(svg, portadaAudio, botonAudio, bloqueAntecedentes?.inicioBloque);
 }
 
 const revelarPortadas = new IntersectionObserver((entradas) => {
@@ -187,7 +189,7 @@ const revelarPortadas = new IntersectionObserver((entradas) => {
   }
 }, { rootMargin: '0px 0px -80px 0px' });
 
-function fijarPortadas(svg, portadaAudio, botonAudio) {
+function fijarPortadas(svg, portadaAudio, botonAudio, inicioEnFlujo) {
   const espacioSVG = svg.namespaceURI;
   const capas = new Map();
   const definiciones = svg.querySelector('defs');
@@ -201,6 +203,7 @@ function fijarPortadas(svg, portadaAudio, botonAudio) {
       recorrido.style.setProperty('--duracion-portada', fin - inicio);
       const fija = document.createElement('div');
       fija.className = 'portada-fija';
+      fija.classList.toggle('portada-en-flujo', inicio === inicioEnFlujo);
       const ilustracion = document.createElementNS(espacioSVG, 'svg');
       ilustracion.setAttribute('viewBox', `0 ${inicio} 1920 1080`);
       ilustracion.setAttribute('aria-hidden', 'true');
@@ -235,13 +238,13 @@ function actualizarLienzo() {
     const entrada = posicion + altoVentana * 0.78;
     if (retrato) moverRetrato(retrato, posicion);
     if (consecuencias) animarConsecuencias(consecuencias, entrada, movimientoReducido.matches);
+    animarLineas(lineas, entrada, movimientoReducido.matches, posicion + altoVentana);
     for (const titulo of titulos) {
-      const visible = movimientoReducido.matches || entrada >= titulo.inicio - 40;
+      const visible = movimientoReducido.matches || titulo.linea?.bloqueCompleto || entrada >= titulo.inicio - 40;
       if (titulo.visible === visible) continue;
       titulo.visible = visible;
       for (const nodo of titulo.elementos) nodo.classList.toggle('titulo-entrada-visible', visible);
     }
-    animarLineas(lineas, entrada, movimientoReducido.matches);
     if (ruta) actualizarRuta(ruta, posicion, altoVentana);
     if (fuga) animarFuga(fuga, entrada, movimientoReducido.matches);
     if (prision) animarPrision(prision, posicion, altoVentana, movimientoReducido.matches);

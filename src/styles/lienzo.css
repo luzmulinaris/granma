@@ -366,6 +366,10 @@ text[data-leyenda-consecuencias] {
   overflow: visible;
 }
 
+.portada-en-flujo {
+  position: relative;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .recorrido-portada .portada-fija svg {
     opacity: 0;
