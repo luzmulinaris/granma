@@ -57,7 +57,8 @@ export function prepararUbicacion(svg) {
   const { y: inicioPunto, height: altoPunto } = punto.getBBox();
   manzanas.remove();
   sitios.remove();
-  return { plano, resaltados, marcas, exacta, pulso, centroPunto: inicioPunto + altoPunto / 2 };
+  const cita = svg.querySelector('[data-cita-senal]');
+  return { plano, resaltados, marcas, exacta, pulso, cita, centroPunto: inicioPunto + altoPunto / 2 };
 }
 
 export function animarUbicacion(ubicacion, posicion, altoVentana, reducido) {
@@ -85,5 +86,7 @@ export function animarUbicacion(ubicacion, posicion, altoVentana, reducido) {
     const inicio = 8513 + Math.max(0, indice - 6) * 8;
     marca.style.opacity = progreso(inicio, inicio + 68);
   });
-  exacta.style.opacity = progreso(FIN_AUDIO_SENAL, FIN_AUDIO_SENAL + 100);
+  const aparicionExacta = progreso(FIN_AUDIO_SENAL, FIN_AUDIO_SENAL + 100);
+  exacta.style.opacity = aparicionExacta;
+  if (ubicacion.cita) ubicacion.cita.style.opacity = 1 - aparicionExacta;
 }
