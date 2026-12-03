@@ -155,6 +155,9 @@ def marcar_tequendama(objetos):
     objetos[134].set("data-conector-hotel", "")
     objetos[135].set("data-zoom-hotel", "")
     objetos[136].set("data-detalle-hotel", "")
+    for fragmento in objetos[136].iter(f"{{{SVG}}}tspan"):
+        if fragmento.text == "La polícia intervino":
+            fragmento.text = "La policía intervino"
 
 
 def marcar_ubicacion(objetos):
