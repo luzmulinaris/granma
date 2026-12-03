@@ -1,5 +1,7 @@
 const SVG = 'http://www.w3.org/2000/svg';
 const tramo = (y, inicio, fin) => Math.max(0, Math.min(1, (y - inicio) / (fin - inicio)));
+const FOCO_X = 1060;
+const FOCO_Y = 6300;
 
 export function prepararTequendama(svg) {
   const zoom = svg.querySelector('[data-zoom-hotel]');
@@ -33,16 +35,51 @@ export function prepararTequendama(svg) {
     };
   });
 
-  return {
-    zoom, detalle, carteles,
-    conector: prepararTrazo(svg.querySelector('[data-conector-hotel]')),
+  const linea = svg.querySelector('[data-conector-hotel]');
+  linea.style.strokeWidth = '3px';
+  const [derecha, origen, izquierda] = Array.from(linea.points, ({ x, y }) => ({ x, y }));
+  const { cx, cy, r } = zoom.querySelector('circle');
+  const conector = {
+    linea, origen, extremos: [derecha, izquierda],
+    centroX: cx.baseVal.value, centroY: cy.baseVal.value, radio: r.baseVal.value,
   };
+  return { zoom, detalle, carteles, conector };
 }
 
 function dibujar({ linea, longitud }, progreso) {
   linea.style.visibility = progreso > 0 ? '' : 'hidden';
   linea.style.strokeDasharray = progreso === 1 ? '' : longitud;
   linea.style.strokeDashoffset = (1 - progreso) * longitud;
+}
+
+function unirAlZoom(conector, escala) {
+  const { linea, origen, extremos, centroX, centroY, radio } = conector;
+  const centro = {
+    x: FOCO_X + (centroX - FOCO_X) * escala,
+    y: FOCO_Y + (centroY - FOCO_Y) * escala,
+  };
+  const dx = centro.x - origen.x;
+  const dy = centro.y - origen.y;
+  const radioEscalado = radio * escala;
+  const distanciaCentro = dx * dx + dy * dy;
+  const distancias = extremos.map(({ x, y }) => {
+    const largo = Math.hypot(x - origen.x, y - origen.y);
+    const ux = (x - origen.x) / largo;
+    const uy = (y - origen.y) / largo;
+    const proyeccion = dx * ux + dy * uy;
+    const interseccion = proyeccion ** 2 - distanciaCentro + radioEscalado ** 2;
+    if (interseccion < 0) {
+      // Si el borde se achica fuera de la trayectoria, apuntamos al centro.
+      const largoCentro = Math.hypot(dx, dy);
+      const distancia = largoCentro - radioEscalado + 1;
+      return { x: origen.x + distancia * dx / largoCentro, y: origen.y + distancia * dy / largoCentro, distancia };
+    }
+    const distancia = proyeccion - Math.sqrt(interseccion) + 1;
+    return { x: origen.x + distancia * ux, y: origen.y + distancia * uy, distancia };
+  });
+  const [derecha, izquierda] = distancias;
+  linea.setAttribute('points', `${derecha.x} ${derecha.y} ${origen.x} ${origen.y} ${izquierda.x} ${izquierda.y}`);
+  conector.longitud = derecha.distancia + izquierda.distancia;
 }
 
 export function animarTequendama(hotel, entrada, reducido) {
@@ -61,10 +98,11 @@ export function animarTequendama(hotel, entrada, reducido) {
     cartel.style.translate = `0 ${(1 - aparicion) * 22}px`;
   }
 
-  dibujar(hotel.conector, tramo(y, 5440, 5930));
   const avance = tramo(y, 5800, 6720);
   const escala = 0.68 + 0.16 * avance * avance * (3 - 2 * avance);
-  const acercamiento = `translate(1060 6300) scale(${escala}) translate(-1060 -6300)`;
+  const acercamiento = `translate(${FOCO_X} ${FOCO_Y}) scale(${escala}) translate(${-FOCO_X} ${-FOCO_Y})`;
+  unirAlZoom(hotel.conector, escala);
+  dibujar(hotel.conector, tramo(y, 5440, 5930));
   hotel.zoom.setAttribute('transform', acercamiento);
   hotel.detalle.setAttribute('transform', acercamiento);
 }
