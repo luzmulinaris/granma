@@ -96,6 +96,7 @@ export function prepararLineas(svg, parte) {
   for (const [clave, linea] of lineas) {
     if (clave === '1-1') Object.assign(linea, { inicioBloque: 2160, indiceTitulo: 2 });
     if (clave === '1-2') Object.assign(linea, { inicioBloque: 4570, indiceTitulo: 3, liberarCollage: true });
+    if (clave === '2-1') Object.assign(linea, { inicioBloque: 0, indiceTitulo: 0, liberarCollage: true });
     linea.inicio = Math.min(...linea.hitos.map(({ y }) => y));
     const recorte = document.createElementNS(SVG, 'clipPath');
     recorte.id = `recorrido-linea-${clave}`;
