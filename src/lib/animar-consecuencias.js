@@ -31,8 +31,7 @@ export function prepararConsecuencias(svg) {
     svg.querySelector('defs').append(arco);
 
     const etiqueta = letras.map((letra) => letra.textContent).join('').trim()
-      .replace(/\s+/g, ' ').toLocaleLowerCase('es').replace(/(^|[ “])\p{L}/gu,
-        (inicioPalabra) => inicioPalabra.toLocaleUpperCase('es'));
+      .replace(/\s+/g, ' ').toLocaleLowerCase('es');
     const pieza = primera.cloneNode(false);
     pieza.removeAttribute('transform');
     pieza.setAttribute('text-anchor', 'middle');
