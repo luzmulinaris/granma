@@ -291,11 +291,13 @@ function actualizarRuta(ruta, posicion, altoVentana) {
   if (ruta.anterior === avance) return;
   ruta.anterior = avance;
 
-  const trazo = fase((avance - 0.19) / 0.62);
+  const inicioTrazo = 0.19;
+  const finTrazo = 0.81;
+  const trazo = fase((avance - inicioTrazo) / (finTrazo - inicioTrazo));
   ruta.camino.style.visibility = trazo > 0 ? '' : 'hidden';
   ruta.camino.style.strokeDashoffset = (1 - trazo) * ruta.longitud;
   for (const nodo of ruta.salida) nodo.style.opacity = fase(avance / 0.15);
-  for (const nodo of ruta.llegada) nodo.style.opacity = fase((avance - 0.84) / 0.16);
+  for (const nodo of ruta.llegada) nodo.style.opacity = Number(trazo === 1);
 }
 
 function programarActualizacion() {
