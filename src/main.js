@@ -11,13 +11,13 @@ import { animarPrision, prepararPrision } from './lib/animar-prision.js';
 import { animarLineas, contenidoDelHito, limitesDelTexto, prepararLineas } from './lib/lineas-lienzo.js';
 
 const mesas = [
-  { alto: 10023.84, capitulos: [
+  { alto: 10023.84, recorte: { desde: 4570, alto: 1000 }, capitulos: [
     ['portada', 'Portada', 0],
     ['poder', 'Escobar queda expuesto', 2160],
     ['confrontacion', 'Violencia para frenar la extradición', 4570],
     ['consecuencias', 'Las consecuencias de los atentados', 8900],
   ] },
-  { alto: 12831.69, capitulos: [
+  { alto: 12831.69, recorte: { desde: 3240, alto: 1450 }, margenFinal: 550, capitulos: [
     ['entrega', 'Acuerdo de entrega con el gobierno', 0],
     ['catedral', 'Su prisión a medida: La Catedral', 3240],
     ['acuerdo', 'Las condiciones no se cumplen', 10366],
@@ -85,13 +85,14 @@ lista.addEventListener('click', (evento) => {
   destino?.focus({ preventScroll: true });
 });
 
-const partes = mesas.map(({ alto, capitulos }) => {
+const partes = mesas.map(({ alto, capitulos, recorte, margenFinal = 0 }) => {
   const parte = document.createElement('section');
   parte.className = 'tramo-lienzo';
-  parte.style.setProperty('--alto-mesa', alto);
+  const altoVisible = alto - (recorte?.alto ?? 0) - margenFinal;
+  parte.style.setProperty('--alto-mesa', altoVisible);
 
   for (const [id, nombre, y] of capitulos) {
-    const ancla = ubicar(document.createElement('h2'), 0, y);
+    const ancla = ubicar(document.createElement('h2'), 0, y - ajusteVertical(recorte, y));
     ancla.className = 'ancla-lienzo';
     ancla.id = id;
     ancla.tabIndex = -1;
@@ -107,8 +108,32 @@ const partes = mesas.map(({ alto, capitulos }) => {
   }
 
   historia.append(parte);
-  return { parte, lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
+  return { parte, recorte, altoVisible, lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
 });
+
+function ajusteVertical(recorte, y) {
+  return recorte && y >= recorte.desde ? recorte.alto : 0;
+}
+
+function compactarDibujo(svg, recorte, altoVisible) {
+  const limite = svg.getBoundingClientRect().top;
+  const unidad = svg.getBoundingClientRect().width / 1920;
+  function desplazar(nodo) {
+    if (nodo.matches('defs, [data-fondo-lienzo]')) return;
+    const { top, bottom } = nodo.getBoundingClientRect();
+    if ((top - limite) / unidad >= recorte.desde) {
+      const grupo = document.createElementNS(svg.namespaceURI, 'g');
+      grupo.setAttribute('transform', `translate(0 ${-recorte.alto})`);
+      nodo.before(grupo);
+      grupo.append(nodo);
+    } else if ((bottom - limite) / unidad >= recorte.desde && nodo.localName === 'g') {
+      [...nodo.children].forEach(desplazar);
+    }
+  }
+  [...svg.children].forEach(desplazar);
+  svg.setAttribute('viewBox', `0 0 1920 ${altoVisible}`);
+  svg.querySelector('[data-fondo-lienzo]').setAttribute('height', altoVisible);
+}
 
 async function cargarMesa(mesa, numero) {
   const respuesta = await fetch(new URL(`mesa-${numero}.svg`, baseLienzo));
@@ -121,8 +146,11 @@ async function cargarMesa(mesa, numero) {
     imagen.setAttribute('href', new URL(imagen.dataset.imagen, baseLienzo).href);
   });
   svg.dataset.mesa = `mesa-${numero}`;
+  if (mesa.recorte) {
+    svg.style.height = `calc(var(--unidad-lienzo) * ${svg.viewBox.baseVal.height})`;
+  }
   mesa.parte.prepend(svg);
-  colocarReconstrucciones(svg, mesa.parte);
+  colocarReconstrucciones(svg, mesa.parte, mesa.recorte);
   mesa.lineas = prepararLineas(svg, mesa.parte);
   mesa.prision = prepararPrision(svg);
   mesa.fuga = prepararFuga(svg);
@@ -176,7 +204,17 @@ async function cargarMesa(mesa, numero) {
   mesa.audio = icono ? colocarAudio(mesa.parte, icono) : null;
   const botonAudio = mesa.audio?.boton;
   const portadaAudio = icono?.closest('[data-fija]');
-  fijarPortadas(svg, portadaAudio, botonAudio, bloques);
+  fijarPortadas(svg, portadaAudio, botonAudio, bloques, mesa.recorte);
+  if (mesa.recorte) {
+    for (const linea of mesa.lineas) linea.desplazamiento = ajusteVertical(mesa.recorte, linea.inicio);
+    for (const titulo of mesa.titulos) titulo.inicio -= ajusteVertical(mesa.recorte, titulo.inicio);
+    for (const paisaje of mesa.parte.querySelectorAll('.recorrido-paisaje-prision')) {
+      const y = Number(paisaje.style.getPropertyValue('--inicio-paisaje'));
+      paisaje.style.setProperty('--inicio-paisaje', y - ajusteVertical(mesa.recorte, y));
+    }
+    compactarDibujo(svg, mesa.recorte, mesa.altoVisible);
+    svg.style.removeProperty('height');
+  }
 }
 
 const revelarPortadas = new IntersectionObserver((entradas) => {
@@ -189,7 +227,7 @@ const revelarPortadas = new IntersectionObserver((entradas) => {
   }
 }, { rootMargin: '0px 0px -80px 0px' });
 
-function fijarPortadas(svg, portadaAudio, botonAudio, bloques) {
+function fijarPortadas(svg, portadaAudio, botonAudio, bloques, recorte) {
   const espacioSVG = svg.namespaceURI;
   const capas = new Map();
   const definiciones = svg.querySelector('defs');
@@ -199,14 +237,16 @@ function fijarPortadas(svg, portadaAudio, botonAudio, bloques) {
     if (!capas.has(rango)) {
       const recorrido = document.createElement('div');
       recorrido.className = 'recorrido-portada';
-      recorrido.style.setProperty('--inicio-portada', inicio);
-      recorrido.style.setProperty('--duracion-portada', fin - inicio);
+      const inicioVisible = inicio - ajusteVertical(recorte, inicio);
+      const duracion = fin - ajusteVertical(recorte, fin) - inicioVisible;
+      recorrido.style.setProperty('--inicio-portada', inicioVisible);
+      recorrido.style.setProperty('--duracion-portada', duracion);
       const fija = document.createElement('div');
       fija.className = 'portada-fija';
       const bloque = bloques.find((linea) => linea.inicioBloque === inicio);
       if (bloque?.liberarCollage) {
         bloque.collage = fija;
-        bloque.recorridoCollage = fin - inicio - 1080;
+        bloque.recorridoCollage = Math.max(0, duracion - 1080);
       } else if (bloque) {
         fija.classList.add('portada-en-flujo');
       }
@@ -238,19 +278,19 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, fuga, origen } of partes) {
+  for (const { lineas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, fuga, origen, recorte } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const altoVentana = window.innerHeight / escala;
     const entrada = posicion + altoVentana * 0.78;
     if (retrato) moverRetrato(retrato, posicion);
-    if (consecuencias) animarConsecuencias(consecuencias, entrada, movimientoReducido.matches);
+    if (consecuencias) animarConsecuencias(consecuencias, entrada + (recorte?.alto ?? 0), movimientoReducido.matches);
     animarLineas(lineas, entrada, movimientoReducido.matches, posicion + altoVentana);
     for (const linea of lineas) {
       if (!linea.collage) continue;
       const liberar = linea.bloqueCompleto && !movimientoReducido.matches;
       if (liberar === linea.collageLiberado) continue;
       linea.collageLiberado = liberar;
-      const avance = liberar ? Math.min(linea.recorridoCollage, Math.max(0, posicion - linea.inicioBloque)) : 0;
+      const avance = liberar ? Math.min(linea.recorridoCollage, Math.max(0, posicion + (linea.desplazamiento ?? 0) - linea.inicioBloque)) : 0;
       linea.collage.style.setProperty('--avance-liberado', avance);
       linea.collage.classList.toggle('portada-en-flujo', liberar);
     }
@@ -260,9 +300,9 @@ function actualizarLienzo() {
       titulo.visible = visible;
       for (const nodo of titulo.elementos) nodo.classList.toggle('titulo-entrada-visible', visible);
     }
-    if (ruta) actualizarRuta(ruta, posicion, altoVentana);
+    if (ruta) actualizarRuta(ruta, posicion + (recorte?.alto ?? 0), altoVentana);
     if (fuga) animarFuga(fuga, entrada, movimientoReducido.matches);
-    if (prision) animarPrision(prision, posicion, altoVentana, movimientoReducido.matches);
+    if (prision) animarPrision(prision, posicion + (recorte?.alto ?? 0), altoVentana, movimientoReducido.matches);
     if (hotel) animarTequendama(hotel, entrada, movimientoReducido.matches);
     if (ubicacion) animarUbicacion(ubicacion, posicion, altoVentana, movimientoReducido.matches);
     if (audio) {
@@ -412,7 +452,7 @@ function colocarAudio(parte, icono) {
   };
 }
 
-function colocarReconstrucciones(svg, parte) {
+function colocarReconstrucciones(svg, parte, recorte) {
   const eventos = [...svg.querySelectorAll('[data-evento]')];
   eventos.sort((a, b) => a.getBBox().y - b.getBBox().y);
   for (const texto of eventos) {
@@ -426,7 +466,7 @@ function colocarReconstrucciones(svg, parte) {
     const contenido = contenidoDelHito(texto);
     function ubicarDebajoDelTexto() {
       const fin = Math.max(...contenido.map((pieza) => limitesDelTexto(pieza).fin));
-      ubicar(control, 1100, fin + 26);
+      ubicar(control, 1100, fin + 26 - ajusteVertical(recorte, fin));
     }
 
     ubicarDebajoDelTexto();

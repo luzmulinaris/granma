@@ -147,12 +147,12 @@ export function prepararLineas(svg, parte) {
 
 export function animarLineas(lineas, entrada, reducido, bordeVentana) {
   for (const linea of lineas) {
-    const { inicio, ventana, hitos } = linea;
+    const { inicio, ventana, hitos, desplazamiento = 0 } = linea;
     if (linea.inicioBloque !== undefined) {
-      linea.bloqueCompleto = bordeVentana > linea.inicioBloque
-        && (linea.bloqueCompleto || entrada >= linea.fin);
+      linea.bloqueCompleto = bordeVentana + desplazamiento > linea.inicioBloque
+        && (linea.bloqueCompleto || entrada + desplazamiento >= linea.fin);
     }
-    const posicion = reducido || linea.bloqueCompleto ? linea.fin : Math.min(entrada, linea.fin);
+    const posicion = reducido || linea.bloqueCompleto ? linea.fin : Math.min(entrada + desplazamiento, linea.fin);
     if (linea.anterior === posicion) continue;
     linea.anterior = posicion;
 
