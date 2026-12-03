@@ -63,7 +63,7 @@ export function animarTequendama(hotel, entrada, reducido) {
 
   dibujar(hotel.conector, tramo(y, 5440, 5930));
   const avance = tramo(y, 5800, 6720);
-  const escala = reducido ? 0.94 : 0.76 + 0.18 * avance * avance * (3 - 2 * avance);
+  const escala = 0.68 + 0.16 * avance * avance * (3 - 2 * avance);
   const acercamiento = `translate(1060 6300) scale(${escala}) translate(-1060 -6300)`;
   hotel.zoom.setAttribute('transform', acercamiento);
   hotel.detalle.setAttribute('transform', acercamiento);
