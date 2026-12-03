@@ -145,8 +145,8 @@ async function cargarMesa(mesa, numero) {
     nodo.style.setProperty('--demora-titulo', `${etapa * 340}ms`);
   }
   mesa.titulos = [...titulos.values()];
-  const bloqueAntecedentes = mesa.lineas.find((linea) => linea.inicioBloque !== undefined);
-  if (bloqueAntecedentes) titulos.get(2).linea = bloqueAntecedentes;
+  const bloques = mesa.lineas.filter((linea) => linea.inicioBloque !== undefined);
+  for (const bloque of bloques) titulos.get(bloque.indiceTitulo).linea = bloque;
   const portada = svg.querySelector('[data-retrato-portada]');
   if (portada) {
     const introduccion = svg.querySelector('[data-retrato-introduccion]');
@@ -176,7 +176,7 @@ async function cargarMesa(mesa, numero) {
   mesa.audio = icono ? colocarAudio(mesa.parte, icono) : null;
   const botonAudio = mesa.audio?.boton;
   const portadaAudio = icono?.closest('[data-fija]');
-  fijarPortadas(svg, portadaAudio, botonAudio, bloqueAntecedentes?.inicioBloque);
+  fijarPortadas(svg, portadaAudio, botonAudio, bloques);
 }
 
 const revelarPortadas = new IntersectionObserver((entradas) => {
@@ -189,7 +189,7 @@ const revelarPortadas = new IntersectionObserver((entradas) => {
   }
 }, { rootMargin: '0px 0px -80px 0px' });
 
-function fijarPortadas(svg, portadaAudio, botonAudio, inicioEnFlujo) {
+function fijarPortadas(svg, portadaAudio, botonAudio, bloques) {
   const espacioSVG = svg.namespaceURI;
   const capas = new Map();
   const definiciones = svg.querySelector('defs');
@@ -203,7 +203,13 @@ function fijarPortadas(svg, portadaAudio, botonAudio, inicioEnFlujo) {
       recorrido.style.setProperty('--duracion-portada', fin - inicio);
       const fija = document.createElement('div');
       fija.className = 'portada-fija';
-      fija.classList.toggle('portada-en-flujo', inicio === inicioEnFlujo);
+      const bloque = bloques.find((linea) => linea.inicioBloque === inicio);
+      if (bloque?.liberarCollage) {
+        bloque.collage = fija;
+        bloque.recorridoCollage = fin - inicio - 1080;
+      } else if (bloque) {
+        fija.classList.add('portada-en-flujo');
+      }
       const ilustracion = document.createElementNS(espacioSVG, 'svg');
       ilustracion.setAttribute('viewBox', `0 ${inicio} 1920 1080`);
       ilustracion.setAttribute('aria-hidden', 'true');
@@ -239,6 +245,15 @@ function actualizarLienzo() {
     if (retrato) moverRetrato(retrato, posicion);
     if (consecuencias) animarConsecuencias(consecuencias, entrada, movimientoReducido.matches);
     animarLineas(lineas, entrada, movimientoReducido.matches, posicion + altoVentana);
+    for (const linea of lineas) {
+      if (!linea.collage) continue;
+      const liberar = linea.bloqueCompleto && !movimientoReducido.matches;
+      if (liberar === linea.collageLiberado) continue;
+      linea.collageLiberado = liberar;
+      const avance = liberar ? Math.min(linea.recorridoCollage, Math.max(0, posicion - linea.inicioBloque)) : 0;
+      linea.collage.style.setProperty('--avance-liberado', avance);
+      linea.collage.classList.toggle('portada-en-flujo', liberar);
+    }
     for (const titulo of titulos) {
       const visible = movimientoReducido.matches || titulo.linea?.bloqueCompleto || entrada >= titulo.inicio - 40;
       if (titulo.visible === visible) continue;

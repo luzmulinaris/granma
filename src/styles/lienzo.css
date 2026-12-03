@@ -368,6 +368,7 @@ text[data-leyenda-consecuencias] {
 
 .portada-en-flujo {
   position: relative;
+  top: calc(var(--unidad-lienzo) * var(--avance-liberado, 0));
 }
 
 @media (prefers-reduced-motion: no-preference) {
