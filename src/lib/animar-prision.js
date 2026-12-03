@@ -146,7 +146,7 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
       prision.avance = avance;
       prision.alto = altoEscena;
 
-      const vuelta = tramo(avance, 4940, 5525);
+      const vuelta = tramo(avance, 4940, 5360);
       const angulo = vuelta * 2 * Math.PI;
       const ancho = Math.cos(angulo);
       const inclinacion = Math.sin(angulo) * 0.18;
@@ -168,7 +168,7 @@ export function animarPrision(prision, posicion, altoVentana, reducido) {
 
       prision.habitacion.style.opacity = tramo(avance, 6570, 6900) * (1 - fundido);
       for (const etiqueta of prision.etiquetas) {
-        const inicio = 5710 + Number(etiqueta.dataset.cartel) * 170;
+        const inicio = 5480 + Number(etiqueta.dataset.cartel) * 170;
         const aparicion = tramo(avance, inicio, inicio + 145);
         etiqueta.style.opacity = aparicion * (1 - zoom);
         etiqueta.style.translate = `0 ${(1 - aparicion) * 24}px`;
