@@ -108,7 +108,7 @@ const partes = mesas.map(({ alto, capitulos, recorte, margenFinal = 0 }) => {
   }
 
   historia.append(parte);
-  return { parte, recorte, altoVisible, lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, retrato: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
+  return { parte, recorte, altoVisible, lineas: [], ruta: null, prision: null, hotel: null, ubicacion: null, despiece: null, versiones: [], graficosCierre: null, imagenIntroduccion: null, titulos: [], consecuencias: null, audio: null, fuga: null, origen: 0 };
 });
 
 function ajusteVertical(recorte, y) {
@@ -175,15 +175,7 @@ async function cargarMesa(mesa, numero) {
   mesa.titulos = [...titulos.values()];
   const bloques = mesa.lineas.filter((linea) => linea.inicioBloque !== undefined);
   for (const bloque of bloques) titulos.get(bloque.indiceTitulo).linea = bloque;
-  const portada = svg.querySelector('[data-retrato-portada]');
-  if (portada) {
-    const introduccion = svg.querySelector('[data-retrato-introduccion]');
-    mesa.retrato = {
-      portada, introduccion, imagen: svg.querySelector('[data-imagen-introduccion]'),
-      inicio: portada.transform.baseVal.consolidate().matrix,
-      fin: introduccion.transform.baseVal.consolidate().matrix,
-    };
-  }
+  mesa.imagenIntroduccion = svg.querySelector('[data-imagen-introduccion]');
   mesa.versiones = [...svg.querySelectorAll('[data-entrada-version]')].map((texto) => ({
     texto, inicio: Number(texto.dataset.entradaVersion), avance: -1,
   }));
@@ -278,11 +270,14 @@ let cuadro = 0;
 function actualizarLienzo() {
   cuadro = 0;
   actualizarCabecera();
-  for (const { lineas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, retrato, titulos, consecuencias, audio, fuga, origen, recorte } of partes) {
+  for (const { lineas, ruta, prision, hotel, ubicacion, despiece, versiones, graficosCierre, imagenIntroduccion, titulos, consecuencias, audio, fuga, origen, recorte } of partes) {
     const posicion = (window.scrollY - origen) / escala;
     const altoVentana = window.innerHeight / escala;
     const entrada = posicion + altoVentana * 0.78;
-    if (retrato) moverRetrato(retrato, posicion);
+    if (imagenIntroduccion) {
+      const opacidad = Math.max(0, Math.min(1, (posicion - 780) / 300));
+      imagenIntroduccion.style.opacity = movimientoReducido.matches ? 1 : opacidad;
+    }
     if (consecuencias) animarConsecuencias(consecuencias, entrada + (recorte?.alto ?? 0), movimientoReducido.matches);
     animarLineas(lineas, entrada, movimientoReducido.matches, posicion + altoVentana);
     for (const linea of lineas) {
@@ -325,23 +320,6 @@ function actualizarLienzo() {
       }
     }
   }
-}
-
-function moverRetrato(retrato, posicion) {
-  const reducido = movimientoReducido.matches;
-  const avance = reducido ? 1 : Math.max(0, Math.min(1, posicion / 1080));
-  if (avance === retrato.avance && reducido === retrato.reducido) return;
-  retrato.avance = avance;
-  retrato.reducido = reducido;
-  const { portada, introduccion, imagen, inicio, fin } = retrato;
-  const lateral = avance * avance * (3 - 2 * avance);
-  const x = inicio.e + (fin.e - inicio.e) * lateral;
-  const y = inicio.f + (fin.f - inicio.f) * avance;
-  const fundido = Math.max(0, Math.min(1, (avance - 0.72) / 0.28));
-  portada.style.visibility = reducido ? '' : 'hidden';
-  imagen.style.opacity = fundido;
-  introduccion.style.opacity = 1 - fundido;
-  introduccion.setAttribute('transform', `translate(${x} ${y}) scale(${fin.a})`);
 }
 
 function actualizarRuta(ruta, posicion, altoVentana) {
