@@ -17,7 +17,7 @@ const mesas = [
     ['confrontacion', 'Violencia para frenar la extradición', 4570],
     ['consecuencias', 'Las consecuencias de los atentados', 8900],
   ] },
-  { alto: 12831.69, recorte: { desde: 3240, alto: 1450 }, margenFinal: 550, capitulos: [
+  { alto: 12831.69, recorte: { desde: 3240, alto: 1450 }, margenFinal: 1160, capitulos: [
     ['entrega', 'Acuerdo de entrega con el gobierno', 0],
     ['catedral', 'Su prisión a medida: La Catedral', 3240],
     ['acuerdo', 'Las condiciones no se cumplen', 10366],
