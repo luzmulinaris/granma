@@ -3975,14 +3975,12 @@
     <ns0:polyline class="mesa-3-cls-12" points="1477.85 5896.71 1443.65 4869.22 952.67 5770.36" data-conector-hotel="" />
     <ns0:g data-zoom-hotel="">
       <ns0:circle class="mesa-3-cls-105" cx="1090.71" cy="6326.78" r="601.96" />
-      <ns0:g class="mesa-3-cls-90">
-        <ns0:image width="1024" height="1536" transform="translate(624.0977 5612.3294) scale(.9654)" data-imagen="244d5f5565fd7f81.webp" />
-      </ns0:g>
+      <ns0:image x="488.75" y="5724.82" width="1203.92" height="1203.92" data-imagen="zoom-hotel.svg" />
     </ns0:g>
     <ns0:g data-detalle-hotel="">
       <ns0:g data-linea-hotel="2">
-        <ns0:polyline class="mesa-3-cls-3" points="553.78 6546.36 671.86 6390.32 897.2 6390.32" />
-        <ns0:rect class="mesa-3-cls-120" x="880.02" y="6373.14" width="34.37" height="34.37" />
+        <ns0:polyline class="mesa-3-cls-3" points="553.78 6546.36 671.86 6498 855 6498" />
+        <ns0:rect class="mesa-3-cls-120" x="837.82" y="6480.82" width="34.37" height="34.37" />
       </ns0:g>
       <ns0:g data-cartel-hotel="2">
         <ns0:rect class="mesa-3-cls-150" x="315.11" y="6525.31" width="295.4" height="100.28" />
