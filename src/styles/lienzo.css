@@ -366,6 +366,17 @@ text[data-leyenda-consecuencias] {
   overflow: visible;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .recorrido-portada .portada-fija svg {
+    opacity: 0;
+  }
+
+  .recorrido-portada.portada-visible .portada-fija svg {
+    opacity: 1;
+    transition: opacity 560ms ease-out;
+  }
+}
+
 .portada-fija .audio-senal {
   pointer-events: auto;
 }

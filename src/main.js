@@ -177,6 +177,16 @@ async function cargarMesa(mesa, numero) {
   fijarPortadas(svg, portadaAudio, botonAudio);
 }
 
+const revelarPortadas = new IntersectionObserver((entradas) => {
+  for (const entrada of entradas) {
+    if (entrada.isIntersecting) {
+      entrada.target.classList.add('portada-visible');
+    } else if (entrada.boundingClientRect.top >= (entrada.rootBounds?.bottom ?? window.innerHeight)) {
+      entrada.target.classList.remove('portada-visible');
+    }
+  }
+}, { rootMargin: '0px 0px -80px 0px' });
+
 function fijarPortadas(svg, portadaAudio, botonAudio) {
   const espacioSVG = svg.namespaceURI;
   const capas = new Map();
@@ -197,6 +207,7 @@ function fijarPortadas(svg, portadaAudio, botonAudio) {
       fija.append(ilustracion);
       recorrido.append(fija);
       svg.parentElement.append(recorrido);
+      revelarPortadas.observe(recorrido);
       capas.set(rango, { fija, ilustracion });
     }
     const { fija, ilustracion } = capas.get(rango);
