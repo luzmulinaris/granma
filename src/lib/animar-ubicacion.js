@@ -82,7 +82,7 @@ export function animarUbicacion(ubicacion, posicion, altoVentana, reducido) {
 
   resaltados.style.opacity = progreso(8080, 8240);
   marcas.forEach((marca, indice) => {
-    const inicio = 8640 + Math.max(0, indice - 6) * 8;
+    const inicio = 8513 + Math.max(0, indice - 6) * 8;
     marca.style.opacity = progreso(inicio, inicio + 68);
   });
   exacta.style.opacity = progreso(FIN_AUDIO_SENAL, FIN_AUDIO_SENAL + 100);

@@ -106,6 +106,7 @@ export function prepararLineas(svg, parte) {
     if (linea.sigueScroll) {
       // El cierre de las pistas conserva su ubicación después del audio.
       const primero = linea.inicio;
+      const segundo = Math.min(...linea.hitos.map(({ y }) => y).filter((y) => y > primero));
       const inicio = 8260;
       const segmento = linea.trazos.find((nodo) => nodo.localName === 'line');
       if (segmento) {
@@ -115,6 +116,7 @@ export function prepararLineas(svg, parte) {
         svg.append(extension);
         linea.trazos.push(extension);
         trasladarHito(svg, linea, primero, inicio);
+        trasladarHito(svg, linea, segundo, 8730);
         linea.inicio = inicio;
       }
       // La línea continúa debajo de la bajada de «La última señal».
