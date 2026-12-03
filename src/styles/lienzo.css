@@ -10,9 +10,18 @@ html {
   background: var(--fondo-lienzo);
 }
 
-#historia::before,
-#historia::after {
+#historia::before {
   content: none;
+}
+
+#historia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 1;
+  pointer-events: none;
+  background: url('../assets/textura-continua.webp') center top / 100% auto repeat-y;
 }
 
 .tramo-lienzo {
