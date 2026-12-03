@@ -321,6 +321,14 @@ def exportar_mesa(origen, destino, numero, imagenes):
         marcar_ubicacion(objetos)
         marcar_versiones(objetos)
         marcar_graficos_cierre(objetos)
+        fragmentos = list(objetos[74])
+        for indice, fragmento in enumerate(fragmentos):
+            if fragmento.text and "mesesde" in fragmento.text:
+                fragmento.text = fragmento.text.replace("mesesde", "meses de")
+                for siguiente in fragmentos[indice + 1:]:
+                    if siguiente.get("y") != fragmento.get("y"):
+                        break
+                    siguiente.set("x", f"{float(siguiente.get('x')) + 6.5:.2f}")
         objetos[66].set("data-despiece-radio", "")
         objetos[76].attrib.update({
             "data-reproducir": "", "role": "button", "tabindex": "0",
